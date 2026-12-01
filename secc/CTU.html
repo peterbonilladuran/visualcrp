@@ -113,6 +113,10 @@ ul{margin:0 0 12px 18px;padding:0}li{margin:4px 0}
   <div><label for="bf" class="small">Factor banco → compactado (m³ compactado por m³ en banco): <b id="bfv"></b></label><input type="range" id="bf" min="0.80" max="1.30" step="0.01" value="1.00"></div>
  </div>
  <div class="kpis" id="bak"></div>
+ <h2 style="margin-top:18px">Transferencias entre tramos y acarreo</h2>
+ <p class="small">Los sobrantes y los déficits se emparejan en el orden del kilometraje, de Pedernales hacia Puerto Escondido; los déficits que quedan sin sobrante son el material externo requerido. La distancia es entre los centros de los tramos; la compensación dentro de cada tramo no se cuenta. Viajes con camión de 14 m³ y abundamiento de 1.3.</p>
+ <div class="kpis" id="trk"></div>
+ <div class="scroll"><table id="t-trf"></table></div>
  <h2 style="margin-top:18px">Saldo total según los dos parámetros (m³)</h2>
  <p class="small">Corte aprovechable menos relleno de todo el trazado único. Negativo: falta material.</p>
  <div class="scroll"><table id="t-sens"></table></div>
@@ -121,12 +125,12 @@ ul{margin:0 0 12px 18px;padding:0}li{margin:4px 0}
 <section class="panel" id="p-me" role="tabpanel" hidden>
  <h2>Método</h2>
  <ul>
- <li><b>0 · MOPC:</b> cuadros de volúmenes del Anexo 2 (unas 2,000 de 2,168 estaciones leídas, acumuladas validadas y totales de 43+340). Descapote aparte (en los cuadros del MOPC: «Saneamiento»): <span id="san"></span>.</li>
+ <li><b>0 · MOPC:</b> cuadros de volúmenes del Anexo 2 (2,139 estaciones del eje; se leyeron 1,996 tablas y se usaron las 1,858 a 1,888 cuya acumulada cuadra con la anterior más el volumen. Entre estaciones validadas la acumulada se interpola; el mayor hueco es de 260 m, así que solo cambia el reparto dentro del hueco, no los totales. El total de 43+340 se leyó en la hoja final y coincide). Descapote aparte (en los cuadros del MOPC: «Saneamiento»): <span id="san"></span>.</li>
  <li><b>B · subrasante MOPC sobre el DEM 8×8:</b> mide el efecto del terreno (pestaña Terreno).</li>
  <li><b>B′ · eje MOPC ajustado:</b> misma planta del MOPC, rasante que sigue el DEM con pendiente de hasta 16 % y corte igual a relleno por bloques de 2 a 3 km.</li>
  <li><b>D · trazado único:</b> eje MOPC con T1–T15 (T6 opción 6), pendiente de hasta 12 %, valle a 4 m y el mismo balance por bloques. D − B′ es el efecto conjunto de las variantes y de esas reglas (12 % y valle a 4 m), no solo del cambio de eje.</li>
  <li>Secciones cada 20 m, áreas medias, volúmenes en banco sin abundamiento.</li>
- <li><b>Descapote (capa vegetal):</b> material inservible; en los cuadros del MOPC aparece como «Saneamiento». El MOPC lo excava bajo toda la huella del terraplén, de pie a pie de talud, aunque la sección esté completamente en relleno (las 613 secciones del Anexo 2 en relleno lo tienen). En B′ y D se calcula igual en cada sección: 0.25 m hasta el km 32 y 0.60 m después, bajo la huella del relleno y bajo la plataforma en corte. Comprobación: B′ da 175,859 m³ contra 172,303 del MOPC (+2 %). En B′ y D el relleno incluye la reposición del descapote bajo los terraplenes, y corte = relleno por bloques ya la cuenta.</li>
+ <li><b>Descapote (capa vegetal):</b> material inservible; en los cuadros del MOPC aparece como «Saneamiento». El MOPC lo excava bajo toda la huella del terraplén, de pie a pie de talud, aunque la sección esté completamente en relleno (las 613 secciones del Anexo 2 en relleno lo tienen; mediana del área 3.5 m² y mediana del ancho equivalente, área ÷ profundidad sección por sección, 12.8 m). En B′ y D se calcula igual en cada sección: 0.25 m hasta el km 32 y 0.60 m después, bajo la huella del relleno y bajo la plataforma en corte. Comprobación: B′ da 175,859 m³ contra 172,303 del MOPC (+2 %). En B′ y D el relleno incluye la reposición del descapote bajo los terraplenes, y corte = relleno por bloques ya la cuenta.</li>
  <li>Rasante pegada al terreno, sin curvas verticales ni cobertura de alcantarillas: subestima un diseño. Con el mismo método, el eje MOPC da unas 1.3 veces menos corte que sus propios cuadros.</li>
  <li>Orden de magnitud, no diseño.</li></ul>
 </section>
@@ -214,11 +218,20 @@ function drawRk(){const p=+rk.value/100;document.getElementById('rkout').innerHT
 rk.addEventListener('input',drawRk);drawRk();
 setMode('n');
 const bi=document.getElementById('bi'),bf=document.getElementById('bf');
+const POS=[1149, 2491, 2933, 3540, 4497, 5447, 5947, 6429, 6885, 8232, 9735, 11841, 14014, 14822, 15860, 16829, 17966, 19267, 19868, 20107, 20745, 21650, 22155, 22506, 23779, 28566, 35547, 39807, 41121];
+function transfers(sal){const S=[],Dm=[];sal.forEach((v,i)=>{if(v>0)S.push({i,q:v});else if(v<0)Dm.push({i,q:-v})});
+ const out=[];let a=0,b=0;const s2=S.map(o=>({...o})),d2=Dm.map(o=>({...o}));
+ while(a<s2.length&&b<d2.length){const q=Math.min(s2[a].q,d2[b].q);if(q>0.5)out.push({f:s2[a].i,t:d2[b].i,q,km:Math.abs(POS[s2[a].i]-POS[d2[b].i])/1000});s2[a].q-=q;d2[b].q-=q;if(s2[a].q<=0.5)a++;if(d2[b].q<=0.5)b++}
+ return {out,ext:d2.slice(b).reduce((x,o)=>x+Math.max(o.q,0),0),bot:s2.slice(a).reduce((x,o)=>x+Math.max(o.q,0),0)}}
 function drawBa(){const pi=+bi.value/100,fc=+bf.value;document.getElementById('biv').textContent=bi.value+' %';document.getElementById('bfv').textContent=fc.toFixed(2);
  let ex=0,de=0,nd=0;const rows=TR.map((r,i)=>{const ap=r[11]*(1-pi)*fc,sa=ap-r[12];if(sa>=0)ex+=sa;else{de+=sa;nd++}
   return `<tr class="${r[0].startsWith('MOPC')?'':'var'}"><td>${r[0].startsWith('MOPC')?'Eje MOPC':r[0]}</td><td>${(r[1]/1000).toFixed(2)} – ${(r[2]/1000).toFixed(2)}</td><td>${f(r[11])}</td><td>${f(STR[i][2])}</td><td>${f(ap)}</td><td>${f(r[12])}</td><td style="color:${sa<0?'var(--s2)':'inherit'}">${sa<0?'−':'+'}${f(Math.abs(sa))}</td></tr>`});
  const tc=sum(TR,11),tf=sum(TR,12),ta=tc*(1-pi)*fc;
  document.getElementById('t-ba').innerHTML='<thead><tr>'+['Tramo','Estaciones MOPC','Corte bruto','Descapote (material inservible)','Corte aprovechable','Relleno','Saldo del tramo'].map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+rows.join('')+`<tr class="tot"><td>Total</td><td></td><td>${f(tc)}</td><td>${f(sum(STR,2))}</td><td>${f(ta)}</td><td>${f(tf)}</td><td>${ta-tf<0?'−':'+'}${f(Math.abs(ta-tf))}</td></tr></tbody>`;
+ const sal=TR.map(r=>r[11]*(1-pi)*fc-r[12]);const T_=transfers(sal);const mv=T_.out.reduce((x,o)=>x+o.q,0),mk=T_.out.reduce((x,o)=>x+o.q*o.km,0);
+ const nm=i=>TR[i][0].startsWith('MOPC')?'Eje '+(TR[i][1]/1000).toFixed(2)+'–'+(TR[i][2]/1000).toFixed(2):TR[i][0];
+ document.getElementById('trk').innerHTML=[['Movido entre tramos',f(mv)+' m³'],['Acarreo medio',(mv?mk/mv:0).toFixed(1)+' km'],['Transporte',f(mk)+' m³·km'],['Viajes de camión',f(mv*1.3/14)],['Material externo requerido',f(T_.ext)+' m³'],['Excedente a botadero',f(T_.bot)+' m³']].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+ document.getElementById('t-trf').innerHTML='<thead><tr><th>Desde (sobra)</th><th style=\"text-align:left\">Hacia (falta)</th><th>Volumen (m³)</th><th>Distancia (km)</th><th>m³·km</th></tr></thead><tbody>'+T_.out.map(o=>`<tr><td>${nm(o.f)}</td><td style="text-align:left">${nm(o.t)}</td><td>${f(o.q)}</td><td>${o.km.toFixed(1)}</td><td>${f(o.q*o.km)}</td></tr>`).join('')+`<tr class="tot"><td>Total</td><td></td><td>${f(mv)}</td><td></td><td>${f(mk)}</td></tr></tbody>`;
  document.getElementById('bak').innerHTML=[['Sobra en los tramos con saldo positivo',f(ex)+' m³'],['Falta en '+nd+' tramos',f(-de)+' m³'],['Saldo total del trazado',(ta-tf<0?'−':'+')+f(Math.abs(ta-tf))+' m³']].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}
 const sens=document.getElementById('t-sens');{const PI=[0,5,10,15,20],FC=[0.85,0.90,0.95,1.00,1.05,1.10,1.15,1.20],tc=sum(TR,11),tf=sum(TR,12);
  sens.innerHTML='<thead><tr><th>Inservible \\ factor</th>'+FC.map(v=>`<th>${v.toFixed(2)}</th>`).join('')+'</tr></thead><tbody>'+PI.map(p=>`<tr><td>${p} %</td>`+FC.map(v=>{const x=tc*(1-p/100)*v-tf;return `<td style="color:${x<0?'var(--s2)':'inherit'}">${x<0?'−':'+'}${f(Math.abs(x))}</td>`}).join('')+'</tr>').join('')+'</tbody>'}
