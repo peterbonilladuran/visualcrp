@@ -1,0 +1,204 @@
+<title>Cantidades Trazado Único</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: informe técnico para la Gerencia, Producción y el proyectista
+   IDEA oficina de planificación: un cuadro de cantidades bien rayado, con la conclusión al margen
+   PICTURE barras por km del eje MOPC: corte arriba, relleno abajo, tres versiones lado a lado
+   COLOUR piedra #e7e4df, negro, ladrillo #c8371e para el trazado único, azul pizarra para el eje ajustado, gris para el MOPC
+   TYPE Schibsted Grotesk 800 títulos + Schibsted Grotesk texto
+   LAYOUT laptop: título y cifras arriba, pestañas, gráfico ancho, tabla debajo; teléfono: todo apilado */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5850,#a9a298);--rule:light-dark(#cfc9c0,#3a3530);--s0:light-dark(#77716a,#a8a29a);--s1:light-dark(#2f5f8f,#7fa8d6);--s2:light-dark(#c8371e,#ff6a4d);--hi:light-dark(#f6e3dc,#3a221c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;letter-spacing:-.02em;font-weight:800;margin:0 0 10px}
+h2{font-size:22px;line-height:1.2;margin:0 0 8px;font-weight:700}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:17px;color:var(--ink)}
+.small{font-size:13px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0;border-top:3px solid var(--ink);margin-top:18px}
+.kpi{padding:12px 14px 12px 0;border-bottom:1px solid var(--rule)}
+.kpi b{display:block;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi.d b{color:var(--s2)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:2px solid var(--ink);margin-top:8px}
+.tabs button{font:600 15px "Schibsted Grotesk",sans-serif;background:none;border:0;color:var(--mute);padding:10px 14px;min-height:44px;cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--s2)}
+.tabs button:hover{color:var(--ink)}
+.panel{background:var(--panel);border:1px solid var(--rule);padding:clamp(14px,2vw,24px);margin-top:16px}
+.fig{position:relative;min-height:380px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.sm{min-height:300px}
+svg text{font:13px "Schibsted Grotesk",sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin:6px 0 10px;font-size:14px}
+.legend label{display:flex;align-items:center;gap:6px;cursor:pointer;min-height:32px}
+.sw{width:14px;height:14px;border-radius:2px;display:inline-block}
+.scroll{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:right;padding:8px 8px;border-bottom:2px solid var(--ink);vertical-align:bottom;font-size:13px;line-height:1.25}
+td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--rule);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.var td{background:var(--hi)}
+tr.tot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
+td.neg{color:var(--s2)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:8px 10px;line-height:1.4;white-space:nowrap;z-index:3;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{border-top:4px solid var(--rule);padding-top:10px}
+.card.pick{border-top-color:var(--s2)}
+.card h3{margin:0 0 8px;font-size:18px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:8px;align-items:center;font-size:14px;margin:6px 0}
+.bar{height:12px;background:var(--rule)}.bar i{display:block;height:100%;background:var(--s1)}
+.card.pick .bar i{background:var(--s2)}
+.verdict{font-size:14px;margin-top:10px}
+input[type=range]{width:100%;accent-color:var(--s2);height:44px}
+.big{font-size:clamp(26px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+ul{margin:0 0 12px 18px;padding:0}li{margin:4px 0}
+@media(max-width:760px){.cols,.opt{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.tabs button{padding:8px 10px;font-size:14px}}
+</style>
+<div class="band"><div class="wrap">
+<h1>El trazado único mueve unas 2.9 veces más tierra que el eje del MOPC, con 2 km menos de vía</h1>
+<p class="lead">Las cuatro versiones se calculan con la misma sección del MOPC (10 m, corte 1H:1V, relleno 1.5H:1V), cambiando una sola cosa por paso. El aumento viene de bajar la pendiente máxima de 16 % a 12 % en las variantes.</p>
+<div class="kpis" id="kpis"></div>
+<nav class="tabs" role="tablist" id="tabs"></nav>
+<section class="panel" id="p-km" role="tabpanel">
+ <h2 id="kmh">Corte y relleno por km del trazado actualizado</h2>
+ <div class="tabs" id="mode" style="border-bottom:1px solid var(--rule);margin:0 0 8px"><button type="button" id="m-n" aria-selected="true">Trazado actualizado · 41.34 km</button><button type="button" id="m-o" aria-selected="false">Eje MOPC · 43.34 km</button></div>
+ <p class="small" id="kmp"></p>
+ <div class="legend" id="lg"></div>
+ <div class="fig" id="f-km"></div>
+ <div class="scroll"><table id="t-km"></table></div>
+</section>
+<section class="panel" id="p-tr" role="tabpanel" hidden>
+ <h2>Cada variante contra el mismo tramo del eje MOPC</h2>
+ <p class="small">Movimiento de tierra total (corte + relleno) del eje MOPC ajustado al DEM y del trazado único, tramo homólogo por tramo homólogo. Sombreado: tramos con variante.</p>
+ <div class="fig" id="f-tr"></div>
+ <div class="scroll"><table id="t-tr"></table></div>
+</section>
+<section class="panel" id="p-te" role="tabpanel" hidden>
+ <div class="cols"><div>
+ <h2>Entre los km 12 y 30 el DEM queda 10 a 20 m sobre la subrasante del MOPC</h2>
+ <div class="fig sm" id="f-te"></div></div>
+ <div><p>La subrasante del MOPC va pegada a su propio levantamiento: sus cuadros dan <b>363,000 m³</b> de excavación y <b>375,000 m³</b> de relleno. La misma subrasante puesta sobre el DEM 8×8 da <b id="bc"></b> de corte.</p>
+ <p>Esa diferencia es de terreno, no de diseño. Puede ser deriva del levantamiento del MOPC o el DEM leyendo la copa del pinar en la parte alta. El LiDAR, o unos puntos GNSS sobre el camino entre los km 12 y 30, lo aclaran.</p>
+ <p class="small">Por eso la comparación de diseño se hace con la rasante ajustada al DEM en ambos ejes, no con la subrasante del MOPC.</p></div></div>
+</section>
+<section class="panel" id="p-t6" role="tabpanel" hidden>
+ <h2>T6: la opción 6 gana por geometría, no por material</h2>
+ <p class="small">10+000 – 15+500 con las mismas reglas: pendiente máxima 12 %, rasante al menos 4 m sobre el terreno en el cruce del valle. Las opciones 2 y 6 incluyen el eje de 14+800 a 15+500.</p>
+ <div class="opt" id="opt"></div>
+</section>
+<section class="panel" id="p-ro" role="tabpanel" hidden>
+ <div class="cols"><div>
+ <h2>Porcentaje de roca: no hay dato todavía</h2>
+ <p>Ni los cuadros del MOPC ni este modelo clasifican el material: el MOPC reporta solo «Excavación». El porcentaje sale de la geotecnia (refracción sísmica y sondeos) y de la inspección conjunta de campo. Mientras tanto, el escenario muestra cómo se reparte el corte del trazado único.</p>
+ <label for="rk" class="small">Escenario: porcentaje de roca en el corte</label>
+ <input type="range" id="rk" min="0" max="100" step="5" value="30">
+ <div class="kpis" id="rkout" style="margin-top:6px"></div>
+ </div><div>
+ <h2>Lo observado en la caminata</h2>
+ <ul><li>5+100: cambio de material de muy buena calidad a arcilla roja.</li><li>5+820: el terreno vuelve a ser rocoso.</li><li>6+240: cambio de arcilla a terreno rocoso.</li><li>7+280: formación rocosa tipo presa junto al trazado; media ladera a la izquierda.</li><li>Parte alta: calizas de la Unidad Aceitillar, roca blanca aflorando en la huella y fragmentos angulosos de caliza en matriz arcillosa.</li></ul>
+ <p class="small">Excavación en roca dentro del parque: ripper o martillo antes que voladura, coordinado con Medio Ambiente.</p>
+ </div></div>
+</section>
+<section class="panel" id="p-me" role="tabpanel" hidden>
+ <h2>Método</h2>
+ <ul>
+ <li><b>0 · MOPC:</b> cuadros de volúmenes del Anexo 2 (unas 2,000 de 2,168 estaciones leídas, acumuladas validadas y totales de 43+340). Saneamiento aparte: <span id="san"></span>.</li>
+ <li><b>B · subrasante MOPC sobre el DEM 8×8:</b> mide el efecto del terreno (pestaña Terreno).</li>
+ <li><b>B′ · eje MOPC ajustado:</b> misma planta del MOPC, rasante que sigue el DEM con pendiente de hasta 16 % y corte igual a relleno por bloques de 2 a 3 km.</li>
+ <li><b>D · trazado único:</b> eje MOPC con T1–T15 (T6 opción 6), pendiente de hasta 12 %, valle a 4 m y el mismo balance por bloques. D − B′ es el efecto de las variantes.</li>
+ <li>Secciones cada 20 m, áreas medias, volúmenes en banco sin abundamiento.</li>
+ <li><b>Saneamiento:</b> el MOPC excava material existente bajo la vía en todas las secciones, también en las que están completamente en relleno (las 613 del Anexo 2 lo tienen; mediana 3.5 m², unos 12.8 m × 0.25 m). En esas secciones su excavación de corte es cero. Al eje ajustado y al trazado único se les aplica la misma tasa por metro del MOPC, en columna aparte. El relleno del MOPC no incluye su reposición.</li>
+ <li>Rasante pegada al terreno, sin curvas verticales ni cobertura de alcantarillas: subestima un diseño. Con el mismo método, el eje MOPC da unas 1.3 veces menos corte que sus propios cuadros.</li>
+ <li>Orden de magnitud, no diseño.</li></ul>
+</section>
+<p class="small" style="margin-top:14px">v1.0 · Gerencia de Ingeniería · Carretera Pedernales – Puerto Escondido · 30-NOV-2026 · m³ en banco</p>
+</div></div>
+<div class="tip" id="tip" hidden></div>
+<script>
+{
+const SK=[[3145, 3143], [3235, 3233], [3332, 3281], [3563, 3613], [4097, 4091], [3570, 3575], [3770, 3629], [3979, 4067], [2434, 2491], [4644, 4699], [3322, 2525], [3185, 2420], [3723, 2829], [3034, 2305], [3334, 2692], [4760, 4699], [3436, 3398], [4114, 4066], [2751, 2718], [3237, 3205], [3220, 2962], [3300, 3196], [4872, 4898], [3903, 3931], [3942, 2986], [4067, 2969], [6015, 4779], [3609, 3606], [3904, 3900], [3599, 3596], [3919, 3915], [2775, 2772], [6382, 6377], [3786, 3783], [3895, 4021], [5496, 5795], [4014, 4233], [3136, 3307], [2093, 2207], [2898, 3056], [3256, 3088], [6278, 5508], [11513, 10229], [1767, 1746]],STR=[[7501, 7496], [1237, 1190], [1733, 1732], [2396, 2444], [4829, 4822], [2531, 2537], [1027, 1026], [2435, 2306], [1239, 1237], [8131, 8320], [2711, 2719], [15927, 12103], [2846, 2841], [4048, 3952], [4284, 4279], [2545, 2474], [4893, 4884], [3875, 3564], [348, 348], [1318, 1242], [3664, 3660], [4122, 4171], [347, 346], [2491, 2504], [12591, 9190], [30446, 30421], [21818, 23006], [18845, 16535], [2127, 2103]],SN=[[3148, 3145], [3236, 3236], [3382, 3329], [3521, 3571], [4099, 4095], [3567, 3571], [3931, 3790], [3808, 3894], [2413, 2470], [4597, 4652], [4259, 3251], [4718, 3585], [4104, 3119], [4150, 3427], [4678, 4605], [3543, 3515], [3525, 3470], [3336, 3309], [3322, 3238], [3488, 3239], [3523, 3457], [4958, 5009], [4253, 3986], [4713, 3440], [7753, 6066], [3605, 3605], [3906, 3902], [3613, 3609], [3916, 3912], [2767, 2764], [6408, 6402], [3788, 3784], [3770, 3894], [5011, 5286], [3939, 4150], [3459, 3649], [2385, 2516], [1925, 2029], [2814, 2803], [6831, 5997], [12369, 10966], [1773, 1752]];
+const KN=[[0,1000,1000,1492,1477,0,0,2222,2498,2281,1200,0,0,1001,""],[1,1000,1000,3213,5893,0,0,1514,658,1348,2340,0,1001,2001,""],[2,1000,1000,604,7199,0,0,1519,1840,1365,904,0,2001,3017,"T1"],[3,1000,1000,4661,8669,0,0,2169,2490,1698,1657,0,3017,4003,"T2"],[4,1000,1000,12119,15716,0,0,2298,2262,2449,3066,0,4003,5004,""],[5,1000,1000,4538,1093,0,0,1009,389,1220,634,0,5004,6003,"T3"],[6,1000,1000,19294,3648,0,0,969,1513,4923,5433,0,6003,7040,"T4"],[7,1000,1000,2434,22327,0,0,2334,1200,3440,54063,0,7040,8018,"T5"],[8,1000,1000,1951,10573,0,0,2571,7996,52863,82370,0,8018,8995,"T5"],[9,1000,1000,24883,1782,0,0,11095,156,103806,2461,0,8995,9983,"T5"],[10,1000,1000,5458,9699,0,0,1500,12403,1677,60529,0,9983,11293,"T6 op. 6"],[11,1000,1000,11589,13478,0,0,18228,11388,6774,95253,0,11293,12609,"T6 op. 6"],[12,1000,1000,9122,1709,0,0,4049,7171,128028,4379,0,12609,13925,"T6 op. 6"],[13,1000,1000,3982,1756,0,0,2946,2069,3468,1797,0,13925,15136,"T6 op. 6"],[14,1000,1000,11406,6953,0,0,4151,5453,2840,26785,0,15136,16152,"T7"],[15,1000,1000,5284,3695,0,0,3473,2652,2864,4954,0,16152,17160,"T7"],[16,1000,1000,9240,10521,0,0,22422,16389,64062,10975,0,17160,18176,"T8"],[17,1000,1000,3920,6420,0,0,2257,8731,2360,29033,0,18176,19184,"T8"],[18,1000,1000,2636,4793,0,0,1577,2062,3506,685,0,19184,20210,"T9"],[19,1000,1000,4571,3498,0,0,1557,1463,3259,3598,0,20210,21287,"T9, T10"],[20,1000,1000,8813,3723,0,0,1104,743,1383,802,0,21287,22306,"T10"],[21,1000,1000,1839,13493,0,0,5018,1743,10054,6269,0,22306,23296,"T11"],[22,1000,1000,6969,4547,0,0,14700,11811,11270,19016,0,23296,24363,"T11, T12, T13"],[23,1000,1000,12049,9604,0,0,39656,29110,31643,56222,0,24363,25733,"T13"],[24,1000,1000,8488,24354,0,0,22147,39831,59952,49213,0,25733,27011,"T13"],[25,1000,1000,10095,8133,0,0,6906,10249,9297,12733,0,27011,28011,""],[26,1000,1000,10410,7514,0,0,5546,7478,5818,7257,0,28011,29012,""],[27,1000,1000,14546,10523,0,0,6183,3765,11345,4753,0,29012,30013,""],[28,1000,1000,7584,12307,0,0,4481,3115,5535,5167,0,30013,31014,""],[29,1000,1000,2252,12712,0,0,6131,4461,12519,5137,0,31014,32015,""],[30,1000,1000,6453,9625,0,0,6332,5325,10703,6088,0,32015,33016,""],[31,1000,1000,17660,14151,0,0,1339,509,2303,738,0,33016,34017,""],[32,1000,1000,15701,8520,0,0,2782,2264,3693,2281,0,34017,34985,"T14"],[33,1000,1000,13643,18067,0,0,2375,1268,4313,8488,0,34985,35933,"T14"],[34,1000,1000,4688,11762,0,0,2090,1476,58419,1961,0,35933,36882,"T14"],[35,1000,1000,7579,10174,0,0,4825,4449,23720,39843,0,36882,37830,"T14"],[36,1000,1000,21060,731,0,0,25264,8165,49833,38617,0,37830,38778,"T14"],[37,1000,1000,566,5468,0,0,1432,21743,4258,37567,0,38778,39727,"T14"],[38,1000,1000,7739,13722,0,0,8877,8917,30017,31434,0,39727,40731,"T14, T15"],[39,1000,1000,38294,11607,0,0,19341,14743,59993,64860,0,40731,41870,"T15"],[40,1000,1000,3261,22568,0,0,2420,5568,8397,16162,0,41870,42998,"T15"],[41,338,338,1373,468,0,0,492,797,912,604,0,42998,43340,""]];
+const DATA={"km":[[0,1000,999,1492,1476,20425,67,2222,2498,2281,1200,1.6],[1,1000,999,3213,5890,24944,1944,1514,658,1348,2340,1.4],[2,1000,984,604,7054,6109,3320,1480,1808,1330,875,0.3],[3,1000,1014,4661,8764,16920,469,2208,2523,1734,1686,1.2],[4,1000,998,12118,15754,18180,5234,2298,2262,2449,3066,0.7],[5,1000,1001,4535,1109,23248,69,1009,389,1220,634,1.8],[6,1000,963,18055,3646,22591,435,938,1504,4922,3649,1.1],[7,1000,1022,3677,22329,10974,19270,2330,1196,3441,55527,-1.7],[8,1000,1023,2216,10574,11470,20189,3525,8009,52864,82690,-0.9],[9,1000,1012,25014,1782,42530,47,10333,159,104216,2462,2.3],[10,1000,760,5062,7673,5454,7100,999,12376,1257,44968,0.2],[11,1000,760,2730,4725,87373,2585,3140,2447,302,36207,0.9],[12,1000,760,13929,10944,364086,52,16938,11111,87461,74627,13.4],[13,1000,760,4060,1991,310995,58,2616,5036,47195,4416,13.5],[14,1000,808,1919,1258,369644,60,2533,1862,2933,1408,13.7],[15,1000,987,13215,6608,190696,245,4269,5604,3058,27010,5.5],[16,1000,989,4069,4057,66878,62,3358,2427,2699,4791,3.9],[17,1000,988,10702,10554,372976,66,22696,1230,60017,2007,15.7],[18,1000,988,3724,6253,301826,2221,1896,24042,5314,38184,12.8],[19,1000,990,2652,4853,476323,67,1755,754,4757,653,19.2],[20,1000,920,3727,2815,89110,81,1090,2599,2880,3348,2.8],[21,1000,968,6524,1383,575462,68,1558,894,1181,983,20.1],[22,1000,1005,4674,14116,311163,61,4991,1756,9189,5761,12.6],[23,1000,1007,4132,5599,404231,59,11122,6924,4115,14512,16.3],[24,1000,757,7208,8217,536684,78,6594,6666,19739,53023,19.2],[25,1000,730,9307,6474,318437,8673,43763,30559,37862,10848,10.0],[26,1000,795,7337,20481,262873,3166,15121,35142,42763,44000,11.5],[27,1000,999,9977,8374,369291,72,6952,11483,9164,15081,14.3],[28,1000,999,10519,7345,130105,57,5645,7800,5916,7650,5.9],[29,1000,999,14555,10223,124719,66,6224,3747,11386,4333,6.8],[30,1000,999,7427,12774,58332,345,4334,3009,5320,5524,4.4],[31,1000,999,2409,12468,21917,4481,6202,4590,12679,5186,1.1],[32,1000,999,5915,9870,135717,57,6396,5344,10743,6119,5.3],[33,1000,999,18198,13869,29226,4335,1329,511,2296,731,1.2],[34,1000,1032,15863,8803,35267,6380,2844,2291,3750,2309,2.4],[35,1000,1054,13481,21187,19824,837,2460,1290,4325,8691,1.2],[36,1000,1054,8712,8687,82142,360,2499,1746,58380,12132,4.0],[37,1000,1054,5762,10132,19767,4466,4476,5307,24495,39510,1.3],[38,1000,1054,18852,728,24219,179206,25096,25154,51296,32501,-3.5],[39,1000,1054,955,15316,5410,104554,3012,4944,4539,38127,-1.8],[40,1000,948,9443,6080,11475,43600,7633,8031,48098,27355,-0.8],[41,1000,877,36205,20699,80448,14365,19013,17733,39391,76014,2.6],[42,1000,889,3257,11277,8045,4942,2402,2100,8393,4583,0.4],[43,340,336,1373,462,6974,4171,492,797,912,604,1.3]],"tr":[["MOPC 0-2300",0,2300,2300,2299,4729,10087,46694,4195,4119,4095,4043,4018],["T1",2300,2700,400,385,28,3516,1377,1019,602,161,395,169],["MOPC 2700-3200",2700,3200,500,500,3901,1078,6657,429,1379,1965,1400,1468],["T2",3200,3900,700,714,1312,5299,13330,112,1227,1090,745,439],["MOPC 3900-5100",3900,5100,1200,1198,12139,19355,19574,5291,2630,2600,2793,3233],["T3",5100,5800,700,702,2334,698,16138,42,534,124,746,368],["MOPC 5800-6100",5800,6100,300,300,2215,621,7050,18,349,153,348,153],["T4",6100,6800,700,663,4795,3025,8815,420,601,1338,2033,1331],["MOPC 6800-7050",6800,7050,250,250,14838,16,13918,12,258,126,2781,4055],["T5",7050,9438,2388,2444,16197,33582,36456,39479,9336,9302,137840,138841],["MOPC 9438-10000",9438,10000,562,564,13096,1100,27380,24,6821,53,22679,53],["T6 · opción 6",10000,14800,4800,3647,27219,26445,1023743,9843,25860,32628,138788,161414],["MOPC 14800-15500",14800,15500,700,699,7670,2630,282533,41,3243,3876,1847,14303],["T7",15500,16440,940,918,7794,5173,45753,243,3192,2872,2990,15306],["MOPC 16440-17600",16440,17600,1160,1159,11447,4893,256285,76,2550,2219,30883,2809],["T8",17600,18400,800,778,2240,11455,218495,2207,22939,24122,34890,39373],["MOPC 18400-19900",18400,19900,1500,1497,5691,6641,672563,102,2326,1136,5516,1025],["T9",19900,21100,1200,1104,3741,5156,195282,95,1435,2680,3149,3530],["MOPC 21100-21200",21100,21200,100,100,557,52,80902,6,217,135,207,119],["T10",21200,21600,400,377,2508,180,173506,28,645,429,337,443],["MOPC 21600-22500",21600,22500,900,899,7236,5132,489709,58,2771,1809,5319,5373],["T11",22500,23400,900,911,1434,12590,291566,57,3036,388,6060,1428],["MOPC 23400-23500",23400,23500,100,100,365,121,69385,6,126,58,111,67],["T12",23500,24100,600,603,3431,3304,150761,44,12503,11563,2704,17838],["T13",24100,26760,2660,1942,23091,30803,1018437,11885,58913,62570,95573,85115],["MOPC 26760-34400",26760,34400,7640,7634,76594,81516,960738,10897,43638,43226,64479,64679],["T14",34400,40400,6000,6327,63928,65563,179682,301243,44715,44259,148341,148524],["T15",40400,42900,2500,2194,41107,33899,89174,55988,22575,22357,91430,91067],["MOPC 42900-43340",42900,43340,440,435,1822,744,8578,4179,760,978,1179,785]],"t6":{"T6":{"L":4974,"c":49691,"f":181776,"g":0.12000000000000455,"hmax":9,"fmax":26},"T6B":{"L":6585,"c":335456,"f":91684,"g":0.12000000000000455,"hmax":15,"fmax":14},"T6F":{"L":4347,"c":393798,"f":198838,"g":0.12000000000000455,"hmax":16,"fmax":18}},"san":172303};
+const f=n=>Math.round(n).toLocaleString('en-US');
+const fk=n=>(n/1000).toLocaleString('en-US',{maximumFractionDigits:0})+'k';
+const K=DATA.km,TR=DATA.tr;
+const sum=(a,i)=>a.reduce((s,r)=>s+r[i],0);
+const tot={L:sum(K,1),LD:sum(K,2),M0c:sum(K,3),M0f:sum(K,4),Bc:sum(K,5),Pc:sum(K,7),Pf:sum(K,8),Dc:sum(K,9),Df:sum(K,10)};
+document.getElementById('kpis').innerHTML=[
+ ['MOPC, sus cuadros',f(tot.M0c),'m³ de corte · '+f(tot.M0f)+' de relleno · '+f(sum(SK,0))+' de saneamiento',''],
+ ['Eje MOPC ajustado al DEM',f(tot.Pc),'m³ de corte · '+f(tot.Pf)+' de relleno · '+f(sum(SK,0))+' de saneamiento',''],
+ ['Trazado único T1–T15',f(tot.Dc),'m³ de corte · '+f(tot.Df)+' de relleno · '+f(sum(SK,1))+' de saneamiento','d'],
+ ['Longitud',(tot.L/1000).toFixed(2)+' → '+(sum(TR,4)/1000).toFixed(2)+' km','eje MOPC → trazado único','']
+].map(k=>`<div class="kpi ${k[3]}"><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
+document.getElementById('bc').textContent=f(tot.Bc)+' m³';
+document.getElementById('san').textContent=f(DATA.san)+' m³';
+const tabs=[['km','Por km'],['tr','Por tramo'],['te','Terreno'],['t6','Opción T6'],['ro','Roca'],['me','Método']];
+const nav=document.getElementById('tabs');
+nav.innerHTML=tabs.map(t=>`<button role="tab" id="b-${t[0]}" aria-selected="${t[0]=='km'}">${t[1]}</button>`).join('');
+function show(id){tabs.forEach(t=>{document.getElementById('p-'+t[0]).hidden=t[0]!=id;document.getElementById('b-'+t[0]).setAttribute('aria-selected',t[0]==id)});draws.forEach(d=>d());}
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.id.slice(2))});
+const tip=document.getElementById('tip');
+function tipAt(ev,html){tip.innerHTML=html;tip.hidden=false;const r=tip.getBoundingClientRect();let x=ev.pageX+14,y=ev.pageY+14;if(x+r.width>window.scrollX+innerWidth-8)x=ev.pageX-r.width-14;tip.style.left=x+'px';tip.style.top=y+'px'}
+function hideTip(){tip.hidden=true}
+const S=[{k:'0',n:'MOPC (cuadros)',c:'--s0',ic:3,if:4},{k:'1',n:'Eje MOPC ajustado (B′)',c:'--s1',ic:7,if:8},{k:'2',n:'Trazado único (D)',c:'--s2',ic:9,if:10}];
+const on={0:true,1:true,2:true};
+const lg=document.getElementById('lg');
+lg.innerHTML=S.map(s=>`<label><input type="checkbox" id="cb${s.k}" checked><span class="sw" style="background:var(${s.c})"></span>${s.n}</label>`).join('');
+S.forEach(s=>document.getElementById('cb'+s.k).addEventListener('change',e=>{on[s.k]=e.target.checked;drawKm()}));
+const draws=[];
+function nice(v){const p=10**Math.floor(Math.log10(v));return [1,2,2.5,5,10].map(m=>m*p).find(x=>x>=v)}
+const fk2=document.getElementById('f-km');
+let KM=KN,mode='n';
+function drawKm(){const K=KM;const W=fk2.clientWidth,H=fk2.clientHeight;if(!W)return;const m={l:58,r:10,t:14,b:30};const act=S.filter(s=>on[s.k]);
+ const mc=Math.max(1,...K.flatMap(r=>act.map(s=>r[s.ic]))),mf=Math.max(1,...K.flatMap(r=>act.map(s=>r[s.if])));
+ const tc=nice(mc),tf=nice(mf);const ih=H-m.t-m.b;const y0=m.t+ih*tc/(tc+tf);const sy=ih/(tc+tf);
+ const bw=(W-m.l-m.r)/K.length;const gw=Math.max(1,(bw-2)/Math.max(1,act.length));
+ let g='';[tc,tc/2,0,-tf/2,-tf].forEach(v=>{const y=y0-v*sy;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="var(--rule)" ${v==0?'stroke-width="1.5" stroke="var(--ink)"':''}/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${fk(Math.abs(v))}</text>`});
+ g+=`<text x="${m.l+4}" y="${m.t+10}">corte</text><text x="${m.l+4}" y="${H-m.b-4}">relleno</text>`;
+ K.forEach((r,i)=>{const x=m.l+i*bw+1;act.forEach((s,j)=>{const hc=r[s.ic]*sy,hf=r[s.if]*sy;g+=`<rect x="${x+j*gw}" y="${y0-hc}" width="${Math.max(1,gw-.5)}" height="${hc}" fill="var(${s.c})"/><rect x="${x+j*gw}" y="${y0}" width="${Math.max(1,gw-.5)}" height="${hf}" fill="var(${s.c})" opacity=".55"/>`});
+  const step=W<520?5:2;if(i%step==0)g+=`<text x="${x+bw/2}" y="${H-10}" text-anchor="middle">${r[0]}</text>`;
+  g+=`<rect class="hit" data-i="${i}" x="${x-1}" y="${m.t}" width="${bw}" height="${ih}" fill="transparent"/>`});
+ fk2.innerHTML=`<svg>${g}</svg>`;
+ fk2.querySelectorAll('.hit').forEach(h=>{h.addEventListener('mousemove',ev=>{const r=K[+h.dataset.i];tipAt(ev,`<b>Km ${r[0]} – ${r[0]+1}</b>${mode=='n'?' · MOPC '+(r[12]/1000).toFixed(2)+' – '+(r[13]/1000).toFixed(2)+(r[14]?' · '+r[14]:''):''}<br>`+S.map(s=>`${s.n}: ${f(r[s.ic])} / ${f(r[s.if])}`).join('<br>'))});h.addEventListener('mouseleave',hideTip)})}
+draws.push(drawKm);new ResizeObserver(drawKm).observe(fk2);
+function tableKm(){const tb=document.getElementById('t-km');
+ if(mode=='o'){const H1=['Km MOPC','Long. MOPC','Long. único','MOPC corte','MOPC relleno','B corte','B relleno','B′ corte','B′ relleno','D corte','D relleno','Sanea. MOPC = B′','Sanea. D'];
+ tb.innerHTML='<thead><tr>'+H1.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+K.map((r,i)=>`<tr><td>${r[0]}–${r[0]<43?r[0]+1:'43.34'}</td>`+r.slice(1,11).concat(SK[i]).map(v=>`<td>${f(v)}</td>`).join('')+'</tr>').join('')+`<tr class="tot"><td>Total</td>`+[1,2,3,4,5,6,7,8,9,10].map(i=>`<td>${f(sum(K,i))}</td>`).join('')+`<td>${f(sum(SK,0))}</td><td>${f(sum(SK,1))}</td></tr></tbody>`;return}
+ const H=['Km actualizado','<span style="float:left">Tramo</span>','Estaciones MOPC equivalentes','Longitud','MOPC corte','MOPC relleno','B′ corte','B′ relleno','D corte','D relleno','Sanea. MOPC = B′','Sanea. D'];const n=KN.length;
+ tb.innerHTML='<thead><tr>'+H.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+KN.map((r,i)=>`<tr class="${r[14]?'var':''}"><td>${r[0]}–${i<n-1?r[0]+1:(sum(KN,1)/1000).toFixed(2)}</td><td style="text-align:left">${r[14]||'Eje MOPC'}</td><td>${(r[12]/1000).toFixed(2)} – ${(r[13]/1000).toFixed(2)}</td>`+[1,3,4,7,8,9,10].map(j=>`<td>${f(r[j])}</td>`).join('')+`<td>${f(SN[i][0])}</td><td>${f(SN[i][1])}</td></tr>`).join('')+`<tr class="tot"><td>Total</td><td></td><td></td>`+[1,3,4,7,8,9,10].map(j=>`<td>${f(sum(KN,j))}</td>`).join('')+`<td>${f(sum(SN,0))}</td><td>${f(sum(SN,1))}</td></tr></tbody>`}
+function setMode(m){mode=m;KM=m=='n'?KN:K;document.getElementById('m-n').setAttribute('aria-selected',m=='n');document.getElementById('m-o').setAttribute('aria-selected',m=='o');
+ document.getElementById('kmh').textContent=m=='n'?'Corte y relleno por km del trazado actualizado':'Corte y relleno por km del eje MOPC';
+ document.getElementById('kmp').textContent=m=='n'?'Kilometraje del trazado actualizado (eje MOPC con T1–T15). El MOPC y el eje ajustado se llevan a este kilometraje por tramo homólogo. Corte hacia arriba, relleno hacia abajo.':'Kilometraje del eje MOPC. En los tramos con variante, el trazado único se reparte por proporción de longitud. Corte hacia arriba, relleno hacia abajo.';
+ tableKm();drawKm()}
+document.getElementById('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.id=='m-n'?'n':'o')});
+const ft=document.getElementById('f-tr');const V=TR.filter(r=>!r[0].startsWith('MOPC'));
+function drawTr(){const W=ft.clientWidth;if(!W)return;const lw=W<520?70:110,rh=24,H=V.length*rh+34;ft.style.minHeight=H+'px';const mx=nice(Math.max(...V.map(r=>Math.max(r[9]+r[10],r[11]+r[12]))));const sx=(W-lw-70)/mx;let g='';
+ V.forEach((r,i)=>{const y=10+i*rh;const a=(r[9]+r[10])*sx,b=(r[11]+r[12])*sx;g+=`<text x="${lw-8}" y="${y+12}" text-anchor="end">${r[0].replace(' · opción 6',' op. 6')}</text><rect x="${lw}" y="${y+2}" width="${a}" height="8" fill="var(--s1)"/><rect x="${lw}" y="${y+11}" width="${b}" height="8" fill="var(--s2)"/><text x="${lw+Math.max(a,b)+6}" y="${y+14}">${fk(r[11]+r[12])}</text><rect class="hit" data-i="${i}" x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`});
+ g+=`<text x="${lw}" y="${H-6}">azul: eje MOPC ajustado · rojo: trazado único (m³ de corte + relleno)</text>`;
+ ft.innerHTML=`<svg>${g}</svg>`;ft.querySelectorAll('.hit').forEach(h=>{h.addEventListener('mousemove',ev=>{const r=V[+h.dataset.i];tipAt(ev,`<b>${r[0]}</b> · ${f(r[3])} m → ${f(r[4])} m<br>Eje ajustado: ${f(r[9])} / ${f(r[10])}<br>Trazado único: ${f(r[11])} / ${f(r[12])}<br>MOPC cuadros: ${f(r[5])} / ${f(r[6])}`)});h.addEventListener('mouseleave',hideTip)})}
+draws.push(drawTr);new ResizeObserver(drawTr).observe(ft);
+const H2=['Tramo','Estaciones','Long. MOPC','Long. único','MOPC corte','MOPC relleno','B′ corte','B′ relleno','D corte','D relleno','D − B′ total','Sanea. MOPC = B′','Sanea. D'];
+document.getElementById('t-tr').innerHTML='<thead><tr>'+H2.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+TR.map((r,ii)=>{const d=r[11]+r[12]-r[9]-r[10];return `<tr class="${r[0].startsWith('MOPC')?'':'var'}"><td>${r[0].startsWith('MOPC')?'Eje MOPC':r[0]}</td><td>${(r[1]/1000).toFixed(2)} – ${(r[2]/1000).toFixed(2)}</td>`+[3,4,5,6,9,10,11,12].map(i=>`<td>${f(r[i])}</td>`).join('')+`<td class="${d>0?'neg':''}">${d>0?'+':''}${f(d)}</td><td>${f(STR[ii][0])}</td><td>${f(STR[ii][1])}</td></tr>`}).join('')+`<tr class="tot"><td>Total</td><td></td>`+[3,4,5,6,9,10,11,12].map(i=>`<td>${f(sum(TR,i))}</td>`).join('')+`<td>+${f(sum(TR,11)+sum(TR,12)-sum(TR,9)-sum(TR,10))}</td><td>${f(sum(STR,0))}</td><td>${f(sum(STR,1))}</td></tr></tbody>`;
+const fte=document.getElementById('f-te');
+function drawTe(){const W=fte.clientWidth,H=fte.clientHeight;if(!W)return;const m={l:40,r:8,t:12,b:30};const mx=25,mn=-5;const sy=(H-m.t-m.b)/(mx-mn);const y0=m.t+mx*sy;const bw=(W-m.l-m.r)/K.length;let g=`<rect x="${m.l+12*bw}" y="${m.t}" width="${19*bw}" height="${H-m.t-m.b}" fill="var(--hi)"/>`;
+ [-5,0,5,10,15,20,25].forEach(v=>{const y=y0-v*sy;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="${v?'var(--rule)':'var(--ink)'}"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${v}</text>`});
+ K.forEach((r,i)=>{const v=r[11],x=m.l+i*bw+1;g+=`<rect x="${x}" y="${v>0?y0-v*sy:y0}" width="${Math.max(1,bw-2)}" height="${Math.abs(v)*sy}" fill="${v>8?'var(--s2)':'var(--s0)'}"/>`;if(i%(W<520?5:4)==0)g+=`<text x="${x+bw/2}" y="${H-10}" text-anchor="middle">${r[0]}</text>`;g+=`<rect class="hit" data-i="${i}" x="${x}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent"/>`});
+ g+=`<text x="${m.l+12*bw+6}" y="${m.t+14}">km 12 – 30</text><text x="${W-m.r}" y="${m.t+14}" text-anchor="end">m</text>`;
+ fte.innerHTML=`<svg>${g}</svg>`;fte.querySelectorAll('.hit').forEach(h=>{h.addEventListener('mousemove',ev=>{const r=K[+h.dataset.i];tipAt(ev,`<b>Km ${r[0]}</b><br>DEM − subrasante: ${r[11]} m<br>B corte: ${f(r[5])} m³<br>MOPC corte: ${f(r[3])} m³`)});h.addEventListener('mouseleave',hideTip)})}
+draws.push(drawTe);new ResizeObserver(drawTe).observe(fte);
+const T=DATA.t6;const O=[['T6 original',T.T6,5,16.7,'Escalón de unos 50 m resuelto con terraplén de hasta 26 m; falta material que habría que traer.'],['T6 · opción 2',T.T6B,5,16.7,'La más larga; tramo de 21 % a resolver con la rasante; sobra material.'],['T6 · opción 6',T.T6F,3,14.3,'La más corta, con menos cruces y la estructura principal más pequeña. Mueve más tierra, pero no necesita material de fuera.']];
+const mL=Math.max(...O.map(o=>o[1].L)),mV=Math.max(...O.map(o=>Math.max(o[1].c,o[1].f)));
+document.getElementById('opt').innerHTML=O.map((o,i)=>{const d=o[1];const s=d.c-d.f;const row=(n,v,mx,t)=>`<div class="row"><span>${n}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><b>${t}</b></div>`;
+ return `<div class="card ${i==2?'pick':''}"><h3>${o[0]}${i==2?' · elegida':''}</h3>${row('Longitud',d.L,mL,f(d.L)+' m')}${row('Cruces',o[2],5,o[2])}${row('Cuenca',o[3],16.7,o[3]+' km²')}${row('Corte',d.c,mV,fk(d.c))}${row('Relleno',d.f,mV,fk(d.f))}<div class="row"><span>Saldo</span><span></span><b class="${s<0?'neg':''}" style="color:${s<0?'var(--s2)':'inherit'}">${s<0?'faltan ':'sobran '}${fk(Math.abs(s))}</b></div><p class="verdict">${o[4]}</p></div>`}).join('');
+const rk=document.getElementById('rk');
+function drawRk(){const p=+rk.value/100;document.getElementById('rkout').innerHTML=[['Roca ('+rk.value+' %)',f(tot.Dc*p)+' m³'],['Material común',f(tot.Dc*(1-p))+' m³'],['Corte total del trazado único',f(tot.Dc)+' m³']].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}
+rk.addEventListener('input',drawRk);drawRk();
+setMode('n');
+}
+</script>
