@@ -62,7 +62,7 @@ ul{margin:0 0 12px 18px;padding:0}li{margin:4px 0}
 </style>
 <div class="band"><div class="wrap">
 <h1>El trazado único mueve unas 2.7 veces más tierra que el eje del MOPC, con 2 km menos de vía</h1>
-<p class="lead">Las cuatro versiones se calculan con la misma sección del MOPC (10 m, corte 1H:1V, relleno 1.5H:1V, saneamiento bajo la huella), cambiando una sola cosa por paso. El aumento viene de bajar la pendiente máxima de 16 % a 12 % en las variantes.</p>
+<p class="lead">Las cuatro versiones se calculan con la misma sección del MOPC (10 m, corte 1H:1V, relleno 1.5H:1V, saneamiento bajo la huella), cambiando una sola cosa por paso. Corte + relleno del trazado único: <b>1,734,991 m³</b>, contra <b>649,356 m³</b> del eje MOPC ajustado al DEM (razón 2.67), sin contar el saneamiento. El aumento es el efecto conjunto de las variantes, de bajar la pendiente máxima de 16 % a 12 % y de elevar la rasante en el valle de la T6.</p>
 <div class="kpis" id="kpis"></div>
 <nav class="tabs" role="tablist" id="tabs"></nav>
 <section class="panel" id="p-km" role="tabpanel">
@@ -75,7 +75,7 @@ ul{margin:0 0 12px 18px;padding:0}li{margin:4px 0}
 </section>
 <section class="panel" id="p-tr" role="tabpanel" hidden>
  <h2>Cada variante contra el mismo tramo del eje MOPC</h2>
- <p class="small">Movimiento de tierra total (corte + relleno) del eje MOPC ajustado al DEM y del trazado único, tramo homólogo por tramo homólogo. Sombreado: tramos con variante.</p>
+ <p class="small">Movimiento de tierra total (corte + relleno) del eje MOPC ajustado al DEM y del trazado único, tramo homólogo por tramo homólogo. Sombreado: tramos con variante. D − B′ mide el efecto conjunto de la variante y de las reglas del trazado único (pendiente máxima de 12 % y valle a 4 m), no solo el cambio de eje.</p>
  <div class="fig" id="f-tr"></div>
  <div class="scroll"><table id="t-tr"></table></div>
 </section>
@@ -84,7 +84,7 @@ ul{margin:0 0 12px 18px;padding:0}li{margin:4px 0}
  <h2>Entre los km 12 y 30 el DEM queda 10 a 20 m sobre la subrasante del MOPC</h2>
  <div class="fig sm" id="f-te"></div></div>
  <div><p>La subrasante del MOPC va pegada a su propio levantamiento: sus cuadros dan <b>363,000 m³</b> de excavación y <b>375,000 m³</b> de relleno. La misma subrasante puesta sobre el DEM 8×8 da <b id="bc"></b> de corte.</p>
- <p>Esa diferencia es de terreno, no de diseño. Puede ser deriva del levantamiento del MOPC o el DEM leyendo la copa del pinar en la parte alta. El LiDAR, o unos puntos GNSS sobre el camino entre los km 12 y 30, lo aclaran.</p>
+ <p>Esa diferencia es de terreno, no de diseño. No hay todavía una explicación única; las posibles son:</p><ul><li>referencia vertical o transformación de cotas distinta;</li><li>control y precisión distintos entre levantamientos (deriva del MOPC);</li><li>vegetación incluida en la superficie del DEM (copa del pinar en la parte alta);</li><li>correspondencia entre el eje y las estaciones.</li></ul><p>Se resuelve con el LiDAR clasificado y puntos GNSS independientes sobre la superficie del camino entre los km 12 y 30. Hasta entonces, el levantamiento del MOPC y el DEM no se usan indistintamente en una comparación económica.</p>
  <p class="small">Por eso la comparación de diseño se hace con la rasante ajustada al DEM en ambos ejes, no con la subrasante del MOPC.</p></div></div>
 </section>
 <section class="panel" id="p-t6" role="tabpanel" hidden>
@@ -105,13 +105,23 @@ ul{margin:0 0 12px 18px;padding:0}li{margin:4px 0}
  <p class="small">Excavación en roca dentro del parque: ripper o martillo antes que voladura, coordinado con Medio Ambiente.</p>
  </div></div>
 </section>
+<section class="panel" id="p-ba" role="tabpanel" hidden>
+ <h2>Balance de materiales por tramo del trazado único</h2>
+ <p class="small">Saldo dentro de cada tramo: corte aprovechable menos relleno (el relleno incluye la reposición del saneamiento). Positivo: material que sobra y se puede llevar a un tramo vecino. Negativo: material que hay que traer. El saneamiento se considera no aprovechable. Los dos parámetros no tienen dato todavía; los valores iniciales (0 % y 1.00) son un escenario neutro, no un resultado.</p>
+ <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px">
+  <div><label for="bi" class="small">Material inadecuado en el corte: <b id="biv"></b></label><input type="range" id="bi" min="0" max="60" step="5" value="0"></div>
+  <div><label for="bf" class="small">Factor banco → compactado: <b id="bfv"></b></label><input type="range" id="bf" min="0.80" max="1.20" step="0.01" value="1.00"></div>
+ </div>
+ <div class="kpis" id="bak"></div>
+ <div class="scroll"><table id="t-ba"></table></div>
+</section>
 <section class="panel" id="p-me" role="tabpanel" hidden>
  <h2>Método</h2>
  <ul>
  <li><b>0 · MOPC:</b> cuadros de volúmenes del Anexo 2 (unas 2,000 de 2,168 estaciones leídas, acumuladas validadas y totales de 43+340). Saneamiento aparte: <span id="san"></span>.</li>
  <li><b>B · subrasante MOPC sobre el DEM 8×8:</b> mide el efecto del terreno (pestaña Terreno).</li>
  <li><b>B′ · eje MOPC ajustado:</b> misma planta del MOPC, rasante que sigue el DEM con pendiente de hasta 16 % y corte igual a relleno por bloques de 2 a 3 km.</li>
- <li><b>D · trazado único:</b> eje MOPC con T1–T15 (T6 opción 6), pendiente de hasta 12 %, valle a 4 m y el mismo balance por bloques. D − B′ es el efecto de las variantes.</li>
+ <li><b>D · trazado único:</b> eje MOPC con T1–T15 (T6 opción 6), pendiente de hasta 12 %, valle a 4 m y el mismo balance por bloques. D − B′ es el efecto conjunto de las variantes y de esas reglas (12 % y valle a 4 m), no solo del cambio de eje.</li>
  <li>Secciones cada 20 m, áreas medias, volúmenes en banco sin abundamiento.</li>
  <li><b>Saneamiento:</b> el MOPC excava el material existente bajo toda la huella del terraplén, de pie a pie de talud, aunque la sección esté completamente en relleno (las 613 secciones del Anexo 2 en relleno lo tienen). En B′ y D se calcula igual en cada sección: 0.25 m hasta el km 32 y 0.60 m después, bajo la huella del relleno y bajo la plataforma en corte. Comprobación: B′ da 175,859 m³ contra 172,303 del MOPC (+2 %). En B′ y D el relleno incluye la reposición del saneamiento bajo los terraplenes, y corte = relleno por bloques ya la cuenta.</li>
  <li>Rasante pegada al terreno, sin curvas verticales ni cobertura de alcantarillas: subestima un diseño. Con el mismo método, el eje MOPC da unas 1.3 veces menos corte que sus propios cuadros.</li>
@@ -138,7 +148,7 @@ document.getElementById('kpis').innerHTML=[
 ].map(k=>`<div class="kpi ${k[3]}"><span>${k[0]}</span><b>${k[1]}</b><span>${k[2]}</span></div>`).join('');
 document.getElementById('bc').textContent=f(tot.Bc)+' m³';
 document.getElementById('san').textContent=f(DATA.san)+' m³';
-const tabs=[['km','Por km'],['tr','Por tramo'],['te','Terreno'],['t6','Opción T6'],['ro','Roca'],['me','Método']];
+const tabs=[['km','Por km'],['tr','Por tramo'],['te','Terreno'],['t6','Opción T6'],['ro','Roca'],['ba','Balance'],['me','Método']];
 const nav=document.getElementById('tabs');
 nav.innerHTML=tabs.map(t=>`<button role="tab" id="b-${t[0]}" aria-selected="${t[0]=='km'}">${t[1]}</button>`).join('');
 function show(id){tabs.forEach(t=>{document.getElementById('p-'+t[0]).hidden=t[0]!=id;document.getElementById('b-'+t[0]).setAttribute('aria-selected',t[0]==id)});draws.forEach(d=>d());}
@@ -183,7 +193,7 @@ function drawTr(){const W=ft.clientWidth;if(!W)return;const lw=W<520?70:110,rh=2
  g+=`<text x="${lw}" y="${H-6}">azul: eje MOPC ajustado · rojo: trazado único (m³ de corte + relleno)</text>`;
  ft.innerHTML=`<svg>${g}</svg>`;ft.querySelectorAll('.hit').forEach(h=>{h.addEventListener('mousemove',ev=>{const r=V[+h.dataset.i];tipAt(ev,`<b>${r[0]}</b> · ${f(r[3])} m → ${f(r[4])} m<br>Eje ajustado: ${f(r[9])} / ${f(r[10])}<br>Trazado único: ${f(r[11])} / ${f(r[12])}<br>MOPC cuadros: ${f(r[5])} / ${f(r[6])}`)});h.addEventListener('mouseleave',hideTip)})}
 draws.push(drawTr);new ResizeObserver(drawTr).observe(ft);
-const H2=['Tramo','Estaciones','Long. MOPC','Long. único','MOPC corte','MOPC relleno','B′ corte','B′ relleno','D corte','D relleno','D − B′ total','Sanea. MOPC','Sanea. B′','Sanea. D'];
+const H2=['Tramo','Estaciones','Long. MOPC','Long. único','MOPC corte','MOPC relleno','B′ corte','B′ relleno','D corte','D relleno','D − B′ (variante + 12 %)','Sanea. MOPC','Sanea. B′','Sanea. D'];
 document.getElementById('t-tr').innerHTML='<thead><tr>'+H2.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+TR.map((r,ii)=>{const d=r[11]+r[12]-r[9]-r[10];return `<tr class="${r[0].startsWith('MOPC')?'':'var'}"><td>${r[0].startsWith('MOPC')?'Eje MOPC':r[0]}</td><td>${(r[1]/1000).toFixed(2)} – ${(r[2]/1000).toFixed(2)}</td>`+[3,4,5,6,9,10,11,12].map(i=>`<td>${f(r[i])}</td>`).join('')+`<td class="${d>0?'neg':''}">${d>0?'+':''}${f(d)}</td><td>${f(STR[ii][0])}</td><td>${f(STR[ii][1])}</td><td>${f(STR[ii][2])}</td></tr>`}).join('')+`<tr class="tot"><td>Total</td><td></td>`+[3,4,5,6,9,10,11,12].map(i=>`<td>${f(sum(TR,i))}</td>`).join('')+`<td>+${f(sum(TR,11)+sum(TR,12)-sum(TR,9)-sum(TR,10))}</td><td>${f(sum(STR,0))}</td><td>${f(sum(STR,1))}</td><td>${f(sum(STR,2))}</td></tr></tbody>`;
 const fte=document.getElementById('f-te');
 function drawTe(){const W=fte.clientWidth,H=fte.clientHeight;if(!W)return;const m={l:40,r:8,t:12,b:30};const mx=25,mn=-5;const sy=(H-m.t-m.b)/(mx-mn);const y0=m.t+mx*sy;const bw=(W-m.l-m.r)/K.length;let g=`<rect x="${m.l+12*bw}" y="${m.t}" width="${19*bw}" height="${H-m.t-m.b}" fill="var(--hi)"/>`;
@@ -200,5 +210,13 @@ const rk=document.getElementById('rk');
 function drawRk(){const p=+rk.value/100;document.getElementById('rkout').innerHTML=[['Roca ('+rk.value+' %)',f(tot.Dc*p)+' m³'],['Material común',f(tot.Dc*(1-p))+' m³'],['Corte total del trazado único',f(tot.Dc)+' m³']].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}
 rk.addEventListener('input',drawRk);drawRk();
 setMode('n');
+const bi=document.getElementById('bi'),bf=document.getElementById('bf');
+function drawBa(){const pi=+bi.value/100,fc=+bf.value;document.getElementById('biv').textContent=bi.value+' %';document.getElementById('bfv').textContent=fc.toFixed(2);
+ let ex=0,de=0,nd=0;const rows=TR.map((r,i)=>{const ap=r[11]*(1-pi)*fc,sa=ap-r[12];if(sa>=0)ex+=sa;else{de+=sa;nd++}
+  return `<tr class="${r[0].startsWith('MOPC')?'':'var'}"><td>${r[0].startsWith('MOPC')?'Eje MOPC':r[0]}</td><td>${(r[1]/1000).toFixed(2)} – ${(r[2]/1000).toFixed(2)}</td><td>${f(r[11])}</td><td>${f(STR[i][2])}</td><td>${f(ap)}</td><td>${f(r[12])}</td><td style="color:${sa<0?'var(--s2)':'inherit'}">${sa<0?'−':'+'}${f(Math.abs(sa))}</td></tr>`});
+ const tc=sum(TR,11),tf=sum(TR,12),ta=tc*(1-pi)*fc;
+ document.getElementById('t-ba').innerHTML='<thead><tr>'+['Tramo','Estaciones MOPC','Corte bruto','Saneamiento (no aprovechable)','Corte aprovechable','Relleno','Saldo del tramo'].map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+rows.join('')+`<tr class="tot"><td>Total</td><td></td><td>${f(tc)}</td><td>${f(sum(STR,2))}</td><td>${f(ta)}</td><td>${f(tf)}</td><td>${ta-tf<0?'−':'+'}${f(Math.abs(ta-tf))}</td></tr></tbody>`;
+ document.getElementById('bak').innerHTML=[['Sobra en los tramos con saldo positivo',f(ex)+' m³'],['Falta en '+nd+' tramos',f(-de)+' m³'],['Saldo total del trazado',(ta-tf<0?'−':'+')+f(Math.abs(ta-tf))+' m³']].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}
+bi.addEventListener('input',drawBa);bf.addEventListener('input',drawBa);drawBa();
 }
 </script>
