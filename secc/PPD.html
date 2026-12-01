@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PPD · Plataforma Dinámica de Ingeniería v7.8</title>
+<title>PPD · Plataforma Dinámica de Ingeniería v7.9</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -512,7 +512,7 @@ select.tk-sel.v3-fb option{color:#111;background:#fff}
   <svg class="contours" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 220" id="contours"></svg>
   <div class="wrap mast-inner">
     <div>
-      <div class="eyebrow">Consorcio Avance del Sur · Gerencia de Ingeniería · Plataforma Dinámica del Estudio <span style="text-transform:none">v7.8</span></div>
+      <div class="eyebrow">Consorcio Avance del Sur · Gerencia de Ingeniería · Plataforma Dinámica del Estudio <span style="text-transform:none">v7.9</span></div>
       <h1>Carretera Pedernales – Puerto Escondido<br>Estudio y desarrollo de la ingeniería</h1>
       <div class="meta">
         <span><b class="mono">0+000 → 43+348</b> · 43.348 km</span>
@@ -570,7 +570,7 @@ select.tk-sel.v3-fb option{color:#111;background:#fff}
   <div class="phead"><div class="chap">Capítulo 02</div><h2>Mapa del corredor</h2><p>Vista topográfica por defecto, con satélite y mapa como alternativas. El eje de referencia es una polilínea generada con sus coordenadas cada 20 m, con su estacionamiento por km, 100 m y 20 m según el acercamiento; las curvas de nivel (se encienden en el control de capas) y el relieve sombreado del MDT de 8 m, más las capas de contexto. Use el control de capas de la esquina superior derecha y los botones 📏 Línea y 〰 Polilínea (arriba a la izquierda) para medir distancias, y ⛰ Perfil para sacar el perfil del terreno con las curvas de nivel encendidas. 🖥 Planta · perfil · sección abre las tres vistas sincronizadas por estación (eje, variantes o el trazo del perfil), y ⛰ 3D muestra el terreno alrededor de la estación del centro del mapa. ✏ Editar tramo carga una parte del eje (por ejemplo 15+000 a 17+000) como trazo editable: se mueven sus vértices mirando el perfil dinámico, comparado con la rasante SR original, y se exporta con ⇩ Trazo KMZ.</p></div>
   <div id="pp-split">
   <div class="card mapcard">
-    <div class="map-bar"><button type="button" class="btn mbar-tg" aria-expanded="false" title="Muestra u oculta los controles del mapa">⚙ Controles del mapa ▾</button>
+    <div class="map-bar"><button type="button" class="btn mbar-tg" aria-expanded="false" title="Muestra u oculta los controles del mapa">⚙ Controles del mapa ▾</button><input type="file" id="alc-file" accept=".kmz,.kml" hidden><button type="button" class="btn" onclick="document.getElementById('alc-file').click()" title="Importa un prediseño de alcantarilla exportado desde el PPD y lo deja como objeto de consulta en la planta">⇪ Importar prediseño</button>
       <label>Relieve MDT <input type="range" id="sh-op" min="0" max="100" value="55"><output id="sh-v" class="mono">55 %</output></label>
       <label>Ir a estación <input type="text" id="go-st" placeholder="ej. 37+500" inputmode="numeric"></label>
       <button type="button" class="btn" id="fit-btn">Ver todo el trazado</button>
@@ -853,7 +853,7 @@ select.tk-sel.v3-fb option{color:#111;background:#fff}
   <div class="card docview"><h3 id="dv-t">Eje en planta · diseño de referencia</h3><p class="sub" id="dv-s">15 páginas · también se puede descargar.</p><iframe id="dv" title="Visor de documentos" loading="lazy"></iframe><div id="ev" hidden><div class="sv-bar"><span class="note" id="ev-msg"></span><span style="flex:1"></span><button type="button" class="btn" id="ev-zo">−</button><button type="button" class="btn" id="ev-zi">+</button></div><div class="ev-wrap" id="ev-pages"></div></div><div id="sv" hidden><div class="sv-bar"><button type="button" class="btn" id="sv-prev">− 20 m</button><b id="sv-st">—</b><button type="button" class="btn" id="sv-next">+ 20 m</button><span class="note" id="sv-msg"></span><span style="flex:1"></span><button type="button" class="btn primary" id="sv-pl">Ver en planta</button><button type="button" class="btn primary" id="sv-pf">Ver en perfil</button><button type="button" class="btn" id="sv-zo">−</button><button type="button" class="btn" id="sv-zi">+</button></div><div class="sv-wrap"><canvas id="sv-c"></canvas></div></div></div>
 </section>
 </main>
-<footer class="wrap foot">v7.8 · 01/12/2026 · Ing. Piter Bonilla, Gerencia de Ingeniería · Consorcio Avance del Sur</footer>
+<footer class="wrap foot">v7.9 · 01/12/2026 · Ing. Piter Bonilla, Gerencia de Ingeniería · Consorcio Avance del Sur</footer>
 <div class="tip" id="tip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1422,7 +1422,8 @@ const csvLines=(d,r)=>{const rows=r.pts.map(p=>{const [e,n]=toUTM19(p[3],p[4]);r
  function simplif(P,tol){const lat0=P[0].lat,kx=degLon(lat0),ky=degLat(lat0),q=P.map(p=>[(p.lng-P[0].lng)*kx,(p.lat-lat0)*ky]),keep=new Uint8Array(P.length);keep[0]=keep[P.length-1]=1;
   const st=[[0,P.length-1]];while(st.length){const [i,j]=st.pop();let dm=0,k=-1;const [x1,y1]=q[i],[x2,y2]=q[j],L2=Math.hypot(x2-x1,y2-y1)||1e-9;for(let m=i+1;m<j;m++){const d=Math.abs((x2-x1)*(y1-q[m][1])-(x1-q[m][0])*(y2-y1))/L2;if(d>dm){dm=d;k=m}}if(dm>tol&&k>0){keep[k]=1;st.push([i,k],[k,j])}}
   return P.filter((_,i)=>keep[i])}
- window.ptImportFile=async function(f){try{window.PTNAME=null;const buf=await f.arrayBuffer();const txt=/\.kmz$/i.test(f.name)||new Uint8Array(buf.slice(0,2))[0]===0x50?await unzipKml(buf):new TextDecoder().decode(buf);window.PTCMP=null;window.PTCMP2=null;if(window.SEC)SEC.d=null;const r=kmlLines(txt);const n0=r.P.length;let tol=0;if(n0>150){for(const t of [0.25,0.5,1,2,5]){tol=t;const Q=simplif(r.P,t);if(Q.length<=150||t===5){r.P=Q;break}}}
+window.zipStore=zipStore;window.unzipKml=unzipKml;
+ window.ptImportFile=async function(f){try{window.PTNAME=null;const buf=await f.arrayBuffer();const txt=/\.kmz$/i.test(f.name)||new Uint8Array(buf.slice(0,2))[0]===0x50?await unzipKml(buf):new TextDecoder().decode(buf);if(/name="ppd_alc"/.test(txt)&&window.alcImportTxt){alcImportTxt(txt,f.name);return}window.PTCMP=null;window.PTCMP2=null;if(window.SEC)SEC.d=null;const r=kmlLines(txt);const n0=r.P.length;let tol=0;if(n0>150){for(const t of [0.25,0.5,1,2,5]){tol=t;const Q=simplif(r.P,t);if(Q.length<=150||t===5){r.P=Q;break}}}
    if(!map.hasLayer(c25)&&!map.hasLayer(c5)&&!map.hasLayer(ct)){map.addLayer(c5);map.addLayer(c25)}
    show("map");ptSet(r.P,true);ptHist=[];$("#pt-undo").disabled=true;
    const m=$("#mm-pt");if(m&&!PTM.on){m.textContent=`Importado: ${f.name}${r.nm?" ("+r.nm+")":""} · ${r.P.length} vértices${n0>r.P.length?` (simplificado de ${n0}, desviación máxima ${tol} m, para poder editarlo)`:""}${r.n>1?` · el archivo tenía ${r.n} líneas, se tomó la más larga`:""}`;setTimeout(()=>{if(!PTM.on)m.textContent=""},8000)}
@@ -1966,6 +1967,7 @@ function qryCore(q,tol,L,trLL,obj){const lat0=q?q.lat:(obj&&obj.w?obj.w[0]:18),l
   else if(obj.t==="pl")items.push(`<b>${esc3(String(obj.p[0]).replace(/^[A-F] - /,""))}</b>`+qT([["Tipo","Lugar del KMZ del proyecto"]]));
   else if(obj.t==="cs"){const c_=obj.c;items.push(`<b>⌂ ${esc3(c_.n)}</b>`+qT([["Ubicación",esc3(c_.d||"")],["Estación del eje",c_.st+" · a "+fmt(c_.off)+" m"],["Norte",fmt(c_.N,2)],["Este",fmt(c_.E,2)]]))}
   return {items,foot:""}}
+ if(O&&window.ALCIMP)ALCIMP.forEach((o,i)=>{const p=XYo([o.lat,o.lon],O);if(Math.hypot(p[0],p[1])<=tol*2)items.push(`<b>Prediseño importado · ${esc3(o.tubo)}</b>`+qT((o.rows||[]).map(r=>[esc3(r[0]),esc3(r[1])]))+`<button type="button" class="btn primary" onclick="alcReopen(${i})">⛰ Reabrir el análisis</button>`)});
  if(L.crz){let best=null;(D.CRZ||[]).forEach(r=>{const xy=XYo([r[1],r[2]],O),d=Math.hypot(xy[0],xy[1]);if(d<=tol*1.6&&(!best||d<best.d))best={r,d}});if(best)items.push(qCz(best.r))}
  if(L.eje||L.ejp){const r=near(W.map(w=>[w[0],w[1]]));if(r){const a=W[r.i-1],c_=W[r.i];items.push(ejeH(a[2]+r.t*(c_[2]-a[2]),r.d))}}
  if(L.alt)(D.ALT||[]).forEach(v=>{const r=near(v.ll);if(r)items.push(`<b>${esc3(v.tt||v.n||v.id)}</b>`+qT([["Distancia desde su inicio",fmt(lenOf(v.ll,r.i,r.t),0)+" m"],["Longitud",fmt(lenOf(v.ll),0)+" m"],["Tramo del eje",st(v.s0)+" – "+st(v.s1)],q&&q.z!=null&&["Terreno (MDT)",fmt(q.z,1)+" m"]]))});
@@ -2095,7 +2097,7 @@ window.alcPanel=function(LL,pts,Ltot){const box=$("#alc-box"),ctl=$("#alc-ctl");
  const sig=A.k+"|"+A.n+"|"+A.lat0;if(A.built!==sig){A.built=sig;const c=A.cr[A.k];
   ctl.innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>Cruce del cauce · prediseño de alcantarilla</b><span class="note">Tramo del cauce</span><div class="seg" role="group" id="alc-h">${[25,50,100,250,500,1000].map(h=>`<button type="button" data-h="${h}" aria-pressed="${A.half===h}">±${fmt(h)} m</button>`).join("")}</div></div>
   <p class="sub" style="margin:4px 0">${A.cr.length?`Cruces dentro del tramo: `+A.cr.map((x,j)=>`<button type="button" class="btn${j===A.k?" primary":""}" data-k="${j}" style="margin:2px 4px 2px 0">${esc(x.lbl)}${x.sz&&x.sz.src==="cruce"?" · "+cn(x.sz.r):""}${x.out?" (fuera del tramo)":""}</button>`).join(""):`El cauce no cruza el eje MOPC ni una variante dentro de ±${fmt(A.half)} m del centro del tramo: el perfil sirve para estudiar dónde cruzarlo.`}</p>
-  ${c?`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:2px 0 0"><label class="note">Cruce de estudio <input type="range" id="alc-d" min="0" max="${Math.floor(Ltot)}" step="1" value="${Math.round(A.dc!=null?A.dc:c.d)}" style="vertical-align:middle;width:220px"></label><label class="note">Rasante (m) <input type="number" id="alc-z" step="0.1" value="${A.zr!=null?A.zr:(c.zr!=null?c.zr.toFixed(2):"")}" style="width:96px"></label><label class="note">Pendiente del tubo (%) <input type="number" id="alc-s" step="0.1" min="0.5" max="10" value="${A.sp!=null?A.sp:(c.sz&&c.sz.s?c.sz.s:"")}" style="width:70px"></label><button type="button" class="btn" id="alc-r">↺ Cruce real</button></div><p class="note" id="alc-sum" style="margin:6px 0 0;color:var(--ink)"></p>`:""}`;
+  ${c?`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:2px 0 0"><label class="note">Cruce de estudio <input type="range" id="alc-d" min="0" max="${Math.floor(Ltot)}" step="1" value="${Math.round(A.dc!=null?A.dc:c.d)}" style="vertical-align:middle;width:220px"></label><label class="note">Rasante (m) <input type="number" id="alc-z" step="0.1" value="${A.zr!=null?A.zr:(c.zr!=null?c.zr.toFixed(2):"")}" style="width:96px"></label><label class="note">Pendiente del tubo (%) <input type="number" id="alc-s" step="0.1" min="0.5" max="10" value="${A.sp!=null?A.sp:(c.sz&&c.sz.s?c.sz.s:"")}" style="width:70px"></label><button type="button" class="btn" id="alc-r">↺ Cruce real</button><button type="button" class="btn" onclick="alcDxf()" title="Corte longitudinal con cotas reales y planta en UTM 19N WGS84, por capas">⇩ Prediseño DXF</button><button type="button" class="btn" onclick="alcKmz()" title="Esquema en planta con la ficha; se puede volver a importar como objeto de consulta">⇩ Prediseño KMZ</button><button type="button" class="btn" onclick="document.getElementById('alc-file').click()" title="Importa un prediseño exportado y lo deja en la planta">⇪ Importar prediseño</button></div><p class="note" id="alc-sum" style="margin:6px 0 0;color:var(--ink)"></p>`:""}`;
   box.innerHTML=`<b>Prediseño de alcantarilla</b><div id="alc-res" style="margin-top:4px"></div><div class="chart" id="alc-det" style="margin-top:6px"></div>
   <p class="note" style="margin-top:6px">Prediseño referencial para comparar ubicaciones de cruce; no constituye diseño. Lecho interpolado entre las curvas del MDT 8 m; cruce perpendicular al eje, sin esviaje; corona de 10.00 m y taludes de relleno 1.5:1; tubo de hormigón armado con su diámetro exterior (pared tipo B), línea de flujo (borde inferior del tubo) al nivel del lecho en el cabezal de entrada; el tubo llega o pasa, en ambos lados, el punto de control donde su clave corta la proyección del talud (punto naranja); largo de cabezal a cabezal redondeado al múltiplo de 1.07 m y repartido a ambos lados (válido para cruce perpendicular); el cabezal sube 0.30 m sobre la clave y su viga de coronamiento queda fuera del talud; aletas y losas con el talud 1.5:1 y dentellón de 0.60 m (dimensiones del esquema: muro y viga de 0.30 m, losa de 0.20 m); 0.60 m de recubrimiento bajo la ${c&&c.kind==="eje"?"subrasante":"rasante"}; tubo a la pendiente del prediseño del cruce (velocidad escalada con la raíz de la pendiente al cambiarla). La escalera de disipación arranca al final de la losa de salida, con el dentellón como primer escalón, y baja a 1.5:1 hasta el lecho; sus peldaños y la disipación para entregar menos de 4 m/s al cauce natural los define el proyectista. Al mover el cruce de estudio la rasante se mantiene en la cota indicada.</p>`;
   ctl.querySelectorAll("#alc-h button").forEach(b=>b.onclick=()=>{const h=+b.dataset.h,c=A.cr[A.k];if(c&&c.seg0==null)c.seg0=A.SG[Math.min(A.SG.length-1,c.i)];window._alcKeep=c?{kind:c.kind,id:c.id,dcSet:A.dc!=null,zr:A.zr,sp:A.sp,c,off:A.dc!=null?A.dc-c.d:0}:null;if(c&&A.SG){const d=A.dc!=null?A.dc:c.d,P=A.P;let i=1;while(i<A.cum.length-1&&A.cum[i]<d)i++;const f=Math.max(0,Math.min(1,(d-A.cum[i-1])/Math.max(1e-9,A.cum[i]-A.cum[i-1]))),q=[P[i-1][0]+f*(P[i][0]-P[i-1][0]),P[i-1][1]+f*(P[i][1]-P[i-1][1])];cauVer(A.SG[Math.min(A.SG.length-1,i)],q[0],q[1],h)}else cauVer(A.ci,A.lat,A.lon,h)});
@@ -2124,6 +2126,80 @@ window.alcPanel=function(LL,pts,Ltot){const box=$("#alc-box"),ctl=$("#alc-ctl");
  else if(R.msg)t+=row("Prediseño",R.msg);
  res.innerHTML=t+"</table>";det.innerHTML=R.ok?alcDetail(window.PTG?PTG.pts:[],R):""};
 window.cauPath=cauPath;
+/* ---- exportar e importar el esquema del prediseño (DXF y KMZ) ---- */
+function alcSecGeom(R,zb){const E=[],add=(k,pts,cl)=>E.push({k,pts,cl:!!cl}),top=z=>z+R.De+R.hs,rc=(k,x0,x1,z0,z1)=>add(k,[[x0,z0],[x1,z0],[x1,z1],[x0,z1]],1);
+ const a=Math.min(R.du,R.ua)-5,b=Math.max(R.dd,R.da,R.st?R.st.d1:0)+5,bed=[];for(let d=a;d<=b+1e-6;d+=0.5)bed.push([d,zb(d)]);add("TERRENO",bed);
+ const fb=[];for(let d=R.dd;d>=R.du;d-=0.5)fb.push([d,zb(d)]);add("RELLENO",[[R.du,zb(R.du)],[R.dc-5,R.zr],[R.dc+5,R.zr],[R.dd,zb(R.dd)]].concat(fb),1);
+ add("RASANTE",[[R.dc-5,R.zr],[R.dc+5,R.zr]]);add("TUBO",[[R.d1,R.zi],[R.d2,R.zo],[R.d2,R.zo+R.De],[R.d1,R.zi+R.De]],1);add("FLUJO",[[R.d1,R.zi],[R.d2,R.zo]]);
+ rc("CABEZAL",R.d1-R.tw,R.d1,R.zi-R.ls,top(R.zi));rc("CABEZAL",R.d1-R.tw-0.1,R.d1+0.1,top(R.zi),top(R.zi)+R.hv);rc("CABEZAL",R.d2,R.d2+R.tw,R.zo-R.ls,top(R.zo));rc("CABEZAL",R.d2-0.1,R.d2+R.tw+0.1,top(R.zo),top(R.zo)+R.hv);
+ add("ALETA",[[R.d1-R.tw,top(R.zi)],[R.ua,R.zi],[R.d1-R.tw,R.zi]],1);add("ALETA",[[R.d2+R.tw,top(R.zo)],[R.da,R.zo],[R.d2+R.tw,R.zo]],1);
+ rc("LOSA",R.ua,R.d1,R.zi-R.ls,R.zi);rc("LOSA",R.d2,R.da,R.zo-R.ls,R.zo);rc("DENTELLON",R.ua,R.ua+R.tw,R.zi-R.dn,R.zi);rc("DENTELLON",R.da-R.tw,R.da,R.zo-R.dn,R.zo);
+ if(R.st){const s=R.st,n=Math.max(1,Math.round(s.dz/0.6)),p=[[s.d0,s.z0]];for(let k=1;k<=n;k++){const d=s.d0+s.dh*k/n;p.push([d,s.z0-s.dz*(k-1)/n],[d,s.z0-s.dz*k/n])}add("ESCALERA",p)}
+ return E}
+function alcPlan(A,R){const o=[R.pos.lat,R.pos.lon],kx=degLon(o[0]),ky=degLat(o[0]),xy=(la,lo)=>[(lo-o[1])*kx,(la-o[0])*ky],ll=p=>[o[0]+p[1]/ky,o[1]+p[0]/kx],at=d=>{const p=alcPos(A,d);return xy(p.lat,p.lon)};
+ const n=R.sz.n,De=R.De,sep=De/2,Wi=n*De+(n-1)*sep,hw=Wi/2+R.tw,pi=at(R.d1),po=at(R.d2),ux=po[0]-pi[0],uy=po[1]-pi[1],un=Math.hypot(ux,uy)||1,t=[ux/un,uy/un],nn=[-t[1],t[0]];
+ const pt=(b,a,s)=>[b[0]+t[0]*a+nn[0]*s,b[1]+t[1]*a+nn[1]*s],G=[],add=(k,p,cl)=>G.push({k,cl:!!cl,xy:p}),wl=R.la,ws=hw+wl*Math.tan(Math.PI/6);
+ for(let k=0;k<n;k++){const of=-(Wi-De)/2+k*(De+sep);add("TUBO",[pt(pi,0,of-De/2),pt(po,0,of-De/2),pt(po,0,of+De/2),pt(pi,0,of+De/2)],1);add("FLUJO",[pt(pi,0,of),pt(po,0,of)])}
+ add("CABEZAL",[pt(pi,-R.tw,-hw),pt(pi,0,-hw),pt(pi,0,hw),pt(pi,-R.tw,hw)],1);add("CABEZAL",[pt(po,0,-hw),pt(po,R.tw,-hw),pt(po,R.tw,hw),pt(po,0,hw)],1);
+ add("ALETA",[pt(pi,-R.tw,-hw),pt(pi,-R.tw-wl,-ws)]);add("ALETA",[pt(pi,-R.tw,hw),pt(pi,-R.tw-wl,ws)]);add("ALETA",[pt(po,R.tw,-hw),pt(po,R.tw+wl,-ws)]);add("ALETA",[pt(po,R.tw,hw),pt(po,R.tw+wl,ws)]);
+ add("LOSA",[pt(pi,-R.tw,-hw),pt(pi,-R.tw-wl,-ws),pt(pi,-R.tw-wl,ws),pt(pi,-R.tw,hw)],1);add("LOSA",[pt(po,R.tw,-hw),pt(po,R.tw+wl,-ws),pt(po,R.tw+wl,ws),pt(po,R.tw,hw)],1);
+ add("DENTELLON",[pt(pi,-R.tw-wl,-ws),pt(pi,-R.tw-wl,ws)]);add("DENTELLON",[pt(po,R.tw+wl,-ws),pt(po,R.tw+wl,ws)]);
+ if(R.st){const a0=R.tw+wl;add("ESCALERA",[pt(po,a0,-ws),pt(po,a0+R.st.dh,-ws),pt(po,a0+R.st.dh,ws),pt(po,a0,ws)],1);const m=Math.max(1,Math.round(R.st.dz/0.6));for(let k=1;k<m;k++){const a=a0+R.st.dh*k/m;add("ESCALERA",[pt(po,a,-ws),pt(po,a,ws)])}}
+ add("CORONA",[pt(at(R.dc),-5,-hw-3),pt(at(R.dc),-5,hw+3)]);add("CORONA",[pt(at(R.dc),5,-hw-3),pt(at(R.dc),5,hw+3)]);
+ add("CAUCE",A.P.map(p=>xy(p[0],p[1])));
+ return G.map(g=>({k:g.k,cl:g.cl,ll:g.xy.map(ll)}))}
+function alcRows(){return [...document.querySelectorAll("#alc-res tr")].map(tr=>[...tr.children].map(td=>td.innerText.trim()))}
+function alcPack(){const A=window.PTALC,R=A&&A.res,c=A&&A.cr[A.k];if(!R||!R.ok||!c||!R.pos)return null;
+ let i=1;while(i<A.cum.length-1&&A.cum[i]<R.dc)i++;
+ const cc={kind:c.kind,id:c.id||null,lbl:c.lbl,zlbl:c.zlbl,zr:c.zr,lat:c.lat,lon:c.lon,seg0:c.seg0!=null?c.seg0:A.SG[Math.min(A.SG.length-1,c.i)],crz:c.sz&&c.sz.r?c.sz.r[10]:null,src:c.sz&&c.sz.src,A:c.sz&&c.sz.A};
+ const r6=v=>Math.round(v*1e7)/1e7,plan=alcPlan(A,R).map(g=>({k:g.k,cl:g.cl,ll:g.ll.map(p=>[r6(p[0]),r6(p[1])])}));
+ return {v:1,app:"PPD",t:new Date().toISOString(),lbl:c.lbl+(A.dc!=null?` · cruce de estudio a ${fmt(R.dc-c.d,0)} m del real`:""),lat:r6(R.pos.lat),lon:r6(R.pos.lon),E:+R.pos.E.toFixed(2),N:+R.pos.N.toFixed(2),
+  off:R.pos.n?alcOff(R.pos.n):"",ci:A.SG[Math.min(A.SG.length-1,i)],half:A.half,kind:c.kind,id:c.id||null,dOff:A.dc!=null?A.dc-c.d:0,dcSet:A.dc!=null,zr:A.zr,sp:A.sp,c:cc,
+  tubo:`${R.sz.n>1?R.sz.n+" × ":""}${R.sz.D}"`,L:+R.L.toFixed(2),nt:R.nt,rows:alcRows(),plan}}
+function alcDxf(){const A=window.PTALC,R=A&&A.res,g=window.PTG;if(!R||!R.ok||!g)return;const zb=alcZb(g.pts),pk=alcPack();if(!pk)return;
+ const LAY=[["PD_TERRENO",3],["PD_RELLENO",33],["PD_RASANTE",7],["PD_TUBO",8],["PD_FLUJO",5],["PD_CABEZAL",4],["PD_ALETA",4],["PD_LOSA",4],["PD_DENTELLON",4],["PD_ESCALERA",5],["PD_TEXTO",7],["PL_TUBO",8],["PL_FLUJO",5],["PL_CABEZAL",4],["PL_ALETA",4],["PL_LOSA",4],["PL_DENTELLON",4],["PL_ESCALERA",5],["PL_CORONA",7],["PL_CAUCE",150],["PL_TEXTO",7]];
+ const o=[],w=(c,v)=>o.push(c,v);w(0,"SECTION");w(2,"HEADER");w(9,"$ACADVER");w(1,"AC1009");w(9,"$INSUNITS");w(70,6);w(0,"ENDSEC");
+ w(0,"SECTION");w(2,"TABLES");w(0,"TABLE");w(2,"LTYPE");w(70,1);w(0,"LTYPE");w(2,"CONTINUOUS");w(70,0);w(3,"Solid line");w(72,65);w(73,0);w(40,"0.0");w(0,"ENDTAB");
+ w(0,"TABLE");w(2,"LAYER");w(70,LAY.length);LAY.forEach(([n,c])=>{w(0,"LAYER");w(2,n);w(70,0);w(62,c);w(6,"CONTINUOUS")});w(0,"ENDTAB");w(0,"ENDSEC");w(0,"SECTION");w(2,"ENTITIES");
+ const pl=(lay,P,cl)=>{w(0,"POLYLINE");w(8,lay);w(66,1);w(70,cl?1:0);P.forEach(p=>{w(0,"VERTEX");w(8,lay);w(10,p[0].toFixed(3));w(20,p[1].toFixed(3));w(30,"0.0")});w(0,"SEQEND");w(8,lay)},tx=(lay,x,y,h,t)=>{w(0,"TEXT");w(8,lay);w(10,x.toFixed(3));w(20,y.toFixed(3));w(30,"0.0");w(40,h);w(1,String(t).replace(/·/g,"-").replace(/×/g,"x").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^\x20-\x7e]/g,""))};
+ // corte longitudinal: X = distancia al cruce de estudio (m, + aguas abajo); Y = cota real (m)
+ alcSecGeom(R,zb).forEach(e=>pl("PD_"+e.k,e.pts.map(p=>[p[0]-R.dc,p[1]]),e.cl));
+ const zt=R.zr+3;tx("PD_TEXTO",-15,zt+2.5,0.5,`PREDISENO DE ALCANTARILLA - ${pk.lbl}`);tx("PD_TEXTO",-15,zt+1.7,0.35,`Corte longitudinal: X = distancia al cruce (m, + aguas abajo), Y = cota (m). ${pk.tubo} L = ${fmt(R.L,2)} m de cabezal a cabezal, ${fmt(R.sp,1)} %`);
+ tx("PD_TEXTO",-15,zt+1.1,0.35,`N ${R.pos.N.toFixed(2)}  E ${R.pos.E.toFixed(2)} (UTM 19N WGS84) - ${pk.off}`);tx("PD_TEXTO",R.ua-R.dc,R.zi-R.dn-0.8,0.3,`Piso losa entrada ${R.zi.toFixed(2)}`);tx("PD_TEXTO",R.d2-R.dc,R.zo-R.dn-0.8,0.3,`Piso losa salida ${R.zo.toFixed(2)}`);
+ tx("PD_TEXTO",-5,R.zr+0.3,0.3,`Rasante ${R.zr.toFixed(2)}`);tx("PD_TEXTO",-15,zt+0.5,0.3,"Prediseno referencial (esquema): no constituye diseno; lo dimensiona el proyectista.");
+ // planta en UTM 19N WGS84
+ pk.plan.forEach(gm=>pl("PL_"+gm.k,gm.ll.map(p=>{const u=toUTM19(p[0],p[1]);return [u[0],u[1]]}),gm.cl));tx("PL_TEXTO",R.pos.E+3,R.pos.N+3,1,`${pk.tubo} - ${pk.lbl}`);
+ w(0,"ENDSEC");w(0,"EOF");bajar(`Prediseno alcantarilla ${pk.lbl.replace(/[^\w+.\- ]+/g,"").slice(0,60)}.dxf`,o.join("\r\n"),"application/dxf")}
+const KCOL={TUBO:"ff495057",FLUJO:"ffc27119",CABEZAL:"ff85720b",ALETA:"ff85720b",LOSA:"ffe8d966",DENTELLON:"ff85720b",ESCALERA:"ffc27119",CORONA:"ff343a40",CAUCE:"ffd16f1f"};
+function alcKmz(){const pk=alcPack();if(!pk)return;const x=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+ const desc=`<table>${pk.rows.map(r=>`<tr><td><b>${x(r[0])}</b></td><td>${x(r[1]||"")}</td></tr>`).join("")}</table><p>Prediseño referencial (esquema); no constituye diseño. Lo dimensiona el proyectista.</p>`;
+ let k=`<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>${x("Prediseño · "+pk.lbl)}</name>`;
+ Object.entries(KCOL).forEach(([n,c])=>k+=`<Style id="${n}"><LineStyle><color>${c}</color><width>${n==="CAUCE"?2:3}</width></LineStyle><PolyStyle><color>66${c.slice(2)}</color></PolyStyle></Style>`);
+ k+=`<Style id="PT"><IconStyle><color>ffc27119</color><scale>1.1</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle></Style>`;
+ k+=`<Placemark><name>${x(pk.tubo+" · "+pk.lbl)}</name><description><![CDATA[${desc}]]></description><styleUrl>#PT</styleUrl><ExtendedData><Data name="ppd_alc"><value>${x(JSON.stringify(pk))}</value></Data></ExtendedData><Point><coordinates>${pk.lon},${pk.lat},0</coordinates></Point></Placemark><Folder><name>Esquema en planta</name>`;
+ pk.plan.forEach(g=>{const cs=g.ll.concat(g.cl?[g.ll[0]]:[]).map(p=>`${p[1]},${p[0]},0`).join(" ");k+=`<Placemark><name>${g.k.toLowerCase()}</name><styleUrl>#${g.k}</styleUrl>${g.cl?`<Polygon><outerBoundaryIs><LinearRing><coordinates>${cs}</coordinates></LinearRing></outerBoundaryIs></Polygon>`:`<LineString><tessellate>1</tessellate><coordinates>${cs}</coordinates></LineString>`}</Placemark>`});
+ k+=`</Folder></Document></kml>`;const blob=window.zipStore("doc.kml",new TextEncoder().encode(k)),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`Prediseno alcantarilla ${pk.lbl.replace(/[^\w+.\- ]+/g,"").slice(0,60)}.kmz`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+/* prediseños importados: objetos de consulta en la planta */
+window.ALCIMP=[];let alcLay=null;const LSK="ppdAlcImp";
+const alcSave=()=>{try{localStorage.setItem(LSK,JSON.stringify(ALCIMP))}catch(e){}};
+const esA=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function alcPopHtml(o,i){return `<b>Prediseño importado · ${esA(o.tubo)}</b><table class="ptab">${(o.rows||[]).map(r=>`<tr><td>${esA(r[0])}</td><td>${esA(r[1])}</td></tr>`).join("")}</table><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn primary" onclick="alcReopen(${i})">⛰ Reabrir el análisis</button><button type="button" class="btn" onclick="alcRemove(${i})">Quitar</button></div>`}
+function alcDraw(){const m=window.PPDMAP;if(!m||!window.L)return;if(!alcLay)alcLay=L.layerGroup().addTo(m);alcLay.clearLayers();
+ ALCIMP.forEach((o,i)=>{(o.plan||[]).forEach(g=>{const c="#"+(KCOL[g.k]||"ff1971c2").slice(2).match(/../g).reverse().join(""),st={color:c,weight:g.k==="CAUCE"?2:3,opacity:.9,fillOpacity:.35,interactive:false};(g.cl?L.polygon(g.ll,st):L.polyline(g.ll,st)).addTo(alcLay)});
+  L.circleMarker([o.lat,o.lon],{radius:8,color:"#fff",weight:2.5,fillColor:"#e8590c",fillOpacity:1}).bindTooltip(`Prediseño · ${esA(o.tubo)} · ${esA(o.lbl)}`).bindPopup(alcPopHtml(o,i),{maxWidth:420,className:"q-pop"}).addTo(alcLay)})}
+const alcValid=o=>o&&o.v===1&&isFinite(o.lat)&&isFinite(o.lon)&&Array.isArray(o.plan)&&o.plan.every(g=>Array.isArray(g.ll)&&g.ll.every(p=>isFinite(p[0])&&isFinite(p[1])));
+window.alcImportTxt=function(txt,name){let o=null;try{const xd=new DOMParser().parseFromString(txt,"application/xml"),d=[...xd.getElementsByTagNameNS("*","Data")].find(e=>e.getAttribute("name")==="ppd_alc"),v=d&&d.getElementsByTagNameNS("*","value")[0];o=v?JSON.parse(v.textContent):null}catch(e){o=null}
+ if(!alcValid(o)){alert("El archivo no contiene un prediseño de alcantarilla exportado desde el PPD.");return}
+ const k=ALCIMP.findIndex(p=>Math.abs(p.lat-o.lat)<1e-7&&Math.abs(p.lon-o.lon)<1e-7&&p.t===o.t);if(k>=0)ALCIMP[k]=o;else ALCIMP.push(o);alcSave();
+ if(typeof show==="function")show("map");setTimeout(()=>{alcDraw();if(window.PPDMAP)PPDMAP.setView([o.lat,o.lon],17)},300)};
+window.alcImportFile=async function(f){try{if(!window.unzipKml&&typeof show==="function"){show("map");for(let k=0;k<50&&!window.unzipKml;k++)await new Promise(r=>setTimeout(r,100))}const buf=await f.arrayBuffer();const txt=/\.kmz$/i.test(f.name)||new Uint8Array(buf.slice(0,2))[0]===0x50?await window.unzipKml(buf):new TextDecoder().decode(buf);alcImportTxt(txt,f.name)}catch(e){alert("No se pudo leer el archivo: "+e.message)}};
+window.alcRemove=function(i){ALCIMP.splice(i,1);alcSave();if(window.PPDMAP)PPDMAP.closePopup();alcDraw()};
+window.alcReopen=function(i){const o=ALCIMP[i];if(!o)return;if(window.PPDMAP)PPDMAP.closePopup();const c=Object.assign({},o.c);
+ if(c.crz!=null){const r=(D.CRZ||[]).find(r=>r[10]===c.crz);c.sz=r?Object.assign(crzSz(r),{src:c.src,A:c.A}):{none:true}}else{const r=(D.CRZ||[]).reduce((b,r)=>r[13]&&r[14]&&(!b||Math.abs(Math.log(r[3]/(c.A||1)))<Math.abs(Math.log(b[3]/(c.A||1))))?r:b,null);c.sz=r?Object.assign(crzSz(r),{src:"analogia",A:c.A}):{none:true}}
+ window._alcKeep={kind:o.kind,id:o.id,dcSet:o.dcSet,zr:o.zr,sp:o.sp,c,off:o.dOff};if(typeof show==="function")show("map");setTimeout(()=>cauVer(o.ci,o.lat,o.lon,o.half),250)};
+(function rest(){if(!window.PPDMAP)return setTimeout(rest,400);try{const a=JSON.parse(localStorage.getItem(LSK)||"[]");if(Array.isArray(a))window.ALCIMP=a.filter(alcValid)}catch(e){}alcDraw()})();
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="alc-file"){const f=e.target.files[0];e.target.value="";if(f)alcImportFile(f)}});
+window.alcDxf=alcDxf;window.alcKmz=alcKmz;
 // centra la vista ampliada del perfil en la ubicación analizada (cruce de estudio o cruce real), con sus datos actuales
 window.alcCenter=function(ch,X,Y,LL){const A=window.PTALC;if(!alcOk(LL)||!A.res||A.res.dc==null)return;const sv=ch.querySelector("svg");if(!sv)return;const vb=sv.viewBox.baseVal,R=A.res,z=R.zr!=null?(R.zr+R.bed)/2:R.bed;
  ch.scrollLeft=Math.max(0,X(R.dc)/vb.width*ch.scrollWidth-ch.clientWidth/2);ch.scrollTop=Math.max(0,Y(z)/vb.height*ch.scrollHeight-ch.clientHeight/2)};
