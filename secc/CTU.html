@@ -107,12 +107,15 @@ ul{margin:0 0 12px 18px;padding:0}li{margin:4px 0}
 </section>
 <section class="panel" id="p-ba" role="tabpanel" hidden>
  <h2>Balance de materiales por tramo del trazado único</h2>
- <p class="small">Saldo dentro de cada tramo: corte aprovechable menos relleno (el relleno incluye la reposición del descapote). Positivo: material que sobra y se puede llevar a un tramo vecino. Negativo: material que hay que traer. El descapote (capa vegetal) es material inservible y no se aprovecha. Los dos parámetros no tienen dato todavía; los valores iniciales (0 % y 1.00) son un escenario neutro, no un resultado.</p>
+ <p class="small">Saldo dentro de cada tramo: corte aprovechable menos relleno (el relleno incluye la reposición del descapote). Positivo: material que sobra y se puede llevar a un tramo vecino. Negativo: material que hay que traer. El descapote (capa vegetal) es material inservible y no se aprovecha. Corte aprovechable = corte bruto × (1 − % inservible) × factor. El descapote ya sale aparte, así que el % inservible es solo el material no apto que queda en el corte. Factor = m³ de terraplén compactado que da 1 m³ de corte en banco: menor que 1 si el material se contrae al compactar (suelos y arcillas, 0.85 – 0.95), mayor que 1 si se esponja (caliza fragmentada y roca, 1.05 – 1.30). Valores iniciales: 5 % y 1.00, hipótesis hasta los ensayos.</p>
  <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px">
-  <div><label for="bi" class="small">Material inservible en el corte: <b id="biv"></b></label><input type="range" id="bi" min="0" max="60" step="5" value="0"></div>
-  <div><label for="bf" class="small">Factor banco → compactado: <b id="bfv"></b></label><input type="range" id="bf" min="0.80" max="1.20" step="0.01" value="1.00"></div>
+  <div><label for="bi" class="small">Material inservible en el corte: <b id="biv"></b></label><input type="range" id="bi" min="0" max="30" step="1" value="5"></div>
+  <div><label for="bf" class="small">Factor banco → compactado (m³ compactado por m³ en banco): <b id="bfv"></b></label><input type="range" id="bf" min="0.80" max="1.30" step="0.01" value="1.00"></div>
  </div>
  <div class="kpis" id="bak"></div>
+ <h2 style="margin-top:18px">Saldo total según los dos parámetros (m³)</h2>
+ <p class="small">Corte aprovechable menos relleno de todo el trazado único. Negativo: falta material.</p>
+ <div class="scroll"><table id="t-sens"></table></div>
  <div class="scroll"><table id="t-ba"></table></div>
 </section>
 <section class="panel" id="p-me" role="tabpanel" hidden>
@@ -217,6 +220,8 @@ function drawBa(){const pi=+bi.value/100,fc=+bf.value;document.getElementById('b
  const tc=sum(TR,11),tf=sum(TR,12),ta=tc*(1-pi)*fc;
  document.getElementById('t-ba').innerHTML='<thead><tr>'+['Tramo','Estaciones MOPC','Corte bruto','Descapote (material inservible)','Corte aprovechable','Relleno','Saldo del tramo'].map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+rows.join('')+`<tr class="tot"><td>Total</td><td></td><td>${f(tc)}</td><td>${f(sum(STR,2))}</td><td>${f(ta)}</td><td>${f(tf)}</td><td>${ta-tf<0?'−':'+'}${f(Math.abs(ta-tf))}</td></tr></tbody>`;
  document.getElementById('bak').innerHTML=[['Sobra en los tramos con saldo positivo',f(ex)+' m³'],['Falta en '+nd+' tramos',f(-de)+' m³'],['Saldo total del trazado',(ta-tf<0?'−':'+')+f(Math.abs(ta-tf))+' m³']].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('')}
+const sens=document.getElementById('t-sens');{const PI=[0,5,10,15,20],FC=[0.85,0.90,0.95,1.00,1.05,1.10,1.15,1.20],tc=sum(TR,11),tf=sum(TR,12);
+ sens.innerHTML='<thead><tr><th>Inservible \\ factor</th>'+FC.map(v=>`<th>${v.toFixed(2)}</th>`).join('')+'</tr></thead><tbody>'+PI.map(p=>`<tr><td>${p} %</td>`+FC.map(v=>{const x=tc*(1-p/100)*v-tf;return `<td style="color:${x<0?'var(--s2)':'inherit'}">${x<0?'−':'+'}${f(Math.abs(x))}</td>`}).join('')+'</tr>').join('')+'</tbody>'}
 bi.addEventListener('input',drawBa);bf.addEventListener('input',drawBa);drawBa();
 }
 </script>
