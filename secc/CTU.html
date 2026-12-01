@@ -9,7 +9,7 @@
    COLOUR piedra #e7e4df, negro, ladrillo #c8371e para el trazado único, azul pizarra para el eje ajustado, gris para el MOPC
    TYPE Schibsted Grotesk 800 títulos + Schibsted Grotesk texto
    LAYOUT laptop: título y cifras arriba, pestañas, gráfico ancho, tabla debajo; teléfono: todo apilado */
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5850,#a9a298);--rule:light-dark(#cfc9c0,#3a3530);--s0:light-dark(#77716a,#a8a29a);--s1:light-dark(#2f5f8f,#7fa8d6);--s2:light-dark(#c8371e,#ff6a4d);--hi:light-dark(#f6e3dc,#3a221c)}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--panel:light-dark(#fff,#211e1b);--ink:light-dark(#141210,#eeeae4);--mute:light-dark(#5d5850,#a9a298);--rule:light-dark(#cfc9c0,#3a3530);--s0:light-dark(#77716a,#a8a29a);--s1:light-dark(#2f5f8f,#7fa8d6);--s2:light-dark(#c8371e,#ff6a4d);--s3:light-dark(#b07d1a,#e0b04a);--hi:light-dark(#f6e3dc,#3a221c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -76,13 +76,17 @@ ul{margin:0 0 12px 18px;padding:0}li{margin:4px 0}
 <section class="panel" id="p-tr" role="tabpanel" hidden>
  <h2>Cada variante contra el mismo tramo del eje MOPC</h2>
  <p class="small">Movimiento de tierra total (corte + relleno) del eje MOPC mejorado a 12 % y del trazado único, tramo homólogo por tramo homólogo. Sombreado: tramos con variante. D − B′ mide el efecto de la variante con la misma pendiente máxima de 12 %; en la T6 incluye además el valle a 4 m. La columna «Eje MOPC sin mejorar (16 %)» es el eje del MOPC con su pendiente máxima actual, como referencia del costo de llevarlo a 12 %. Negativo en D − B′: la variante mueve menos tierra que mejorar el eje. Las cifras por km (pestaña Por km) reparten las mismas cantidades por kilómetro y no coinciden tramo a tramo en las fronteras; los totales sí cierran.</p>
+ <div class="legend" id="lg-tr"></div>
  <div class="fig" id="f-tr"></div>
  <div class="scroll"><table id="t-tr"></table></div>
 </section>
 <section class="panel" id="p-te" role="tabpanel" hidden>
  <div class="cols"><div>
  <h2>Entre los km 12 y 30 el DEM queda 10 a 20 m sobre la subrasante del MOPC</h2>
- <div class="fig sm" id="f-te"></div></div>
+ <div class="fig sm" id="f-te"></div>
+ <h2 style="margin-top:16px;font-size:18px">Corte por km del eje MOPC</h2>
+ <div class="legend" id="lg-te"></div>
+ <div class="fig sm" id="f-te2"></div></div>
  <div><p>La subrasante del MOPC va pegada a su propio levantamiento: sus cuadros dan <b>363,000 m³</b> de excavación y <b>375,000 m³</b> de relleno. La misma subrasante puesta sobre el DEM 8×8 da <b id="bc">6,404,482 m³</b> de corte.</p>
  <p>Esa diferencia es de terreno, no de diseño. No hay todavía una explicación única; las posibles son:</p><ul><li>referencia vertical o transformación de cotas distinta;</li><li>control y precisión distintos entre levantamientos (deriva del MOPC);</li><li>vegetación incluida en la superficie del DEM (copa del pinar en la parte alta);</li><li>correspondencia entre el eje y las estaciones.</li></ul><p>Se resuelve con el LiDAR clasificado y puntos GNSS independientes sobre la superficie del camino entre los km 12 y 30. Hasta entonces, el levantamiento del MOPC y el DEM no se usan indistintamente en una comparación económica.</p>
  <p class="small">Por eso la comparación de diseño se hace con la rasante ajustada al DEM en ambos ejes, no con la subrasante del MOPC.</p></div></div>
@@ -143,7 +147,7 @@ ul{margin:0 0 12px 18px;padding:0}li{margin:4px 0}
  <p class="small">Calculada al abrir la página con los mismos datos que muestran las pestañas: los totales por km del eje MOPC, por km del trazado actualizado y por tramo deben coincidir.</p>
  <div class="scroll"><table id="t-cie"></table></div>
 </section>
-<p class="small" style="margin-top:14px">v1.2 · Gerencia de Ingeniería · Carretera Pedernales – Puerto Escondido · 30-NOV-2026 · Unidades: corte e inservible en m³ en banco; relleno en m³ compactados (volumen geométrico del terraplén)</p>
+<p class="small" style="margin-top:14px">v1.3 · Gerencia de Ingeniería · Carretera Pedernales – Puerto Escondido · 30-NOV-2026 · Unidades: corte e inservible en m³ en banco; relleno en m³ compactados (volumen geométrico del terraplén)</p>
 </div></div>
 <div class="tip" id="tip" hidden></div>
 <script>
@@ -204,12 +208,25 @@ function setMode(m){mode=m;KM=m=='n'?KN:K;document.getElementById('m-n').setAttr
  document.getElementById('kmp').textContent=m=='n'?'Kilometraje del trazado actualizado (eje MOPC con T1–T15). El MOPC y el eje ajustado se llevan a este kilometraje por tramo homólogo. Corte hacia arriba, relleno hacia abajo.':'Kilometraje del eje MOPC. En los tramos con variante, el trazado único se reparte por proporción de longitud. Corte hacia arriba, relleno hacia abajo.';
  tableKm();drawKm()}
 document.getElementById('mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setMode(b.id=='m-n'?'n':'o')});
-const ft=document.getElementById('f-tr');const V=TR.filter(r=>!r[0].startsWith('MOPC'));
-function drawTr(){const W=ft.clientWidth;if(!W)return;const lw=W<520?70:110,rh=24,H=V.length*rh+34;ft.style.minHeight=H+'px';const mx=Math.max(...V.map(r=>Math.max(r[9]+r[10],r[11]+r[12])));const sx=(W-lw-150)/mx;let g='';
- V.forEach((r,i)=>{const y=10+i*rh;const a=(r[9]+r[10])*sx,b=(r[11]+r[12])*sx;g+=`<text x="${lw-8}" y="${y+12}" text-anchor="end">${r[0].replace(' · opción 6',' op. 6')}</text><rect x="${lw}" y="${y+2}" width="${a}" height="8" fill="var(--s1)"/><rect x="${lw}" y="${y+11}" width="${b}" height="8" fill="var(--s2)"/><text x="${lw+Math.max(a,b)+6}" y="${y+14}">B′ ${fk(r[9]+r[10])} · D ${fk(r[11]+r[12])}</text><rect class="hit" data-i="${i}" x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`});
- g+=`<text x="${lw}" y="${H-6}">azul: eje MOPC mejorado a 12 % · rojo: trazado único (m³ de corte + relleno)</text>`;
- ft.innerHTML=`<svg>${g}</svg>`;ft.querySelectorAll('.hit').forEach(h=>{h.addEventListener('mousemove',ev=>{const r=V[+h.dataset.i];tipAt(ev,`<b>${r[0]}</b> · ${f(r[3])} m → ${f(r[4])} m<br>Eje ajustado: ${f(r[9])} / ${f(r[10])}<br>Trazado único: ${f(r[11])} / ${f(r[12])}<br>MOPC cuadros: ${f(r[5])} / ${f(r[6])}`)});h.addEventListener('mouseleave',hideTip)})}
+const ft=document.getElementById('f-tr');const VI=TR.map((r,i)=>i).filter(i=>!TR[i][0].startsWith('MOPC'));
+const STR_=[{k:'m',n:'MOPC (cuadros)',c:'--s0',t:'MOPC',v:i=>TR[i][5]+TR[i][6],on:false},{k:'b16',n:'Eje MOPC sin mejorar (16 %)',c:'--s3',t:'16 %',v:i=>G16[i],on:false},{k:'b',n:'Eje MOPC mejorado a 12 % (B′)',c:'--s1',t:'B′',v:i=>TR[i][9]+TR[i][10],on:true},{k:'d',n:'Trazado único (D)',c:'--s2',t:'D',v:i=>TR[i][11]+TR[i][12],on:true}];
+document.getElementById('lg-tr').innerHTML=STR_.map(o=>`<label><input type="checkbox" id="ct-${o.k}" ${o.on?'checked':''}><span class="sw" style="background:var(${o.c})"></span>${o.n}</label>`).join('');
+STR_.forEach(o=>document.getElementById('ct-'+o.k).addEventListener('change',e=>{o.on=e.target.checked;drawTr()}));
+function drawTr(){const W=ft.clientWidth;if(!W)return;const act=STR_.filter(o=>o.on);const nb=Math.max(1,act.length),bh=8,rh=Math.max(24,nb*(bh+1)+6),lw=W<520?70:110,H=VI.length*rh+34;ft.style.minHeight=H+'px';
+ const mx=Math.max(1,...VI.flatMap(i=>act.map(o=>o.v(i))));const sx=(W-lw-(W<520?110:230))/mx;let g='';
+ VI.forEach((ti,k)=>{const y=10+k*rh;let mxw=0;act.forEach((o,j)=>{const w=o.v(ti)*sx;mxw=Math.max(mxw,w);g+=`<rect x="${lw}" y="${y+2+j*(bh+1)}" width="${w}" height="${bh}" fill="var(${o.c})"/>`});
+  g+=`<text x="${lw-8}" y="${y+12}" text-anchor="end">${TR[ti][0].replace(' · opción 6',' op. 6')}</text><text x="${lw+mxw+6}" y="${y+12}">${act.map(o=>o.t+' '+fk(o.v(ti))).join(' · ')}</text><rect class="hit" data-i="${ti}" x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>`});
+ g+=`<text x="${lw}" y="${H-6}">m³ de corte + relleno por variante, contra el mismo tramo del eje MOPC</text>`;
+ ft.innerHTML=`<svg>${g}</svg>`;ft.querySelectorAll('.hit').forEach(h=>{h.addEventListener('mousemove',ev=>{const i=+h.dataset.i,r=TR[i];tipAt(ev,`<b>${r[0]}</b> · ${f(r[3])} m → ${f(r[4])} m<br>`+STR_.map(o=>`${o.n}: ${f(o.v(i))}`).join('<br>'))});h.addEventListener('mouseleave',hideTip)})}
 draws.push(drawTr);new ResizeObserver(drawTr).observe(ft);
+const fte2=document.getElementById('f-te2');const STE=[{k:'m',n:'MOPC (cuadros)',c:'--s0',i:3,on:true},{k:'b',n:'Subrasante MOPC sobre el DEM (B)',c:'--s2',i:5,on:true},{k:'p',n:'Eje MOPC mejorado a 12 % (B′)',c:'--s1',i:7,on:false}];
+document.getElementById('lg-te').innerHTML=STE.map(o=>`<label><input type="checkbox" id="ce-${o.k}" ${o.on?'checked':''}><span class="sw" style="background:var(${o.c})"></span>${o.n}</label>`).join('');
+STE.forEach(o=>document.getElementById('ce-'+o.k).addEventListener('change',e=>{o.on=e.target.checked;drawTe2()}));
+function drawTe2(){const W=fte2.clientWidth,H=fte2.clientHeight;if(!W)return;const m={l:58,r:8,t:12,b:30};const act=STE.filter(o=>o.on);const mx=nice(Math.max(1,...K.flatMap(r=>act.map(o=>r[o.i]))));const sy=(H-m.t-m.b)/mx,y0=H-m.b;const bw=(W-m.l-m.r)/K.length,gw=Math.max(1,(bw-2)/Math.max(1,act.length));let g='';
+ [0,mx/2,mx].forEach(v=>{const y=y0-v*sy;g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="${v?'var(--rule)':'var(--ink)'}"/><text x="${m.l-6}" y="${y+4}" text-anchor="end">${fk(v)}</text>`});
+ K.forEach((r,i)=>{const x=m.l+i*bw+1;act.forEach((o,j)=>{const h=r[o.i]*sy;g+=`<rect x="${x+j*gw}" y="${y0-h}" width="${Math.max(1,gw-.5)}" height="${h}" fill="var(${o.c})"/>`});if(i%(W<520?5:4)==0)g+=`<text x="${x+bw/2}" y="${H-10}" text-anchor="middle">${r[0]}</text>`;g+=`<rect class="hit" data-i="${i}" x="${x}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent"/>`});
+ fte2.innerHTML=`<svg>${g}</svg>`;fte2.querySelectorAll('.hit').forEach(h=>{h.addEventListener('mousemove',ev=>{const r=K[+h.dataset.i];tipAt(ev,`<b>Km ${r[0]}</b><br>`+STE.map(o=>`${o.n}: ${f(r[o.i])} m³`).join('<br>'))});h.addEventListener('mouseleave',hideTip)})}
+draws.push(drawTe2);new ResizeObserver(drawTe2).observe(fte2);
 const H2=['Tramo','Estaciones','Long. MOPC (progresivas)','Long. único (medida)','MOPC corte','MOPC relleno','B′ corte','B′ relleno','D corte','D relleno','Eje MOPC sin mejorar (16 %)','D − B′ (efecto de la variante)','D / B′','Inserv. MOPC','Inserv. B′','Inserv. D'];
 document.getElementById('t-tr').innerHTML='<thead><tr>'+H2.map(h=>`<th>${h}</th>`).join('')+'</tr></thead><tbody>'+TR.map((r,ii)=>{const d=r[11]+r[12]-r[9]-r[10];return `<tr class="${r[0].startsWith('MOPC')?'':'var'}"><td>${r[0].startsWith('MOPC')?'Eje MOPC':r[0]}</td><td>${(r[1]/1000).toFixed(2)} – ${(r[2]/1000).toFixed(2)}</td>`+[3,4,5,6,9,10,11,12].map(i=>`<td>${f(r[i])}</td>`).join('')+`<td>${f(G16[ii])}</td><td class="${d>0?'neg':''}">${d>0?'+':'−'}${f(Math.abs(d))}</td><td>${((r[11]+r[12])/Math.max(1,r[9]+r[10])).toFixed(1)}×</td><td>${f(STR[ii][0])}</td><td>${f(STR[ii][1])}</td><td>${f(STR[ii][2])}</td></tr>`}).join('')+`<tr class="tot"><td>Total</td><td></td>`+[3,4,5,6,9,10,11,12].map(i=>`<td>${f(sum(TR,i))}</td>`).join('')+`<td>${f(G16.reduce((a,b)=>a+b,0))}</td><td>${(()=>{const d=sum(TR,11)+sum(TR,12)-sum(TR,9)-sum(TR,10);return (d<0?'−':'+')+f(Math.abs(d))})()}</td><td>${((sum(TR,11)+sum(TR,12))/(sum(TR,9)+sum(TR,10))).toFixed(2)}×</td><td>${f(sum(STR,0))}</td><td>${f(sum(STR,1))}</td><td>${f(sum(STR,2))}</td></tr></tbody>`;
 const fte=document.getElementById('f-te');
