@@ -2034,23 +2034,43 @@ function alcCalc(pts,Ltot,c,A){const zb=alcZb(pts),sz=c.sz||{},dc=A.dc!=null?A.d
  R.sn=(zb(Math.max(0,dc-25))-zb(Math.min(Ltot,dc+25)))/Math.max(1,Math.min(Ltot,dc+25)-Math.max(0,dc-25))*100;
  if(zr==null){R.msg="Sin rasante conceptual en esta variante: escriba la cota de rasante para estimar el relleno.";return R}
  R.H=zr-bed;if(!sz.n){R.msg=sz.big?"Cuenca mayor de 13 km²: hidrograma y obra que define el proyectista.":sz.exceed?"El caudal excede 3 × 72\": obra especial que define el proyectista.":"Sin área de aporte para dimensionar el tubo.";return R}
- const De=alcDe(sz.D),sp=(A.sp!=null?A.sp:sz.s)/100,cv=0.60,h=0.05,uF=d=>zr-(dc-5-d)/1.5,dF=d=>zr-(d-dc-5)/1.5;R.De=De;R.sp=sp*100;R.v=sz.v*Math.sqrt(sp/(sz.s/100));
+ const De=alcDe(sz.D),sp=(A.sp!=null?A.sp:sz.s)/100,cv=0.60,hs=0.30,hv=0.30,tw=0.30,ls=0.20,dn=0.60,h=0.05,uF=d=>zr-(dc-5-d)/1.5,dF=d=>zr-(d-dc-5)/1.5;
+ R.De=De;R.sp=sp*100;R.v=sz.v*Math.sqrt(sp/(sz.s/100));Object.assign(R,{hs,hv,tw,ls,dn});
  R.Hneed=De+cv;if(R.H<R.Hneed-1e-6){R.msg=(R.H<0?`La rasante queda ${fmt(-R.H,2)} m bajo el lecho (corte): el cauce no pasa bajo la vía. Para alojar el tubo habría que subirla al menos ${fmt(R.Hneed-R.H,2)} m o resolver el cruce de otra forma; lo define el proyectista.`:`Altura de rasante sobre el lecho ${fmt(R.H,2)} m: no aloja el tubo; faltan ${fmt(R.Hneed-R.H,2)} m (mínimo ${fmt(R.Hneed,2)} m: diámetro exterior ${fmt(De,2)} m + 0.60 m de recubrimiento).`);return R}
  let du=dc-5;while(du>0&&uF(du)>zb(du))du-=h;let dd=dc+5;while(dd<Ltot&&dF(dd)>zb(dd))dd+=h;R.du=du;R.dd=dd;R.cutU=du<=0;R.cutD=dd>=Ltot;
- const d1=du;
- let z1=zb(d1);const zp=d=>z1-sp*(d-d1);let cov=Math.min(zr-(zp(dc-5)+De),zr-(zp(dc+5)+De));R.drop=0;if(cov<cv-1e-6){R.drop=cv-cov;z1-=R.drop}
- let d2=dc+5;while(d2<Ltot&&dF(d2)>zp(d2)&&zp(d2)>zb(d2))d2+=h;R.buried=zp(d2)<=zb(d2)+1e-6&&dF(d2)>zp(d2)+0.01;
- R.d1=d1;R.d2=d2;R.zi=z1;R.zo=zp(d2);R.ho=R.zo-zb(d2);R.Lh=d2-d1;R.L=Math.hypot(R.Lh,R.zi-R.zo);R.nt=Math.ceil(R.L/1.07);R.L0=10+2*1.5*(De+cv);R.zpc=zp(dc);
+ // punto de control de cada lado: donde la clave del tubo corta la proyección del talud de relleno; el tubo llega o pasa ese punto en ambos lados
+ let d1c=du;while(d1c<dc-5&&uF(d1c)-zb(d1c)<De)d1c+=h;d1c=Math.min(d1c,dc-5);
+ let ext=0,d1,z1,zp,d2c;R.drop=0;
+ for(let k=0;k<8;k++){d1=d1c-ext;z1=zb(d1);R.drop=0;zp=d=>z1-sp*(d-d1);const cov=Math.min(zr-(zp(dc-5)+De),zr-(zp(dc+5)+De));if(cov<cv-1e-6){R.drop=cv-cov;z1-=R.drop}
+  d2c=dc+5;while(d2c<Ltot&&dF(d2c)>zp(d2c)+De&&zp(d2c)>zb(d2c))d2c+=h;
+  const Lh0=d2c-d1c;R.Lcal=Math.hypot(Lh0,sp*Lh0);R.nt=Math.max(1,Math.ceil(R.Lcal/1.07-1e-6));R.L=R.nt*1.07;const e2=(R.L/Math.sqrt(1+sp*sp)-Lh0)/2;if(Math.abs(e2-ext)<0.01){ext=e2;break}ext=e2}
+ d1=d1c-ext;const d2=d2c+ext;R.d1c=d1c;R.d2c=d2c;R.ext=ext;R.buried=zp(d2c)<=zb(d2c)+1e-6&&dF(d2c)>zp(d2c)+De;
+ R.d1=d1;R.d2=d2;R.zi=z1;R.zo=zp(d2);R.ho=R.zo-zb(d2);R.Lh=d2-d1;R.L0=10+2*1.5*(De+cv);R.zpc=zp(dc);
  R.Hmin=Math.max(zp(dc-5),zp(dc+5))+De+cv-R.drop-bed;
- if(R.ho>0.3&&dd>d2){R.st={d0:d2,z0:R.zo,d1:dd,z1:zb(dd)};R.st.dz=R.st.z0-R.st.z1;R.st.dh=dd-d2;R.st.l=Math.hypot(R.st.dz,R.st.dh)}
- R.sdl=Math.min(Ltot,dd+50)-dd;R.sdn=R.sdl>=10?(zb(dd)-zb(dd+R.sdl))/R.sdl*100:0;
+ // cabezales: muro de la línea de flujo a la clave + seguridad, viga encima; aletas y losa con el talud 1.5:1; dentellón al final de la losa
+ R.hw=De+hs+hv;R.la=1.5*(De+hs);R.ua=d1-tw-R.la;R.da=d2+tw+R.la;
+ if(R.zo-zb(R.da)>0.3){let de=R.da;while(de<Ltot&&R.zo-(de-R.da)/1.5>zb(de))de+=h;R.st={d0:R.da,z0:R.zo,d1:de,z1:zb(de)};R.st.dz=R.st.z0-R.st.z1;R.st.dh=de-R.da;R.st.l=Math.hypot(R.st.dz,R.st.dh)}
+ R.under=R.zo<zb(R.da)-0.3;const de=R.st?R.st.d1:R.da;R.sdl=Math.min(Ltot,de+50)-de;R.sdn=R.sdl>=10?(zb(de)-zb(de+R.sdl))/R.sdl*100:0;
  R.ok=true;return R}
+
 function alcStair(X,Y,s){let p=`M${X(s.d0).toFixed(1)},${Y(s.z0).toFixed(1)}`;const n=Math.max(1,Math.round(s.dz/0.6));for(let k=1;k<=n;k++){const d=s.d0+s.dh*k/n,z=s.z0-s.dz*k/n;p+=`L${X(d).toFixed(1)},${Y(s.z0-s.dz*(k-1)/n).toFixed(1)}L${X(d).toFixed(1)},${Y(z).toFixed(1)}`}return p}
 function alcGeo(X,Y,R,zb,w){if(!R.ok)return "";const fill=[[R.du,zb(R.du)],[R.dc-5,R.zr],[R.dc+5,R.zr],[R.dd,zb(R.dd)]];let bed="";for(let d=R.dd;d>=R.du;d-=Math.max(0.25,(R.dd-R.du)/200))bed+=`L${X(d).toFixed(1)},${Y(zb(d)).toFixed(1)}`;
+ const rc=(x0,x1,z0,z1,f,o)=>`<path d="M${X(x0).toFixed(1)},${Y(z0).toFixed(1)}L${X(x1).toFixed(1)},${Y(z0).toFixed(1)}L${X(x1).toFixed(1)},${Y(z1).toFixed(1)}L${X(x0).toFixed(1)},${Y(z1).toFixed(1)}Z" fill="${f}" fill-opacity="${o}" stroke="#0b7285" stroke-width="${w*.7}"/>`;
  let s=`<path d="M${fill.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join("L")}${bed}Z" fill="#b08968" fill-opacity=".45" stroke="#7f5539" stroke-width="${w}"/>`;
  s+=`<line x1="${X(R.dc-5)}" y1="${Y(R.zr)}" x2="${X(R.dc+5)}" y2="${Y(R.zr)}" stroke="#343a40" stroke-width="${w*2.2}"/>`;
- s+=`<path d="M${X(R.d1)},${Y(R.zi)}L${X(R.d2)},${Y(R.zo)}L${X(R.d2)},${Y(R.zo+R.De)}L${X(R.d1)},${Y(R.zi+R.De)}Z" fill="#495057" fill-opacity=".6" stroke="#212529" stroke-width="${w*.8}"/>`;
- if(R.drop>0.05)s+=`<line x1="${X(R.d1)}" y1="${Y(zb(R.d1))}" x2="${X(R.d1)}" y2="${Y(R.zi)}" stroke="#1971c2" stroke-width="${w*1.6}"/>`;
+ // tubo de cabezal a cabezal; su borde inferior es la línea de flujo
+ s+=`<path d="M${X(R.d1)},${Y(R.zi)}L${X(R.d2)},${Y(R.zo)}L${X(R.d2)},${Y(R.zo+R.De)}L${X(R.d1)},${Y(R.zi+R.De)}Z" fill="#495057" fill-opacity=".55" stroke="#212529" stroke-width="${w*.8}"/>`;
+ s+=`<line x1="${X(R.d1)}" y1="${Y(R.zi)}" x2="${X(R.d2)}" y2="${Y(R.zo)}" stroke="#1971c2" stroke-width="${w*1.8}"/>`;
+ [[R.d1c,R.zi-R.sp/100*(R.d1c-R.d1)],[R.d2c,R.zi-R.sp/100*(R.d2c-R.d1)]].forEach(([d,z])=>{s+=`<circle cx="${X(d)}" cy="${Y(z+R.De)}" r="${3.2*w}" fill="#e8590c" stroke="#fff" stroke-width="${w}"><title>Punto de control: la clave del tubo corta la proyección del talud</title></circle>`});
+ // cabezales, aletas, losas y dentellones (esquema)
+ const C="#66d9e8",top=(z)=>z+R.De+R.hs;
+ // entrada
+ s+=`<path d="M${X(R.d1-R.tw)},${Y(top(R.zi))}L${X(R.ua)},${Y(R.zi)}L${X(R.d1-R.tw)},${Y(R.zi)}Z" fill="${C}" fill-opacity=".35" stroke="#0b7285" stroke-width="${w*.7}" stroke-dasharray="3 2"/>`;
+ s+=rc(R.ua,R.d1,R.zi-R.ls,R.zi,C,.85)+rc(R.ua,R.ua+R.tw,R.zi-R.dn,R.zi,C,.85)+rc(R.d1-R.tw,R.d1,R.zi-R.ls,top(R.zi),C,.9)+rc(R.d1-R.tw-0.1,R.d1+0.1,top(R.zi),top(R.zi)+R.hv,"#0b7285",.9);
+ // salida
+ s+=`<path d="M${X(R.d2+R.tw)},${Y(top(R.zo))}L${X(R.da)},${Y(R.zo)}L${X(R.d2+R.tw)},${Y(R.zo)}Z" fill="${C}" fill-opacity=".35" stroke="#0b7285" stroke-width="${w*.7}" stroke-dasharray="3 2"/>`;
+ s+=rc(R.d2,R.da,R.zo-R.ls,R.zo,C,.85)+rc(R.da-R.tw,R.da,R.zo-R.dn,R.zo,C,.85)+rc(R.d2,R.d2+R.tw,R.zo-R.ls,top(R.zo),C,.9)+rc(R.d2-0.1,R.d2+R.tw+0.1,top(R.zo),top(R.zo)+R.hv,"#0b7285",.9);
+ if(R.drop>0.05)s+=`<line x1="${X(R.ua)}" y1="${Y(zb(R.ua))}" x2="${X(R.ua)}" y2="${Y(R.zi)}" stroke="#1971c2" stroke-width="${w*1.6}"/>`;
  if(R.st)s+=`<path d="${alcStair(X,Y,R.st)}" fill="none" stroke="#1971c2" stroke-width="${w*1.6}" stroke-linejoin="round"/>`;return s}
 window.alcSvgMain=function(X,Y,pts,Ltot,LL,P,ih){if(!alcOk(LL))return "";const A=PTALC;let s="";const zb=alcZb(pts);
  A.cr.forEach((c,j)=>{if(c.kind!=="alt")return;const x=X(c.d);s+=`<line x1="${x}" x2="${x}" y1="${P.t}" y2="${P.t+ih}" stroke="#7b2cbf" stroke-dasharray="4 3"/>`+(c.zr!=null?`<circle cx="${x}" cy="${Y(c.zr)}" r="5" fill="#7b2cbf" stroke="#fff" stroke-width="2"/>`:"")+`<text x="${x+6}" y="${P.t+ih-10-14*(j%3)}" font-size="11.5" font-weight="700" fill="#7b2cbf" paint-order="stroke" stroke="${css("--surface")}" stroke-width="3">${c.id}${c.zr!=null?" · "+fmt(c.zr,1)+" m":""}</text>`});
@@ -2059,7 +2079,7 @@ window.alcSvgMain=function(X,Y,pts,Ltot,LL,P,ih){if(!alcOk(LL))return "";const A
   s+=alcGeo(X,Y,R,zb,1)}
  return s};
 window.alcZs=LL=>{if(!alcOk(LL))return [];const A=PTALC;return A.cr.map(c=>c.zr).concat([A.zr]).filter(z=>z!=null)};
-function alcDetail(pts,R){const zb=alcZb(pts),a=Math.min(R.du,R.d1)-8,b=Math.max(R.dd,R.d2)+8;let zlo=1e9;for(let d=a;d<=b;d+=0.5)zlo=Math.min(zlo,zb(d));const z0=Math.floor(zlo-1.5),z1=Math.ceil(R.zr+1.5);
+function alcDetail(pts,R){const zb=alcZb(pts),a=Math.min(R.du,R.ua)-6,b=Math.max(R.dd,R.da,R.st?R.st.d1:0)+6;let zlo=Math.min(R.zi,R.zo)-R.dn;for(let d=a;d<=b;d+=0.5)zlo=Math.min(zlo,zb(d));const z0=Math.floor(zlo-2),z1=Math.ceil(Math.max(R.zr,R.zi+R.hw)+1.5);
  const Wd=1100,P={l:58,r:20,t:16,b:30},iw=Wd-P.l-P.r,mpp=(b-a)/iw;let ve=1,ih=(z1-z0)/mpp;if(ih<130){ve=Math.min(5,Math.ceil(130/ih));ih*=ve}if(ih>380){ve=380/ih*ve;ih=380}
  const H=ih+P.t+P.b,X=d=>P.l+(d-a)/(b-a)*iw,Y=z=>P.t+ih-(z-z0)/(z1-z0)*ih;let s=`<svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Detalle del cruce">`;
  const stp=[0.5,1,2,5,10,20].find(v=>(z1-z0)/v<=8)||50;for(let z=Math.ceil(z0/stp)*stp;z<=z1;z+=stp)s+=`<line x1="${P.l}" x2="${Wd-P.r}" y1="${Y(z)}" y2="${Y(z)}" stroke="${css("--line")}"/><text x="${P.l-6}" y="${Y(z)+4}" text-anchor="end" font-size="11" fill="${css("--muted")}">${fmt(z,stp<1?1:0)}</text>`;
@@ -2067,8 +2087,8 @@ function alcDetail(pts,R){const zb=alcZb(pts),a=Math.min(R.du,R.d1)-8,b=Math.max
  let bd="";for(let d=a;d<=b+1e-6;d+=Math.max(0.25,(b-a)/400))bd+=(bd?"L":"M")+X(d).toFixed(1)+","+Y(zb(d)).toFixed(1);s+=`<path d="${bd}L${X(b)},${P.t+ih}L${X(a)},${P.t+ih}Z" fill="${css("--b5")}" opacity=".45"/><path d="${bd}" fill="none" stroke="#2b6cb0" stroke-width="2"/>`;
  s+=alcGeo(X,Y,R,zb,1.2);const T=(x,y,t,an,c)=>`<text x="${x}" y="${y}" text-anchor="${an||"middle"}" font-size="12" font-weight="700" fill="${c||css("--ink")}" paint-order="stroke" stroke="${css("--surface")}" stroke-width="3.5">${t}</text>`;
  s+=T(X(R.dc),Y(R.zr)-8,`Rasante ${fmt(R.zr,2)} m · H ${fmt(R.H,2)} m sobre el lecho`);
- s+=T((X(R.d1)+X(R.d2))/2,Y((R.zi+R.zo)/2+R.De)-8,`${R.sz.n>1?R.sz.n+" × ":""}${R.sz.D}" · L ${fmt(R.L,1)} m · ${fmt(R.sp,1)} %`,"middle","#212529");
- if(R.st)s+=T(X(R.st.d1)+6,Y(R.st.z1)-6,`Escalera ${fmt(R.st.l,1)} m · caída ${fmt(R.st.dz,1)} m`,"start","#1971c2");
+ s+=T((X(R.d1)+X(R.d2))/2,Y((R.zi+R.zo)/2+R.De)-8,`${R.sz.n>1?R.sz.n+" × ":""}${R.sz.D}" · L ${fmt(R.L,2)} m de cabezal a cabezal · ${fmt(R.sp,1)} %`,"middle","#212529");
+ if(R.st)s+=T(X(R.st.d1)+6,Y(R.st.z1)-6,`Escalera ${fmt(R.st.l,1)} m · caída ${fmt(R.st.dz,1)} m`,"start","#1971c2");s+=T(X(R.d2)+4,Y(R.zo+R.De+R.hs+R.hv)-6,"Cabezal, aletas, losa y dentellón","start","#0b7285");s+=T(X(R.d1c)-6,Y(R.zi-R.sp/100*(R.d1c-R.d1)+R.De)-8,"punto de control","end","#e8590c");s+=T((X(R.ua)+X(R.d1))/2,Y(R.zi-R.dn)+14,`Piso losa de entrada ${fmt(R.zi,2)} m`,"middle","#0b7285");s+=T((X(R.d2)+X(R.da))/2,Y(R.zo-R.dn)+14,`Piso losa de salida ${fmt(R.zo,2)} m`,"middle","#0b7285");s+=T((X(R.d1)+X(R.d2))/2,Y((R.zi+R.zo)/2)+14,"línea de flujo","middle","#1971c2");
  if(R.drop>0.05)s+=T(X(R.d1)-6,Y(R.zi)+14,`Caída en la entrada ${fmt(R.drop,2)} m`,"end","#1971c2");
  s+=`<text x="${Wd-P.r}" y="${P.t+12}" text-anchor="end" font-size="11" fill="${css("--muted")}">aguas abajo → · escala vertical ${ve>=0.95&&ve<=1.05?"1×":fmt(ve,ve<1?2:0)+"×"} · distancias desde el cruce</text></svg>`;return s}
 window.alcPanel=function(LL,pts,Ltot){const box=$("#alc-box"),ctl=$("#alc-ctl");if(!box||!ctl)return;if(!alcOk(LL)){box.hidden=ctl.hidden=true;box.innerHTML=ctl.innerHTML="";if(window.PTALC)alcMark(PTALC,null);return}const A=PTALC;box.hidden=ctl.hidden=false;
@@ -2077,7 +2097,7 @@ window.alcPanel=function(LL,pts,Ltot){const box=$("#alc-box"),ctl=$("#alc-ctl");
   <p class="sub" style="margin:4px 0">${A.cr.length?`Cruces dentro del tramo: `+A.cr.map((x,j)=>`<button type="button" class="btn${j===A.k?" primary":""}" data-k="${j}" style="margin:2px 4px 2px 0">${esc(x.lbl)}${x.sz&&x.sz.src==="cruce"?" · "+cn(x.sz.r):""}</button>`).join(""):`El cauce no cruza el eje MOPC ni una variante dentro de ±${fmt(A.half)} m del centro del tramo: el perfil sirve para estudiar dónde cruzarlo.`}</p>
   ${c?`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:2px 0 0"><label class="note">Cruce de estudio <input type="range" id="alc-d" min="0" max="${Math.floor(Ltot)}" step="1" value="${Math.round(A.dc!=null?A.dc:c.d)}" style="vertical-align:middle;width:220px"></label><label class="note">Rasante (m) <input type="number" id="alc-z" step="0.1" value="${A.zr!=null?A.zr:(c.zr!=null?c.zr.toFixed(2):"")}" style="width:96px"></label><label class="note">Pendiente del tubo (%) <input type="number" id="alc-s" step="0.1" min="0.5" max="10" value="${A.sp!=null?A.sp:(c.sz&&c.sz.s?c.sz.s:"")}" style="width:70px"></label><button type="button" class="btn" id="alc-r">↺ Cruce real</button></div><p class="note" id="alc-sum" style="margin:6px 0 0;color:var(--ink)"></p>`:""}`;
   box.innerHTML=`<b>Prediseño de alcantarilla</b><div id="alc-res" style="margin-top:4px"></div><div class="chart" id="alc-det" style="margin-top:6px"></div>
-  <p class="note" style="margin-top:6px">Prediseño referencial para comparar ubicaciones de cruce; no constituye diseño. Lecho interpolado entre las curvas del MDT 8 m; cruce perpendicular al eje, sin esviaje; corona de 10.00 m y taludes de relleno 1.5:1; tubo de hormigón armado con su diámetro exterior (pared tipo B), entrada al nivel del lecho en el pie del talud, largo hasta donde los taludes cortan el fondo del tubo y 0.60 m de recubrimiento bajo la ${c&&c.kind==="eje"?"subrasante":"rasante"}; tubo a la pendiente del prediseño del cruce (velocidad escalada con la raíz de la pendiente al cambiarla). La escalera de disipación se mide sobre el talud, de la salida del tubo al pie del relleno; sus peldaños y la disipación para entregar menos de 4 m/s al cauce natural los define el proyectista. Al mover el cruce de estudio la rasante se mantiene en la cota indicada.</p>`;
+  <p class="note" style="margin-top:6px">Prediseño referencial para comparar ubicaciones de cruce; no constituye diseño. Lecho interpolado entre las curvas del MDT 8 m; cruce perpendicular al eje, sin esviaje; corona de 10.00 m y taludes de relleno 1.5:1; tubo de hormigón armado con su diámetro exterior (pared tipo B), línea de flujo (borde inferior del tubo) al nivel del lecho en el cabezal de entrada; el tubo llega o pasa, en ambos lados, el punto de control donde su clave corta la proyección del talud (punto naranja); largo de cabezal a cabezal redondeado al múltiplo de 1.07 m y repartido a ambos lados (válido para cruce perpendicular); el cabezal sube 0.30 m sobre la clave y su viga de coronamiento queda fuera del talud; aletas y losas con el talud 1.5:1 y dentellón de 0.60 m (dimensiones del esquema: muro y viga de 0.30 m, losa de 0.20 m); 0.60 m de recubrimiento bajo la ${c&&c.kind==="eje"?"subrasante":"rasante"}; tubo a la pendiente del prediseño del cruce (velocidad escalada con la raíz de la pendiente al cambiarla). La escalera de disipación arranca al final de la losa de salida, con el dentellón como primer escalón, y baja a 1.5:1 hasta el lecho; sus peldaños y la disipación para entregar menos de 4 m/s al cauce natural los define el proyectista. Al mover el cruce de estudio la rasante se mantiene en la cota indicada.</p>`;
   ctl.querySelectorAll("#alc-h button").forEach(b=>b.onclick=()=>{const h=+b.dataset.h,c=A.cr[A.k];if(c&&A.SG){const d=A.dc!=null?A.dc:c.d,P=A.P;let i=1;while(i<A.cum.length-1&&A.cum[i]<d)i++;const f=Math.max(0,Math.min(1,(d-A.cum[i-1])/Math.max(1e-9,A.cum[i]-A.cum[i-1]))),q=[P[i-1][0]+f*(P[i][0]-P[i-1][0]),P[i-1][1]+f*(P[i][1]-P[i-1][1])];cauVer(A.SG[Math.min(A.SG.length-1,i)],q[0],q[1],h)}else cauVer(A.ci,A.lat,A.lon,h)});
   ctl.querySelectorAll("button[data-k]").forEach(b=>b.onclick=()=>{A.k=+b.dataset.k;A.dc=A.zr=A.sp=null;alcRedraw()});
   const rd=ctl.querySelector("#alc-d");if(rd){let q=0;rd.oninput=()=>{A.dc=+rd.value;cancelAnimationFrame(q);q=requestAnimationFrame(alcRedraw)};
@@ -2085,7 +2105,7 @@ window.alcPanel=function(LL,pts,Ltot){const box=$("#alc-box"),ctl=$("#alc-ctl");
    ctl.querySelector("#alc-s").onchange=e=>{const v=parseFloat(e.target.value);A.sp=isFinite(v)&&v>0?v:null;alcRedraw()};
    ctl.querySelector("#alc-r").onclick=()=>{A.dc=A.zr=A.sp=null;A.built="";alcRedraw()}}}
  box.hidden=!A.cr.length;const R=A.res,c=A.cr[A.k],res=$("#alc-res"),det=$("#alc-det"),sm=$("#alc-sum");if(!c||!R){res.innerHTML="";det.innerHTML="";if(sm)sm.textContent="";return}
- if(sm)sm.innerHTML=(R.pos?`<span class="mono" style="display:block;margin-bottom:3px">N ${fmt(R.pos.N,2)} · E ${fmt(R.pos.E,2)}${R.pos.n?` · ${alcOff(R.pos.n)}`:""}</span>`:"")+(R.ok?`<b>${R.sz.n>1?R.sz.n+" × ":""}${R.sz.D}"</b> · L ${fmt(R.L,1)} m (${R.nt} tubos) · H ${fmt(R.H,2)} m · ${fmt(R.sp,1)} % · ${fmt(R.v,1)} m/s${R.st?` · escalera ${fmt(R.st.l,1)} m, caída ${fmt(R.st.dz,2)} m`:""}${R.drop>0.05?` · caída en la entrada ${fmt(R.drop,2)} m`:""}`:(R.msg||""));
+ if(sm)sm.innerHTML=(R.pos?`<span class="mono" style="display:block;margin-bottom:3px">N ${fmt(R.pos.N,2)} · E ${fmt(R.pos.E,2)}${R.pos.n?` · ${alcOff(R.pos.n)}`:""}</span>`:"")+(R.ok?`<b>${R.sz.n>1?R.sz.n+" × ":""}${R.sz.D}"</b> · L ${fmt(R.L,2)} m de cabezal a cabezal (${R.nt} tubos) · H ${fmt(R.H,2)} m · ${fmt(R.sp,1)} % · ${fmt(R.v,1)} m/s${R.st?` · escalera ${fmt(R.st.l,1)} m, caída ${fmt(R.st.dz,2)} m`:""}${R.drop>0.05?` · caída en la entrada ${fmt(R.drop,2)} m`:""}`:(R.msg||""));
  const sz=R.sz||{},row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;let t=`<table class="ptab alc-t">`;
  t+=row("Cruce",esc(c.lbl)+(A.dc!=null?` · cruce de estudio a ${fmt(R.dc-c.d,0)} m del real`:""));
  if(sz.n)t+=row("Tubo de referencia",`<b>${sz.n>1?sz.n+" × ":""}${sz.D}"</b> · ${sz.src==="cruce"?"prediseño del cruce "+cn(sz.r):"por analogía con "+cn(sz.r)+" ("+fmt(sz.r[3],1)+" ha frente a "+fmt(sz.A,1)+" ha del cauce, área por exceso)"}`);
@@ -2094,11 +2114,13 @@ window.alcPanel=function(LL,pts,Ltot){const box=$("#alc-box"),ctl=$("#alc-ctl");
  t+=row("Lecho en el cruce",fmt(R.bed,2)+" m · pendiente natural "+fmt(R.sn,1)+" % (±25 m)");
  if(R.zr!=null)t+=row((A.zr!=null?"Rasante indicada":c.zlbl),fmt(R.zr,2)+" m · altura sobre el lecho "+fmt(R.H,2)+" m");
  if(R.ok){t+=row("Altura mínima",`${fmt(R.Hneed,2)} m sobre el lecho para alojar el tubo (exterior ${fmt(R.De,2)} m + 0.60 m)${R.Hmin>R.Hneed+0.05?`; con la entrada al nivel del lecho y el tubo al ${fmt(R.sp,1)} %, este cruce pide ${fmt(R.Hmin,2)} m`:""}`);
-  t+=row("Longitud del tubo",`<b>${fmt(R.L,1)} m</b> (${R.nt} tubos de 1.07 m${sz.n>1?" por línea, "+sz.n*R.nt+" en total":""}) · mínima con el lecho plano bajo la rasante ${fmt(R.L0,2)} m (corona de 10.00 m y taludes 1.5:1 hasta el fondo del tubo)`);
+  t+=row("Longitud del tubo",`<b>${fmt(R.L,2)} m de cabezal a cabezal</b> (${R.nt} tubos de 1.07 m${sz.n>1?" por línea, "+sz.n*R.nt+" en total":""}; ${fmt(R.Lcal,2)} m entre los puntos de control, donde la clave corta la proyección del talud, redondeada al múltiplo de 1.07 m y repartida a ambos lados: el tubo pasa ${fmt(R.ext,2)} m cada punto de control)`);
   t+=row("Pendiente y velocidad",`${fmt(R.sp,1)} % · ${fmt(R.v,1)} m/s en el tubo${R.v>4?": requiere disipación para entregar menos de 4 m/s al cauce":""}`);
   t+=row("Relleno sobre el cauce",`pie aguas arriba a ${fmt(R.dc-R.du,1)} m y aguas abajo a ${fmt(R.dd-R.dc,1)} m del eje${R.cutU||R.cutD?" (llega al borde del tramo: amplíe el tramo del cauce)":""}`);
+  t+=row("Piso de las losas",`entrada <b>${fmt(R.zi,2)} m</b> · salida <b>${fmt(R.zo,2)} m</b> (línea de flujo en los cabezales; desnivel ${fmt(R.zi-R.zo,2)} m)`);
+  t+=row("Cabezales y aletas",`muro de ${fmt(R.hw,2)} m sobre la línea de flujo (clave + 0.30 m de seguridad + viga de 0.30 m que queda fuera del talud), aletas y losa de ${fmt(R.la+R.tw,2)} m con el talud 1.5:1 y dentellón de 0.60 m al final de cada losa (esquema)`);
   if(R.drop>0.05)t+=row("Caída en la entrada",fmt(R.drop,2)+" m para dar 0.60 m de recubrimiento: caja o pozo de entrada");
-  t+=row("Salida",(R.buried?"el tubo alcanza el lecho dentro del relleno: salida enterrada, canal de salida":R.st?`a ${fmt(R.ho,2)} m sobre el lecho: <b>escalera de disipación de ${fmt(R.st.l,1)} m</b> sobre el talud (${fmt(R.st.dh,1)} m en planta, caída ${fmt(R.st.dz,2)} m)`:`a ${fmt(R.ho,2)} m sobre el lecho: sin escalera`)+(R.sdn>8?`; aguas abajo del pie el cauce natural baja al ${fmt(R.sdn,1)} % (${fmt(R.sdl,0)} m${R.sdl<50?"; amplíe el tramo para ver más":""}): entregar menos de 4 m/s puede pedir prolongar la escalera por el cauce`:""))}
+  t+=row("Salida",(R.buried?"el tubo alcanza el lecho dentro del relleno: salida enterrada, canal de salida":R.st?`línea de flujo a ${fmt(R.ho,2)} m sobre el lecho en el cabezal: <b>escalera de disipación de ${fmt(R.st.l,1)} m</b> desde el final de la losa, con el dentellón como primer escalón (${fmt(R.st.dh,1)} m en planta, caída ${fmt(R.st.dz,2)} m)`:R.under?`la losa de salida queda bajo el lecho: canal de salida`:`línea de flujo a ${fmt(R.ho,2)} m sobre el lecho en el cabezal: sin escalera`)+(R.sdn>8?`; aguas abajo el cauce natural baja al ${fmt(R.sdn,1)} % (${fmt(R.sdl,0)} m${R.sdl<50?"; amplíe el tramo para ver más":""}): entregar menos de 4 m/s puede pedir prolongar la escalera por el cauce`:""))}
  else if(R.msg)t+=row("Prediseño",R.msg);
  res.innerHTML=t+"</table>";det.innerHTML=R.ok?alcDetail(window.PTG?PTG.pts:[],R):""};
 window.cauPath=cauPath;
