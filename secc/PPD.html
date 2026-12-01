@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PPD · Plataforma Dinámica de Ingeniería v7.7</title>
+<title>PPD · Plataforma Dinámica de Ingeniería v7.8</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -512,7 +512,7 @@ select.tk-sel.v3-fb option{color:#111;background:#fff}
   <svg class="contours" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 220" id="contours"></svg>
   <div class="wrap mast-inner">
     <div>
-      <div class="eyebrow">Consorcio Avance del Sur · Gerencia de Ingeniería · Plataforma Dinámica del Estudio <span style="text-transform:none">v7.7</span></div>
+      <div class="eyebrow">Consorcio Avance del Sur · Gerencia de Ingeniería · Plataforma Dinámica del Estudio <span style="text-transform:none">v7.8</span></div>
       <h1>Carretera Pedernales – Puerto Escondido<br>Estudio y desarrollo de la ingeniería</h1>
       <div class="meta">
         <span><b class="mono">0+000 → 43+348</b> · 43.348 km</span>
@@ -853,7 +853,7 @@ select.tk-sel.v3-fb option{color:#111;background:#fff}
   <div class="card docview"><h3 id="dv-t">Eje en planta · diseño de referencia</h3><p class="sub" id="dv-s">15 páginas · también se puede descargar.</p><iframe id="dv" title="Visor de documentos" loading="lazy"></iframe><div id="ev" hidden><div class="sv-bar"><span class="note" id="ev-msg"></span><span style="flex:1"></span><button type="button" class="btn" id="ev-zo">−</button><button type="button" class="btn" id="ev-zi">+</button></div><div class="ev-wrap" id="ev-pages"></div></div><div id="sv" hidden><div class="sv-bar"><button type="button" class="btn" id="sv-prev">− 20 m</button><b id="sv-st">—</b><button type="button" class="btn" id="sv-next">+ 20 m</button><span class="note" id="sv-msg"></span><span style="flex:1"></span><button type="button" class="btn primary" id="sv-pl">Ver en planta</button><button type="button" class="btn primary" id="sv-pf">Ver en perfil</button><button type="button" class="btn" id="sv-zo">−</button><button type="button" class="btn" id="sv-zi">+</button></div><div class="sv-wrap"><canvas id="sv-c"></canvas></div></div></div>
 </section>
 </main>
-<footer class="wrap foot">v7.7 · 01/12/2026 · Ing. Piter Bonilla, Gerencia de Ingeniería · Consorcio Avance del Sur</footer>
+<footer class="wrap foot">v7.8 · 01/12/2026 · Ing. Piter Bonilla, Gerencia de Ingeniería · Consorcio Avance del Sur</footer>
 <div class="tip" id="tip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -2017,7 +2017,13 @@ function alcSize(c,SG){const dll=(a,b,c_,d_)=>Math.hypot((d_-b)*degLon(a),(c_-a)
  if(!(A>0))return {none:true};if(A>1300)return {big:true,A,src:"analogia"};
  let best=null;(D.CRZ||[]).forEach(r=>{if(!r[13]||!r[14])return;const e=Math.abs(Math.log(r[3]/A));if(!best||e<best.e)best={r,e}});
  return Object.assign(crzSz(best.r),{src:"analogia",A})}
-window.alcSetup=function(R,ci,lat,lon,half){const cr=cauCross(R.P);cr.forEach(c=>c.sz=alcSize(c,R.SG));
+function alcPos(A,d){const P=A.P,c=A.cum;let i=1;while(i<c.length-1&&c[i]<d)i++;const f=Math.max(0,Math.min(1,(d-c[i-1])/Math.max(1e-9,c[i]-c[i-1]))),lat=P[i-1][0]+f*(P[i][0]-P[i-1][0]),lon=P[i-1][1]+f*(P[i][1]-P[i-1][1]);
+ const u=toUTM19(lat,lon);let n=null;try{n=TVnear(TVtrace("eje"),lat,lon)}catch(e){}return {lat,lon,E:u[0],N:u[1],n}}
+function alcMark(A,p){try{const m=window.PPDMAP;if(!m||!window.L)return;if(!p){if(A&&A.mk){m.removeLayer(A.mk);A.mk=null}return}
+ const tt=`Cruce de estudio · N ${fmt(p.N,2)} · E ${fmt(p.E,2)}${p.n?` · ${alcOff(p.n)}`:""}`;
+ if(!A.mk){A.mk=L.circleMarker([p.lat,p.lon],{radius:8,color:"#fff",weight:2.5,fillColor:"#1971c2",fillOpacity:1}).addTo(m).bindTooltip(tt,{direction:"top",offset:[0,-8]})}else{A.mk.setLatLng([p.lat,p.lon]);A.mk.setTooltipContent(tt)}}catch(e){}}
+const alcOff=n=>n.d<0.5?`sobre el eje, en ${st(Math.round(n.s))}`:`a ${fmt(n.d,1)} m ${n.side>0?"a la izquierda":"a la derecha"} del eje, frente a ${st(Math.round(n.s))}`;
+window.alcSetup=function(R,ci,lat,lon,half){if(window.PTALC)alcMark(window.PTALC,null);const cr=cauCross(R.P);cr.forEach(c=>c.sz=alcSize(c,R.SG));
  let k=-1,bd=1e18;cr.forEach((c,j)=>{const d=Math.abs(c.d-R.dClick);if(d<bd){bd=d;k=j}});
  const kx=degLon(R.P[0][0]),ky=degLat(R.P[0][0]),cum=[0];for(let i=1;i<R.P.length;i++)cum.push(cum[i-1]+Math.hypot((R.P[i][1]-R.P[i-1][1])*kx,(R.P[i][0]-R.P[i-1][0])*ky));
  return {n:R.P.length,lat0:R.P[0][0],lon0:R.P[0][1],P:R.P,SG:R.SG,cum,ci,lat,lon,half,dClick:R.dClick,up:R.up,dn:R.dn,cr,k,dc:null,zr:null,sp:null,built:""}};
@@ -2049,7 +2055,7 @@ function alcGeo(X,Y,R,zb,w){if(!R.ok)return "";const fill=[[R.du,zb(R.du)],[R.dc
 window.alcSvgMain=function(X,Y,pts,Ltot,LL,P,ih){if(!alcOk(LL))return "";const A=PTALC;let s="";const zb=alcZb(pts);
  A.cr.forEach((c,j)=>{if(c.kind!=="alt")return;const x=X(c.d);s+=`<line x1="${x}" x2="${x}" y1="${P.t}" y2="${P.t+ih}" stroke="#7b2cbf" stroke-dasharray="4 3"/>`+(c.zr!=null?`<circle cx="${x}" cy="${Y(c.zr)}" r="5" fill="#7b2cbf" stroke="#fff" stroke-width="2"/>`:"")+`<text x="${x+6}" y="${P.t+ih-10-14*(j%3)}" font-size="11.5" font-weight="700" fill="#7b2cbf" paint-order="stroke" stroke="${css("--surface")}" stroke-width="3">${c.id}${c.zr!=null?" · "+fmt(c.zr,1)+" m":""}</text>`});
  {const x=X(A.dClick);s+=`<path d="M${x-6},${P.t}L${x+6},${P.t}L${x},${P.t+9}Z" fill="#1971c2"><title>Punto consultado</title></path>`}
- const c=A.cr[A.k];if(c){const R=alcCalc(pts,Ltot,c,A);A.res=R;if(A.dc!=null){const x=X(R.dc);s+=`<line x1="${x}" x2="${x}" y1="${P.t}" y2="${P.t+ih}" stroke="#1971c2" stroke-width="1.5" stroke-dasharray="2 3"/><text x="${x+6}" y="${P.t+26}" font-size="11.5" font-weight="700" fill="#1971c2" paint-order="stroke" stroke="${css("--surface")}" stroke-width="3">Cruce de estudio</text>`}
+ const c=A.cr[A.k];if(c){const R=alcCalc(pts,Ltot,c,A);A.res=R;R.pos=alcPos(A,R.dc);alcMark(A,R.pos);if(A.dc!=null){const x=X(R.dc);s+=`<line x1="${x}" x2="${x}" y1="${P.t}" y2="${P.t+ih}" stroke="#1971c2" stroke-width="1.5" stroke-dasharray="2 3"/><text x="${x+6}" y="${P.t+26}" font-size="11.5" font-weight="700" fill="#1971c2" paint-order="stroke" stroke="${css("--surface")}" stroke-width="3">Cruce de estudio</text>`}
   s+=alcGeo(X,Y,R,zb,1)}
  return s};
 window.alcZs=LL=>{if(!alcOk(LL))return [];const A=PTALC;return A.cr.map(c=>c.zr).concat([A.zr]).filter(z=>z!=null)};
@@ -2065,7 +2071,7 @@ function alcDetail(pts,R){const zb=alcZb(pts),a=Math.min(R.du,R.d1)-8,b=Math.max
  if(R.st)s+=T(X(R.st.d1)+6,Y(R.st.z1)-6,`Escalera ${fmt(R.st.l,1)} m · caída ${fmt(R.st.dz,1)} m`,"start","#1971c2");
  if(R.drop>0.05)s+=T(X(R.d1)-6,Y(R.zi)+14,`Caída en la entrada ${fmt(R.drop,2)} m`,"end","#1971c2");
  s+=`<text x="${Wd-P.r}" y="${P.t+12}" text-anchor="end" font-size="11" fill="${css("--muted")}">aguas abajo → · escala vertical ${ve>=0.95&&ve<=1.05?"1×":fmt(ve,ve<1?2:0)+"×"} · distancias desde el cruce</text></svg>`;return s}
-window.alcPanel=function(LL,pts,Ltot){const box=$("#alc-box"),ctl=$("#alc-ctl");if(!box||!ctl)return;if(!alcOk(LL)){box.hidden=ctl.hidden=true;box.innerHTML=ctl.innerHTML="";return}const A=PTALC;box.hidden=ctl.hidden=false;
+window.alcPanel=function(LL,pts,Ltot){const box=$("#alc-box"),ctl=$("#alc-ctl");if(!box||!ctl)return;if(!alcOk(LL)){box.hidden=ctl.hidden=true;box.innerHTML=ctl.innerHTML="";if(window.PTALC)alcMark(PTALC,null);return}const A=PTALC;box.hidden=ctl.hidden=false;
  const sig=A.k+"|"+A.n+"|"+A.lat0;if(A.built!==sig){A.built=sig;const c=A.cr[A.k];
   ctl.innerHTML=`<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b>Cruce del cauce · prediseño de alcantarilla</b><span class="note">Tramo del cauce</span><div class="seg" role="group" id="alc-h">${[25,50,100,250,500,1000].map(h=>`<button type="button" data-h="${h}" aria-pressed="${A.half===h}">±${fmt(h)} m</button>`).join("")}</div></div>
   <p class="sub" style="margin:4px 0">${A.cr.length?`Cruces dentro del tramo: `+A.cr.map((x,j)=>`<button type="button" class="btn${j===A.k?" primary":""}" data-k="${j}" style="margin:2px 4px 2px 0">${esc(x.lbl)}${x.sz&&x.sz.src==="cruce"?" · "+cn(x.sz.r):""}</button>`).join(""):`El cauce no cruza el eje MOPC ni una variante dentro de ±${fmt(A.half)} m del centro del tramo: el perfil sirve para estudiar dónde cruzarlo.`}</p>
@@ -2079,11 +2085,12 @@ window.alcPanel=function(LL,pts,Ltot){const box=$("#alc-box"),ctl=$("#alc-ctl");
    ctl.querySelector("#alc-s").onchange=e=>{const v=parseFloat(e.target.value);A.sp=isFinite(v)&&v>0?v:null;alcRedraw()};
    ctl.querySelector("#alc-r").onclick=()=>{A.dc=A.zr=A.sp=null;A.built="";alcRedraw()}}}
  box.hidden=!A.cr.length;const R=A.res,c=A.cr[A.k],res=$("#alc-res"),det=$("#alc-det"),sm=$("#alc-sum");if(!c||!R){res.innerHTML="";det.innerHTML="";if(sm)sm.textContent="";return}
- if(sm)sm.innerHTML=R.ok?`<b>${R.sz.n>1?R.sz.n+" × ":""}${R.sz.D}"</b> · L ${fmt(R.L,1)} m (${R.nt} tubos) · H ${fmt(R.H,2)} m · ${fmt(R.sp,1)} % · ${fmt(R.v,1)} m/s${R.st?` · escalera ${fmt(R.st.l,1)} m, caída ${fmt(R.st.dz,2)} m`:""}${R.drop>0.05?` · caída en la entrada ${fmt(R.drop,2)} m`:""}`:(R.msg||"");
+ if(sm)sm.innerHTML=(R.pos?`<span class="mono" style="display:block;margin-bottom:3px">N ${fmt(R.pos.N,2)} · E ${fmt(R.pos.E,2)}${R.pos.n?` · ${alcOff(R.pos.n)}`:""}</span>`:"")+(R.ok?`<b>${R.sz.n>1?R.sz.n+" × ":""}${R.sz.D}"</b> · L ${fmt(R.L,1)} m (${R.nt} tubos) · H ${fmt(R.H,2)} m · ${fmt(R.sp,1)} % · ${fmt(R.v,1)} m/s${R.st?` · escalera ${fmt(R.st.l,1)} m, caída ${fmt(R.st.dz,2)} m`:""}${R.drop>0.05?` · caída en la entrada ${fmt(R.drop,2)} m`:""}`:(R.msg||""));
  const sz=R.sz||{},row=(a,b)=>`<tr><td>${a}</td><td>${b}</td></tr>`;let t=`<table class="ptab alc-t">`;
  t+=row("Cruce",esc(c.lbl)+(A.dc!=null?` · cruce de estudio a ${fmt(R.dc-c.d,0)} m del real`:""));
  if(sz.n)t+=row("Tubo de referencia",`<b>${sz.n>1?sz.n+" × ":""}${sz.D}"</b> · ${sz.src==="cruce"?"prediseño del cruce "+cn(sz.r):"por analogía con "+cn(sz.r)+" ("+fmt(sz.r[3],1)+" ha frente a "+fmt(sz.A,1)+" ha del cauce, área por exceso)"}`);
  else if(sz.big||sz.exceed)t+=row("Tubo de referencia",sz.big?"cuenca mayor de 13 km²: hidrograma":"excede 3 × 72\"");
+ if(R.pos)t+=row("Ubicación del cruce",`N ${fmt(R.pos.N,2)} · E ${fmt(R.pos.E,2)} (UTM 19N WGS84)${R.pos.n?` · <b>${alcOff(R.pos.n)}</b> (eje de referencia)`:""}`);
  t+=row("Lecho en el cruce",fmt(R.bed,2)+" m · pendiente natural "+fmt(R.sn,1)+" % (±25 m)");
  if(R.zr!=null)t+=row((A.zr!=null?"Rasante indicada":c.zlbl),fmt(R.zr,2)+" m · altura sobre el lecho "+fmt(R.H,2)+" m");
  if(R.ok){t+=row("Altura mínima",`${fmt(R.Hneed,2)} m sobre el lecho para alojar el tubo (exterior ${fmt(R.De,2)} m + 0.60 m)${R.Hmin>R.Hneed+0.05?`; con la entrada al nivel del lecho y el tubo al ${fmt(R.sp,1)} %, este cruce pide ${fmt(R.Hmin,2)} m`:""}`);
