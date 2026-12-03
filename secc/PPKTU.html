@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Presupuesto por km v1.1</title>
+<title>Presupuesto por km v1.2</title>
 <meta name="author" content="Ing. Piter Bonilla · Gerencia de Ingeniería · Consorcio Avance del Sur">
 <meta name="description" content="Desglose del presupuesto MOPC por km y su traslado al trazado único, con el km de división 50/50.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -87,7 +87,7 @@ footer{margin-top:22px;overflow-wrap:anywhere}
 </head>
 <body>
 <div class="band"><div class="wrap">
-<div class="eyebrow"><span>Carretera Pedernales – Puerto Escondido – Duvergé · Presupuesto por km</span><span>v1.1 · 03/12/2026</span></div>
+<div class="eyebrow"><span>Carretera Pedernales – Puerto Escondido – Duvergé · Presupuesto por km</span><span>v1.2 · 03/12/2026</span></div>
 <h1 id="h1"></h1>
 <p class="lead" id="lead"></p>
 <div class="kpis" id="kpis"></div>
@@ -152,16 +152,16 @@ footer{margin-top:22px;overflow-wrap:anywhere}
  <ul id="metodo"></ul>
  <div class="gap" id="gap-me"></div>
  <h2 style="margin-top:18px">Verificación</h2>
- <p class="small">Comprobaciones calculadas en esta página con los mismos datos de la planilla.</p>
+ <p class="small">Comprobaciones calculadas en esta página con los mismos datos de la planilla. Las diferencias de 1 m³ entre sumas son de redondeo: los tramos van en m³ enteros.</p>
  <div class="scroll"><table id="t-ok"></table></div>
 </section>
 
 <div class="sign" aria-label="Firma">
  <div><b>Ing. Piter Bonilla</b><span>Gerente de Ingeniería</span></div>
  <div><b>Gerencia de Ingeniería</b><span>Consorcio Avance del Sur (Conasur)</span></div>
- <div><span>Documento</span><b>Presupuesto por km · v1.1</b><span>03/12/2026 · complemento de «Cantidades Trazado Único»</span></div>
+ <div><span>Documento</span><b>Presupuesto por km · v1.2</b><span>03/12/2026 · complemento de «Cantidades Trazado Único»</span></div>
 </div>
-<footer class="small">Complemento de «Cantidades Trazado Único». Planilla de respaldo: Desglose_Presupuesto_por_km_MOPC_y_Trazado_Unico.xlsx. Versión 1.1. Montos en RD$ con ITBIS e indirectos del presupuesto.</footer>
+<footer class="small">Complemento de «Cantidades Trazado Único». Planilla de respaldo: Desglose_Presupuesto_por_km_MOPC_y_Trazado_Unico_v1.2.xlsx. Versión 1.2. Montos en RD$ con ITBIS e indirectos del presupuesto.</footer>
 </div></div>
 <div class="tip" id="tip"></div>
 <script>
@@ -178,8 +178,8 @@ const pc=(v,d=1)=>(v*100).toFixed(d)+' %';
 const sp=(v,d=1)=>(v>0?'+':v<0?'−':'')+Math.abs(v*100).toFixed(d)+' %';
 const css=n=>`var(${n})`;
 const sum=(a,fn)=>a.reduce((x,r)=>x+fn(r),0);
-const GS=[['lin','Pavimento, lineales y otros','--g1'],['cor','Corte','--g2'],['rel','Relleno','--g3'],['ins','Inservible','--g4'],['muro','Muro en suelo reforzado','--g5'],['carp','Carpeta asfáltica','--g6']];
-const GN={L:'Longitud (lineales)',C:'Corte (excavación)',F:'Relleno',S:'Inservible',M:'Muro en suelo reforzado',X:'P.A. sin ubicación',P:'Parte B · cajón 43+240',G:'Trabajos generales',K:'Carpeta asfáltica'};
+const GS=[['lin','Pavimento, lineales y otros (incluye P.A. de acueducto y Parte B)','--g1'],['cor','Corte','--g2'],['rel','Relleno','--g3'],['ins','Inservible','--g4'],['muro','Muro en suelo reforzado','--g5'],['carp','Carpeta asfáltica','--g6']];
+const GN={L:'Longitud (lineales)',C:'Corte (excavación)',F:'Relleno',S:'Inservible',M:'Muro en suelo reforzado',X:'P.A. sin ubicación',P:'Parte B · cajón 43+240 (provisional)',G:'Trabajos generales',K:'Carpeta asfáltica'};
 const TOTM=D.TOT[0],TOTT=D.TOT[1];
 const VAR=D.tr.filter(r=>r[1]==='Variante');
 const tip=$('tip');
@@ -198,10 +198,12 @@ const tramoAtS=s=>{const r=D.tr.find(r=>s>=r[2]&&s<=r[3]);return r?r[0]:''};
 const s50m=splitM('pres',.5),s50t=splitT('pres',.5);
 // ---------- header
 const vB=sum(VAR,r=>r[16]+r[17]),vD=sum(VAR,r=>r[11]+r[12]);
-$('h1').textContent=`La mitad del presupuesto se alcanza en el ${st(s50m.s)} del eje MOPC; llevado al trazado único, en el ${st(s50t.s)}`;
-$('lead').innerHTML=`Desglose del presupuesto MOPC (${M(TOTM)} con carpeta e indirectos) por km de su eje, con su geometría y sus cantidades tal como están, y su traslado al trazado único por tramo homólogo con los mismos precios unitarios. El trazado único suma ${M(TOTT)} (${sp(TOTT/TOTM-1)}). El aumento está en las variantes T5, T6, T13, T14 y T15, medidas con el modelo a 12 % frente a los cuadros del MOPC a 16 %; con el mismo modelo a 12 %, el eje MOPC (B′) movería ${(vB/vD).toFixed(1)} veces más tierra en esos tramos.`;
+$('h1').textContent=`La mitad del presupuesto se alcanza en el ${st(s50m.s)} del eje MOPC; en el trazado único, en su km ${st(s50t.d)} (${st(s50t.s)} del eje MOPC)`;
+const BIG=['T5','T6','T13','T14','T15'],isBig=r=>BIG.includes(r[0].split(' ')[0]),VB5=VAR.filter(isBig),dTot=TOTT-TOTM,d5=sum(VB5,r=>r[15]-r[14]),r5=sum(VB5,r=>r[16]+r[17])/sum(VB5,r=>r[11]+r[12]);
+const UP=VAR.filter(r=>!isBig(r)&&r[15]>r[14]).map(r=>r[0].split(' ')[0]),DN=VAR.filter(r=>r[15]<r[14]).map(r=>r[0].split(' ')[0]);
+$('lead').innerHTML=`Desglose del presupuesto MOPC (${M(TOTM)} con carpeta e indirectos) por km de su eje, con su geometría y sus cantidades tal como están, y su traslado al trazado único por tramo homólogo con los mismos precios unitarios. El trazado único suma ${M(TOTT)} (${sp(TOTT/TOTM-1)}). T5, T6, T13, T14 y T15 explican el ${(d5/dTot*100).toFixed(1)} % del aumento; ${UP.join(', ').replace(/, ([^,]*)$/,' y $1')} también suben, y ${DN.join(', ').replace(/, ([^,]*)$/,' y $1')} bajan. Las variantes se miden con el modelo a 12 % frente a los cuadros del MOPC a 16 %; con el mismo modelo a 12 %, el eje MOPC (B′) movería ${r5.toFixed(1)} veces más tierra en esos cinco tramos (${(vB/vD).toFixed(1)} veces en las quince variantes). <b>El monto trasladado no es el presupuesto integral de las variantes:</b> drenaje, alcantarillas, muros y estructuras propias no están valorados, y faltan en las dos bases.`;
 const LM=43340,LD=D.t100[D.t100.length-1][1];
-$('kpis').innerHTML=[[M(TOTM),'presupuesto MOPC'],[M(TOTT),`trazado único · ${sp(TOTT/TOTM-1)}`,'d'],[st(s50m.s),'50/50 del presupuesto MOPC'],[st(s50t.s),`50/50 del trazado único (estación MOPC) · km ${st(s50t.d)} del trazado`,'d'],[`${(LM/1000).toFixed(2)} → ${(LD/1000).toFixed(2)} km`,'longitud MOPC → trazado único'],[`${mm(TOTM/LM*1000)} → ${mm(TOTT/LD*1000)} M`,'RD$ por km, MOPC → trazado único']].map(k=>`<div class="kpi ${k[2]||''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+$('kpis').innerHTML=[[M(TOTM),'presupuesto MOPC'],[M(TOTT),`trazado único · ${sp(TOTT/TOTM-1)}`,'d'],[st(s50m.s),'50/50 del presupuesto MOPC'],[st(s50t.d),`50/50 en el km del trazado único · ${st(s50t.s)} en el eje MOPC`,'d'],[`${(LM/1000).toFixed(2)} → ${(LD/1000).toFixed(2)} km`,'longitud MOPC → trazado único'],[`${mm(TOTM/LM*1000)} → ${mm(TOTT/LD*1000)} M`,'RD$ por km, MOPC → trazado único']].map(k=>`<div class="kpi ${k[2]||''}"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
 // ---------- tabs
 const TABS=[['p-km','Por km'],['p-cu','Curva acumulada'],['p-dv','Dónde dividir'],['p-tr','Por tramo'],['p-pa','Partidas'],['p-me','Método y verificación']];
 $('tabs').innerHTML=TABS.map((t,i)=>`<button type="button" role="tab" aria-selected="${i==0}" data-p="${t[0]}">${t[1]}</button>`).join('');
@@ -271,7 +273,7 @@ function upDv(){const p=$('pct').value/100;$('pctv').textContent=`${Math.round(p
  const m=splitM(base,p),t=splitT(base,p);
  $('dv-m').textContent=st(m.s);$('dv-m2').textContent=`${bn} · tramo ${tramoAtS(m.s)}`;
  $('dv-mp').innerHTML=`<div><b>Frente 1</b><br>0+000 – ${st(m.s)}<br>${unit(base,m.a)}</div><div><b>Frente 2</b><br>${st(m.s)} – ${st(LM)}<br>${unit(base,m.b)}</div>`;
- $('dv-t').textContent=st(t.s);$('dv-t2').textContent=`estación MOPC equivalente · km ${st(t.d)} del trazado único · tramo ${tramoAtS(t.s)}`;
+ $('dv-t').textContent='km '+st(t.d);$('dv-t2').textContent=`km propio del trazado único · ${st(t.s)} en el eje MOPC · tramo ${tramoAtS(t.s)}`;
  $('dv-tp').innerHTML=`<div><b>Frente 1</b><br>km 0+000 – ${st(t.d)}<br>${unit(base,t.a)}</div><div><b>Frente 2</b><br>km ${st(t.d)} – ${st(LD)}<br>${unit(base,t.b)}</div>`;
  $('dv-chk').innerHTML=`Cierre: eje MOPC ${unit(base,m.a)} + ${unit(base,m.b)} = ${unit(base,m.a+m.b)} ${Math.abs(m.a+m.b-m.T)<=Math.max(1,m.T*1e-9)?'<span class="ok">✓</span>':'<span class="bad">✗</span>'} · trazado único ${unit(base,t.a)} + ${unit(base,t.b)} = ${unit(base,t.a+t.b)} ${Math.abs(t.a+t.b-t.T)<=Math.max(1,t.T*1e-9)?'<span class="ok">✓</span>':'<span class="bad">✗</span>'}`;
  drawDv();
@@ -312,7 +314,7 @@ function drawPa(){if(!$('f-pa').clientWidth)return;const el=$('f-pa'),W=el.clien
  GO.forEach((g,i)=>{const y0=mt+i*rh,[a,b]=D.grp[g];s+=`<text x="${ml-8}" y="${y0+rh/2+4}" text-anchor="end">${GN[g]}</text><rect x="${ml}" y="${y0+5}" width="${Math.max(1,x(a)-ml)}" height="9" fill="var(--s0)"/><rect x="${ml}" y="${y0+15}" width="${Math.max(1,x(b)-ml)}" height="9" fill="var(--s2)"/>`+(Math.abs(b/a-1)>.001?`<text x="${Math.max(x(a),x(b))+6}" y="${y0+rh/2+4}" class="ink">${sp(b/a-1,0)}</text>`:'')});
  el.innerHTML=`<svg role="img" aria-label="Directo por criterio de reparto">${s}</svg>`}
 fig($('f-pa'),drawPa);
-const TIPO={C:'Cantidad física',F:'Cantidad física',S:'Cantidad física',L:'Longitud',K:'Longitud',M:'Cantidad fija · sin ubicación',X:'Suma fija · sin ubicación',P:'Puntual · 43+240',G:'Suma fija (P.A.)'};
+const TIPO={C:'Cantidad física',F:'Cantidad física',S:'Cantidad física',L:'Longitud',K:'Longitud',M:'Cantidad fija · ubicación provisional',X:'Suma fija · ubicación provisional',P:'Puntual · 43+240 (provisional)',G:'Suma fija (P.A.)'};
 $('t-pa').innerHTML=`<thead><tr><th>No.</th><th class="l">Partida</th><th class="l">Unidad</th><th class="l">Tipo</th><th>Cantidad MOPC</th><th>P.U. con ITBIS</th><th>Valor MOPC (RD$)</th><th>Factor TU</th><th>Cantidad TU</th><th>Valor TU (RD$)</th><th>Diferencia (RD$)</th></tr></thead><tbody>`+
  GO.map(g=>{const it=D.pa.filter(r=>r[3]==g);return `<tr class="grp"><td colspan="6">${GN[g]}</td><td>${f(D.grp[g][0])}</td><td></td><td></td><td>${f(D.grp[g][1])}</td><td>${f(D.grp[g][1]-D.grp[g][0])}</td></tr>`+it.map(r=>`<tr><td>${r[0]}</td><td class="l w">${r[1]}</td><td class="l">${r[2]}</td><td class="l">${TIPO[r[3]]}</td><td>${r[4].toLocaleString('en-US',{maximumFractionDigits:2})}</td><td>${r[5].toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}</td><td>${f(r[6])}</td><td>${r[7].toFixed(3)}</td><td>${r[8].toLocaleString('en-US',{maximumFractionDigits:2})}</td><td>${f(r[9])}</td><td class="${r[9]>r[6]?'neg':''}">${f(r[9]-r[6])}</td></tr>`).join('')}).join('')+
  [['Sub-total Parte A + B',D.subAB],['Gastos indirectos Parte A + B',D.indAB],['Total general Parte A + B',D.totAB],['Total general carpeta (con indirectos)',D.totK],['Total general presupuesto + carpeta',D.TOT]].map((r,i)=>`<tr class="${i==4?'tot':'grp'}"><td colspan="6">${r[0]}</td><td>${f(r[1][0])}</td><td></td><td></td><td>${f(r[1][1])}</td><td>${f(r[1][1]-r[1][0])}</td></tr>`).join('')+'</tbody>';
@@ -329,12 +331,12 @@ const GAP=`<h3>Lo que el traslado al trazado único todavía no valora</h3><p st
 $('gap-tr').innerHTML=GAP;$('gap-me').innerHTML=GAP;
 $('metodo').innerHTML=['<b>Base MOPC tal como está.</b> Partidas, cantidades y precios unitarios del presupuesto (con ITBIS). Corte, relleno e inservible por estación con los cuadros de volúmenes del Anexo 2.',
  '<b>Reparto por km.</b> Excavaciones (roca y no clasificado) y acarreo de roca con la curva de corte; relleno, escarificación entre capas, préstamo y sus acarreos con la de relleno; inservible y su bote con la de inservible; limpieza, cunetas, subrasante, base, imprimación, señalización, hormigones y carpeta por longitud.',
- '<b>Sin ubicación en el presupuesto.</b> Muro en suelo reforzado: curva de relleno del MOPC, sin cambio en el trazado único. Tubería de acueducto (P.A.): longitud. Parte B (cajón 10 × 4 m en canal): 43+240.',
+ '<b>Ubicaciones provisionales.</b> Hasta confirmar sus ubicaciones y necesidades reales. Muro en suelo reforzado: curva de relleno del MOPC, sin cambio en el trazado único. Tubería de acueducto (P.A.): longitud. Parte B (cajón 10 × 4 m en canal): 43+240.',
  '<b>Generales e indirectos.</b> En proporción al directo de cada km o tramo (nota V del presupuesto); en las gráficas por km cada grupo lleva su parte. Carpeta con sus indirectos por longitud.',
  '<b>Traslado al trazado único.</b> Fuera de T1–T15, el MOPC y sus cuadros. En las variantes, movimiento de tierra del modelo (DEM 8×8, rasante ≤ 12 %, T6 opción 6 ajustada) y partidas lineales por la longitud de la variante. Mismos precios unitarios y distancias de acarreo. Cantidades del modelo de orden de magnitud, no de diseño.',
  '<b>Lectura.</b> El MOPC mide con su levantamiento y pendiente de hasta 16 %; las variantes con el modelo a 12 %. B′ (eje MOPC a 12 % en el mismo modelo) da la referencia del efecto de las variantes con el mismo criterio.',
  '<b>División.</b> La estación se interpola dentro de cada tramo de 100 m (no se redondea); con tramos de 20 m o de 5 m da la misma estación. La estación del trazado único se lleva al eje MOPC por tramo homólogo.',
- '<b>Tipo de partida.</b> Cantidad física (corte, relleno, inservible y lo que depende de ellos), longitud, suma fija (P.A. y trabajos generales, factor 1), cantidad fija sin ubicación (muro) y puntual (Parte B).',
+ '<b>Tipo de partida.</b> Cantidad física (corte, relleno, inservible y lo que depende de ellos), longitud, suma fija (P.A. y trabajos generales, factor 1), cantidad fija con ubicación provisional (muro) y puntual provisional (Parte B).',
  '<b>Costo por km.</b> Es un indicador de reparto del presupuesto, no el costo real de construir cada km.'].map(t=>`<li>${t}</li>`).join('');
 (()=>{const ok=(c)=>c?'<span class="ok">✓</span>':'<span class="bad">✗</span>';const near=(a,b,t)=>Math.abs(a-b)<=t;
  const f50m=splitM('pres',.5),f50t=splitT('pres',.5),i0=vk;vk='d';const sd=(m)=>{const mm_=mode;mode=m;const v=sum(kmRows(),r=>r.t);mode=mm_;return v};const dM=sd('m'),dT=sd('t');vk=i0;
