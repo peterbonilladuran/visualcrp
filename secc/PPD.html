@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PPD · Plataforma Dinámica de Ingeniería v7.9</title>
+<title>PPD · Plataforma Dinámica de Ingeniería v8.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -324,7 +324,7 @@ body.tv-lock{overflow:hidden}
 .tv-plot svg{display:block}
 #tv-map{flex:1;min-height:0;position:relative}
 .tv-xh{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;z-index:500;pointer-events:none;background:linear-gradient(#d62828,#d62828) center/2px 100% no-repeat,linear-gradient(#d62828,#d62828) center/100% 2px no-repeat;opacity:.8}
-#tv-map.nofol .tv-xh{display:none}
+#tv-map.nofol .tv-xh{display:none} .tv-qb{font:600 12.5px var(--f-sans,inherit);padding:5px 10px;background:#fff;border:1px solid #bbb;border-radius:6px;cursor:pointer;box-shadow:0 1px 4px #0003} .tv-qb.on{background:#c8641b;color:#fff;border-color:#c8641b} #tv-map.tv-qon{cursor:help} #tv-map.tv-qon .tv-xh{display:none} .tv-qpop .leaflet-popup-content{margin:10px 12px;max-height:340px;overflow:auto} .tv-qbody .ptab{font-size:12px}
 .tv-km{font:600 10.5px var(--f-mono);color:#7c2d12;background:#fffe;padding:0 3px;border-radius:3px;white-space:nowrap;display:inline-block;transform:translate(8px,-16px)}
 .tv-foot{margin:0;padding:0 12px 8px}
 #v3-c{flex:1;min-height:0;position:relative;background:#cfd8dc}
@@ -512,7 +512,7 @@ select.tk-sel.v3-fb option{color:#111;background:#fff}
   <svg class="contours" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 1200 220" id="contours"></svg>
   <div class="wrap mast-inner">
     <div>
-      <div class="eyebrow">Consorcio Avance del Sur · Gerencia de Ingeniería · Plataforma Dinámica del Estudio <span style="text-transform:none">v7.9</span></div>
+      <div class="eyebrow">Consorcio Avance del Sur · Gerencia de Ingeniería · Plataforma Dinámica del Estudio <span style="text-transform:none">v8.0</span></div>
       <h1>Carretera Pedernales – Puerto Escondido<br>Estudio y desarrollo de la ingeniería</h1>
       <div class="meta">
         <span><b class="mono">0+000 → 43+348</b> · 43.348 km</span>
@@ -853,7 +853,7 @@ select.tk-sel.v3-fb option{color:#111;background:#fff}
   <div class="card docview"><h3 id="dv-t">Eje en planta · diseño de referencia</h3><p class="sub" id="dv-s">15 páginas · también se puede descargar.</p><iframe id="dv" title="Visor de documentos" loading="lazy"></iframe><div id="ev" hidden><div class="sv-bar"><span class="note" id="ev-msg"></span><span style="flex:1"></span><button type="button" class="btn" id="ev-zo">−</button><button type="button" class="btn" id="ev-zi">+</button></div><div class="ev-wrap" id="ev-pages"></div></div><div id="sv" hidden><div class="sv-bar"><button type="button" class="btn" id="sv-prev">− 20 m</button><b id="sv-st">—</b><button type="button" class="btn" id="sv-next">+ 20 m</button><span class="note" id="sv-msg"></span><span style="flex:1"></span><button type="button" class="btn primary" id="sv-pl">Ver en planta</button><button type="button" class="btn primary" id="sv-pf">Ver en perfil</button><button type="button" class="btn" id="sv-zo">−</button><button type="button" class="btn" id="sv-zi">+</button></div><div class="sv-wrap"><canvas id="sv-c"></canvas></div></div></div>
 </section>
 </main>
-<footer class="wrap foot">v7.9 · 01/12/2026 · Ing. Piter Bonilla, Gerencia de Ingeniería · Consorcio Avance del Sur</footer>
+<footer class="wrap foot">v8.0 · 04/12/2026 · Ing. Piter Bonilla, Gerencia de Ingeniería · Consorcio Avance del Sur</footer>
 <div class="tip" id="tip"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
@@ -1693,7 +1693,13 @@ function initMap2(){if(TV.map)return;const rS=L.svg({padding:.3}),m=TV.map=L.map
  const legUpd=()=>{const d=m.getContainer().querySelector(".tv-gleg");if(d)d.style.display=(m.hasLayer(ejp)||m.hasLayer(TV.tg))?"":"none"};m.on("overlayadd overlayremove",legUpd);
  W.forEach(w=>{if(w[2]%1000===0)L.marker([w[0],w[1]],{interactive:false,icon:L.divIcon({className:"",html:`<span class="tv-km">${st(w[2])}</span>`})}).addTo(km)});km.addTo(m);
  (D.ALT||[]).forEach(v=>L.polyline(v.ll,{color:v.col||"#7b2cbf",weight:4,opacity:.9,dashArray:"9 6",interactive:false}).bindTooltip(v.id,{permanent:true,direction:"center",className:"alt-tt"+(v.col?" alt-tt-"+v.id:"")}).addTo(al));al.addTo(m);
- D.CRZ.forEach(r=>L.circleMarker([r[1],r[2]],{radius:r[3]>1000?7:r[3]>100?5.5:4,color:"#fff",weight:1.5,fillColor:"#1a5fd0",fillOpacity:1}).bindTooltip(`C-${String(r[10]).padStart(3,"0")} · ${st(r[0])} · ${fmt(r[3],r[3]<10?1:0)} ha`).on("click",()=>{if(TV.tr!=="eje")useTrace("eje",r[0]);else setS(r[0],"click")}).addTo(cz));cz.addTo(m);
+ D.CRZ.forEach(r=>L.circleMarker([r[1],r[2]],{radius:r[3]>1000?7:r[3]>100?5.5:4,color:"#fff",weight:1.5,fillColor:"#1a5fd0",fillOpacity:1}).bindTooltip(`C-${String(r[10]).padStart(3,"0")} · ${st(r[0])} · ${fmt(r[3],r[3]<10?1:0)} ha`).on("click",e=>{if(TV.q)return;if(TV.tr!=="eje")useTrace("eje",r[0]);else setS(r[0],"click")}).addTo(cz));cz.addTo(m);
+ /* v8.0 · consultar cauces, cruces y eje en la planta, con el perfil del cauce */
+ TV.q=false;const qc=L.control({position:"topleft"});qc.onAdd=()=>{const b=L.DomUtil.create("button","btn tv-qb");b.type="button";b.textContent="⌖ Consultar";b.title="Clic sobre un cauce, un cruce o el eje para ver sus propiedades y abrir el perfil del cauce";b.setAttribute("aria-pressed","false");L.DomEvent.disableClickPropagation(b);
+  b.onclick=()=>{TV.q=!TV.q;b.setAttribute("aria-pressed",TV.q);b.classList.toggle("on",TV.q);m.getContainer().classList.toggle("tv-qon",TV.q);if(!TV.q)m.closePopup()};return b};qc.addTo(m);
+ m.on("click",e=>{if(!TV.q||!window.qryCore)return;const mpx=40075016.7*Math.cos(e.latlng.lat*Math.PI/180)/Math.pow(2,m.getZoom()+8),tol=Math.max(4,9*mpx),q={lat:e.latlng.lat,lon:e.latlng.lng,z:null};
+  let R;window._qCtx="tv";try{R=qryCore(q,tol,{cau:true,crz:true,eje:true,alt:true},null,null)}finally{window._qCtx=null}
+  L.popup({maxWidth:400,autoPan:false,className:"tv-qpop"}).setLatLng(e.latlng).setContent(`<div class="tv-qbody">${R.items.slice(0,4).join("<hr>")}${R.foot}</div>`).openOn(m)});
  const es=L.layerGroup();if(D.EST){L.polygon(D.EST.band,{color:"#2b8a3e",weight:1.5,dashArray:"6 5",fill:false,interactive:false}).addTo(es);
   const nota=`<br><span style="color:#777;font-size:11.5px">Estaciones con curvas IDF: Neyba (5301) y Puerto Escondido (5302), I60 Tr 25 de ${fmt(D.I60[0],1)} y ${fmt(D.I60[1],1)} mm/h; coordenadas pendientes de verificación (falta la página del Cuadro 1), por eso no se ubican. Angostura (5312): excluida por el propio estudio. Línea discontinua: banda de 50 km del R-019, referencia de cobertura de estaciones, no límite de validez de las curvas.</span>`;
   D.EST.pts.forEach(p=>L.circleMarker(p.ll,{radius:7,color:"#fff",weight:2,fillColor:"#2b8a3e",fillOpacity:1}).bindTooltip(p.n).bindPopup(`<b>${p.n} · IICA–INDRHI 1982</b><br>${p.t}${nota}`,{maxWidth:320}).addTo(es))}
@@ -1943,7 +1949,7 @@ function qClick(e,hit,geoOf,ray){qClose();const c=$("#v3-c"),b=c.getBoundingClie
  if(V3.og){const hs=ray.intersectObjects(V3.og.children,true);for(const x of hs){if(h&&x.distance>h.distance+1)break;let o=x.object;while(o&&!o.userData.q)o=o.parent;if(o){obj=o.userData.q;break}}}
  if(!obj&&!h)return;const q=h?geoOf(h.point):null;
  const mpx=h?h.distance*2*Math.tan(V3.cam.fov*Math.PI/360)/b.height:10,tol=Math.max(4,9*mpx);
- const Tt=trTr(),R=qryCore(q,tol,V3.lay,((window.TVtrace&&TVtrace("pt"))||{}).LL||null,obj),items=R.items,foot=R.foot;
+ const Tt=trTr(),R=(window._qCtx="v3",qryCore(q,tol,V3.lay,((window.TVtrace&&TVtrace("pt"))||{}).LL||null,obj)),items=R.items,foot=R.foot;window._qCtx=null;
  const p=document.createElement("div");p.id="v3-pop";p.className="v3-pop";p.setAttribute("role","dialog");p.setAttribute("aria-label","Propiedades del objeto");
  p.innerHTML=`<button type="button" class="v3-pop-x" aria-label="Cerrar">×</button>${items.slice(0,4).join('<hr>')}${foot}`;c.appendChild(p);p.querySelector(".v3-pop-x").onclick=qClose;
  const x=e.clientX-b.left,y=e.clientY-b.top,pw=p.offsetWidth,phh=p.offsetHeight;p.style.left=Math.max(6,Math.min(b.width-pw-6,x+12))+"px";p.style.top=Math.max(6,Math.min(b.height-phh-6,y+12))+"px"}
@@ -1974,7 +1980,7 @@ function qryCore(q,tol,L,trLL,obj){const lat0=q?q.lat:(obj&&obj.w?obj.w[0]:18),l
  if(trLL){const ll=trLL.map(p=>p.lat!=null?[p.lat,p.lng!=null?p.lng:p.lon]:p),r=near(ll);if(r)items.push(`<b>Trazo del perfil</b>`+qT([["Distancia desde su inicio",fmt(lenOf(ll,r.i,r.t),1)+" m"],["Longitud del trazo",fmt(lenOf(ll),1)+" m"],["Distancia al trazo",fmt(r.d,1)+" m"]]))}
  if(L.cau){let best=null;(D.CAU||[]).forEach(cu=>{const r=near(cu[2]);if(r&&(!best||r.d<best.r.d))best={cu,r}});if(best){const [o,a,ln]=best.cu,Lc=lenOf(ln);let zr=null;try{const pr=TVK.prof(ln).pts;if(pr&&pr.length>1){const zs=pr.map(p=>p[1]);zr=[Math.max(...zs),Math.min(...zs)]}}catch(e){}
    const cz=(D.CRZ||[]).filter(r=>{const rr=dSegP(ln,[r[1],r[2]]);return rr.d<=25}).map(r=>"C-"+String(r[10]).padStart(3,"0")+" ("+st(r[0])+")");
-   items.push(`<b>Cauce</b>`+qT([["Orden (Strahler)",o],["Área de aporte al final del tramo",fmt(a,a<10?1:0)+" ha ("+fmt(a/100,3)+" km²)"],["Longitud del tramo dibujado",fmt(Lc,0)+" m"],zr&&["Cotas del tramo (curvas)",fmt(zr[0],1)+" → "+fmt(zr[1],1)+" m"],zr&&Lc>0&&["Pendiente media del tramo",fmt((zr[0]-zr[1])/Lc*100,1)+" %"],cz.length&&["Cruza el eje en",cz.join(", ")],["Distancia al punto",fmt(best.r.d,1)+" m"]])+`<div class="v3-pop-n">Para el caudal use el cruce con el eje (área, cauce más largo y Tc de la cuenca completa): allí está el caudal de referencia preliminar con la base IDF histórica IICA–INDRHI 1982 (capítulo 07). No constituye caudal de diseño.</div>`+(window._qCtx==="map"&&q?`<div style="margin-top:8px"><button type="button" class="btn primary" onclick="cauVer(${D.CAU.indexOf(best.cu)},${q.lat},${q.lon})">⛰ Ver perfil del cauce · ±500 m</button></div>`:""))}}
+   items.push(`<b>Cauce</b>`+qT([["Orden (Strahler)",o],["Área de aporte al final del tramo",fmt(a,a<10?1:0)+" ha ("+fmt(a/100,3)+" km²)"],["Longitud del tramo dibujado",fmt(Lc,0)+" m"],zr&&["Cotas del tramo (curvas)",fmt(zr[0],1)+" → "+fmt(zr[1],1)+" m"],zr&&Lc>0&&["Pendiente media del tramo",fmt((zr[0]-zr[1])/Lc*100,1)+" %"],cz.length&&["Cruza el eje en",cz.join(", ")],["Distancia al punto",fmt(best.r.d,1)+" m"]])+`<div class="v3-pop-n">Para el caudal use el cruce con el eje (área, cauce más largo y Tc de la cuenca completa): allí está el caudal de referencia preliminar con la base IDF histórica IICA–INDRHI 1982 (capítulo 07). No constituye caudal de diseño.</div>`+(window._qCtx&&q?`<div style="margin-top:8px"><button type="button" class="btn primary" onclick="cauVerX(${D.CAU.indexOf(best.cu)},${q.lat},${q.lon})">⛰ Ver perfil del cauce · ±500 m</button></div>`:""))}}
  const cvq=(arr,nm)=>{let best=null;(arr||[]).forEach(([z,ln])=>{const r=near(ln);if(r&&(!best||r.d<best.d))best={z,d:r.d}});if(best)items.push(`<b>Curva de nivel ${fmt(best.z,best.z%1?1:0)} m</b>`+qT([["Intervalo",nm],["Tipo",(nm.startsWith("10")?best.z%50===0:best.z%25===0)?(nm.startsWith("10")?"maestra (cada 50 m)":"maestra (cada 25 m)"):"intermedia"],["Distancia al punto",fmt(best.d,1)+" m"],["Fuente","MDT 8 m"]]))};
  if(L.cv)cvq(D.C5,"5 m");if(L.c25&&!items.some(x=>x.startsWith("<b>Curva")))cvq(D.C25,"2.5 m (franja ±300 m)");if(L.c10&&D.C10&&!items.some(x=>x.startsWith("<b>Curva")))cvq(D.C10,"10 m (banda ±1.7 km)");
  if(L.rd)((D.L&&D.L.roads)||[]).forEach(r=>{const x=near(r[1]);if(x)items.push(`<b>Carretera existente</b>`+qT([["Nombre",esc3(r[0].replace(/^[A-Z] - /,""))]]))});
@@ -1985,6 +1991,13 @@ function qryCore(q,tol,L,trLL,obj){const lat0=q?q.lat:(obj&&obj.w?obj.w[0]:18),l
  if(!items.length)items.push(`<b>Sin objetos en este punto</b><div class="v3-pop-n">Acérquese con el zoom o encienda la capa que busca.</div>`);
  return {items,foot}}
 
+window.qryCore=qryCore;
+/* v8.0 · el perfil del cauce se abre desde el Mapa, el 3D o Planta · perfil · sección */
+window.cauVerX=function(ci,lat,lon,half){
+ if(window.V3&&V3.on&&window.v3Close)v3Close();
+ if(window.TV&&TV.on&&window.tvClose)tvClose();
+ const tb=document.getElementById("tab-map");if(tb&&tb.getAttribute("aria-selected")!=="true")tb.click();
+ let n=0;const go=()=>{if(typeof window.cauVer==="function"&&window.map){window.cauVer(ci,lat,lon,half);return}if(++n<60)setTimeout(go,100)};setTimeout(go,60)};
 /* ---- perfil del cauce y prediseño de alcantarilla (referencial) ---- */
 const CAUNET={ok:false,st:new Map(),en:new Map()};
 const cKey=p=>p[0].toFixed(5)+","+p[1].toFixed(5);
