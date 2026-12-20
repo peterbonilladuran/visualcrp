@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tierras raras en la Sierra de Bahoruco · Hipótesis del corredor logístico minero (v2.2)</title>
+<title>Tierras raras en la Sierra de Bahoruco · Hipótesis del corredor logístico minero (v2.3)</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -124,7 +124,7 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="pill-row" style="margin-bottom:8px">
-      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Versión 2.2 · 19-DIC-2026</span>
+      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Versión 2.3 · 19-DIC-2026</span>
       <span class="pill" style="background:rgba(224,161,0,.25);color:#ffe9ad;border-color:rgba(224,161,0,.5)">Análisis preliminar</span>
     </div>
     <h1>Potencial de tierras raras en la Sierra de Bahoruco y análisis de la hipótesis de la Carretera Internacional como corredor logístico minero</h1>
@@ -133,7 +133,8 @@
       Infraestructura relacionada: Carretera Internacional y carretera Pedernales–Puerto Escondido (PPD).<br>
       Fuente primaria: Chappell et al. (2025), <em>PLOS ONE</em> 20(1): e0315147, 10 de enero de 2025 — texto completo contrastado, con verificación de inconsistencias.<br>
       Naturaleza: análisis técnico y estratégico preliminar. <strong>No constituye</strong> estudio de factibilidad minera, evaluación de reservas, diseño de infraestructura ni confirmación de un corredor minero oficialmente establecido.<br>
-      Formato numérico: coma para millares, punto para decimales (formato dominicano, RD).
+      Formato numérico: coma para millares, punto para decimales (formato dominicano, RD).<br>
+      <strong>Correcciones v2.3:</strong> Puerto Escondido reubicado como localidad interior (UTM 19N E 228,295.57 / N 2,027,512.28; elev. 395.00 m); matriz mineralógico-metalúrgica; validación LODO/bloques/incertidumbre; tabla de reconciliación de profundidades; escenarios de tránsito; matriz de superposición ambiental; tabla de atribución de datos.
     </div>
   </div>
 </header>
@@ -208,16 +209,36 @@
     </div>
 
     <div class="card">
-      <h2>Aviso de precisión analítica (v2.2)</h2>
+      <h2>Aviso de precisión analítica (v2.3)</h2>
       <p>Esta versión incorpora las precisiones técnicas sustantivas que no deben omitirse al citar concentraciones o modelos:</p>
       <ol class="clean">
         <li><strong>Las cifras de Chappell et al. (2025) provienen de digestión ácida EPA 3051</strong>, no de fusión completa con tetraborato. Deben leerse como concentraciones bajo el procedimiento analítico utilizado, no como inventario total de REE en la roca. El propio artículo reconoce que el cuarzo no se consume cuantitativamente en la digestión ácida.</li>
         <li><strong>El muestreo es somero y no sistemático.</strong> Los métodos indican muestras “at no more than 30 cm” por una capa arcillosa densa. La Tabla 1 lista profundidades de subsuperficie entre 43.18 y 99.06 con la columna titulada “Average depth (m)”, unidad probablemente errónea (cm mal etiquetados como m). La cifra de 24.5 ± 4.7 cm (rango 17–39 cm) citada en la auditoría del texto completo no es reconciliable con la Tabla 1 en el extracto disponible y queda marcada como <strong>pendiente de verificación en el repositorio</strong>. En cualquier caso: no es una campaña de perforación y no permite estimar espesores, geometría, volumen ni reservas.</li>
         <li><strong>El sensor NixPro2 no equivale a ICP-OES.</strong> Es un modelo predictivo; su RMSE optimizado (76.9 mg/kg) casi duplica el del bulk (40.5 mg/kg), y su RMSE promedio (306.6 mg/kg) es ~4× el optimizado.</li>
         <li><strong>El RMSE optimizado es el mejor caso de 500 particiones, no el rendimiento esperado.</strong> En bulk, el RMSE promedio (389.9 mg/kg) es ~9.6× el optimizado (40.5 mg/kg). Presentar solo el optimizado sobreestima la capacidad de generalización.</li>
+        <li><strong>Ni el RMSE promedio ni el optimizado son validación externa independiente.</strong> Las 500 particiones aleatorias estratificadas por ΣREE pueden sufrir fuga de información espacial. Faltan: leave-one-deposit-out, validación por bloques espaciales, validación externa con muestras nuevas e intervalos de incertidumbre.</li>
       </ol>
       <div class="callout warn">
         <strong>Lectura correcta.</strong> Mineralización documentada; caracterización geoquímica preliminar; modelo geológico tridimensional, estimación de recursos, ensayos metalúrgicos, prefactibilidad y reservas: pendientes o no demostrados.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Cambios de la versión 2.3</h2>
+      <table>
+        <thead><tr><th>Cambio</th><th>Origen</th><th>Ubicación</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Puerto Escondido reubicado</strong></td><td>Dato suministrado: UTM 19N E 228,295.57 / N 2,027,512.28; elev. 395.00 m; localidad interior, no costera</td><td>Conectividad, mapa 2, tabla de referencias</td></tr>
+          <tr><td><strong>Matriz mineralógico-metalúrgica</strong></td><td>Evaluación externa</td><td>Contexto geológico</td></tr>
+          <tr><td><strong>Validación estadística ampliada</strong></td><td>Evaluación externa</td><td>Evidencia REE y Limitaciones</td></tr>
+          <tr><td><strong>Tabla de reconciliación de profundidades</strong></td><td>Evaluación externa</td><td>Limitaciones</td></tr>
+          <tr><td><strong>Escenarios de tránsito</strong></td><td>Evaluación externa</td><td>Hipótesis logística e Ingeniería vial</td></tr>
+          <tr><td><strong>Matriz de superposición ambiental</strong></td><td>Evaluación externa</td><td>Recomendaciones</td></tr>
+          <tr><td><strong>Tabla de atribución de datos por fuente</strong></td><td>Evaluación externa</td><td>Referencias</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn">
+        <strong>Nota sobre la evaluación externa.</strong> La evaluación de 89/100 mezcla dos escalas distintas: calidad del informe y solidez de la hipótesis logística. Un informe puede ser 95/100 aunque la hipótesis que analiza siga siendo 76/100. La v2.3 adopta las correcciones de contenido de la evaluación, pero mantiene separadas ambas escalas en el dictamen.
       </div>
     </div>
   </section>
@@ -273,6 +294,19 @@
         <li><strong>Complejación REE–Fe:</strong> los oxihidróxidos de hierro pueden adsorber y complejar REE, condicionando su movilidad y recuperabilidad. El artículo discute adsorción, scavenging y ligandos en el contexto de la distribución de REE, pero <strong>no cuantifica</strong> la fracción complejada ni la recuperación metalúrgica.</li>
         <li>La evaluación metalúrgica es un paso posterior a la geoquímica; hoy no existe para estos depósitos.</li>
       </ul>
+      <h3>Matriz mineralógico-metalúrgica (variables pendientes)</h3>
+      <table>
+        <thead><tr><th>Variable</th><th>Importancia</th><th>Estado</th><th>Fuente disponible</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Mineral portador</strong></td><td>Determina la ruta de procesamiento</td><td><span class="badge b-amber">Parcial</span></td><td>Villanova 2023 (Aceitillar, El Turco); no cubre todos los sectores</td></tr>
+          <tr><td><strong>Distribución de REE</strong></td><td>Define el potencial de separación</td><td><span class="badge b-amber">Parcial</span></td><td>Chappell 2025: LREE dominan; sin especiación cuantitativa</td></tr>
+          <tr><td><strong>Asociaciones con Fe</strong></td><td>Puede condicionar la recuperación (complejación REE–Fe)</td><td><span class="badge b-red">No cuantificado</span></td><td>Discusión cualitativa en Chappell 2025; sin medición</td></tr>
+          <tr><td><strong>Th y U</strong></td><td>Condicionan tratamiento y residuos</td><td><span class="badge b-red">No medido</span></td><td>No reportado en Chappell 2025</td></tr>
+          <tr><td><strong>Recuperación metalúrgica</strong></td><td>Determina producto vendible</td><td><span class="badge b-red">No ensayada</span></td><td>El artículo lo señala como investigación futura</td></tr>
+          <tr><td><strong>Consumo de reactivos</strong></td><td>Afecta costos y ambiente</td><td><span class="badge b-red">No estimado</span></td><td>—</td></tr>
+        </tbody>
+        <caption>La matriz convierte “la mineralogía importa” en variables verificables. Ninguna de las seis está cuantificada para el conjunto de sectores.</caption>
+      </table>
       <div class="callout">
         <strong>Consecuencia estratégica.</strong> El potencial económico no se decide por una sola cifra de concentración. Debe evaluarse la mineralogía portadora, la especiación, la complejación con óxidos de hierro, la recuperación y la selectividad. El propio artículo señala la especiación y la extractabilidad sostenible como <strong>investigación futura</strong> (abstract, p. 1).
       </div>
@@ -350,6 +384,18 @@
       <div class="callout warn">
         <strong>Particiones.</strong> Las 500 particiones 70/30 se <strong>estratificaron en cinco bins según ΣREE</strong> para balancear el target. Eso no equivale a validación espacial independiente ni a leave-one-deposit-out: train y test comparten grupos y rangos de ΣREE. La selección inicial del modelo (SVM, KNN, RF, ET, XGB, OLS) se hizo con 3-fold CV <strong>solo sobre pXRF</strong>; ET se eligió por experiencia previa del grupo. No es una selección independiente para bulk/color.
       </div>
+      <h3>Validación: qué falta y por qué importa</h3>
+      <table>
+        <thead><tr><th>Método de validación</th><th>Qué detecta</th><th>Estado en Chappell 2025</th><th>Estado en este informe</th></tr></thead>
+        <tbody>
+          <tr><td>500 particiones aleatorias 70/30 estratificadas por ΣREE</td><td>Variabilidad por remuestreo del mismo conjunto</td><td><span class="badge b-green">Aplicado</span></td><td><span class="badge b-green">Documentado</span></td></tr>
+          <tr><td><strong>Leave-one-deposit-out (LODO)</strong></td><td>Capacidad de generalizar a un depósito no visto</td><td><span class="badge b-red">No aplicado</span></td><td><span class="badge b-amber">Pendiente</span></td></tr>
+          <tr><td><strong>Validación espacial por bloques</strong></td><td>Fuga de información por autocorrelación espacial</td><td><span class="badge b-red">No aplicado</span></td><td><span class="badge b-amber">Pendiente</span></td></tr>
+          <tr><td><strong>Validación externa con muestras nuevas</strong></td><td>Desempeño real en sitios no muestreados</td><td><span class="badge b-red">No aplicado</span></td><td><span class="badge b-amber">Pendiente</span></td></tr>
+          <tr><td><strong>Intervalos de incertidumbre de predicción</strong></td><td>Rango de confianza por observación</td><td><span class="badge b-red">No reportado</span></td><td><span class="badge b-amber">Pendiente</span></td></tr>
+        </tbody>
+        <caption>El RMSE promedio de particiones aleatorias tampoco es validación externa independiente: puede existir fuga de información espacial o correlación entre observaciones de entrenamiento y prueba. Las cuatro filas “no aplicado” son las que separan un modelo exploratorio de un modelo desplegable.</caption>
+      </table>
     </div>
 
     <div class="card">
@@ -358,6 +404,16 @@
       <div class="callout warn">
         <strong>Reconciliación de profundidad.</strong> La Tabla 1 lista profundidades de subsuperficie entre 43.18 y 99.06 con la columna titulada “Average depth (m)”. Si fueran metros, sería incompatible con un posthole digger y con el límite de 30 cm declarado en métodos; probablemente son centímetros mal etiquetados como metros. La cifra de 24.5 ± 4.7 cm (rango 17–39 cm) citada en la auditoría del texto completo no es reconciliable con la Tabla 1 en el extracto disponible y queda marcada como <strong>pendiente de verificación en el repositorio GitHub</strong>. La afirmación defendible hoy es: muestreo superficial y subsuperficial somero, limitado por una capa arcillosa densa, sin caracterización del volumen profundo.
       </div>
+      <h3>Tabla de reconciliación de profundidades</h3>
+      <table>
+        <thead><tr><th>Valor reportado</th><th>Ubicación</th><th>Unidad declarada</th><th>Unidad interpretada</th><th>Justificación</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>“no more than 30 cm”</td><td>Chappell 2025, Métodos, p. 4</td><td>cm</td><td>cm</td><td>Texto explícito; limitación por arcilla densa</td><td><span class="badge b-green">Verificado</span></td></tr>
+          <tr><td>43.18 – 99.06</td><td>Chappell 2025, Tabla 1, pp. 5–6, columna “Average depth (m)”</td><td>m (declarado)</td><td>cm (probable)</td><td>Incompatible con posthole digger y con ≤30 cm de métodos; valores típicos de profundidad de muestreo en cm</td><td><span class="badge b-amber">Pendiente de verificar en PDF original</span></td></tr>
+          <tr><td>24.5 ± 4.7 cm (rango 17–39 cm)</td><td>Auditoría del texto completo (no en extracto pp. 1–9)</td><td>cm</td><td>cm</td><td>No reconciliable con Tabla 1 en el extracto disponible</td><td><span class="badge b-amber">Pendiente de verificar en GitHub / PDF</span></td></tr>
+        </tbody>
+        <caption>La tabla documenta la discrepancia sin resolverla artificialmente. La decisión de qué cifra usar requiere abrir el PDF original o el repositorio. Mientras tanto, la afirmación defendible es: “muestreo superficial y subsuperficial somero, limitado por una capa arcillosa densa”.</caption>
+      </table>
       <div class="grid-2">
         <div>
           <h3>Lo que el muestreo sí permite</h3>
@@ -492,7 +548,7 @@
       <table id="distTable">
         <thead><tr><th>Sector</th><th class="num">Dist. a Pedernales (km)</th><th class="num">Dist. a Puerto Escondido (km)</th><th>Nota</th></tr></thead>
         <tbody></tbody>
-        <caption>Distancias haversine calculadas en el navegador. Coordenadas de referencia: Pedernales (18.0382°N, 71.7438°O) y Puerto Escondido (17.9164°N, 71.5847°O). Son distancias en línea recta, no por carretera.</caption>
+        <caption>Distancias haversine calculadas en el navegador. Coordenadas de referencia: Pedernales (18.0382°N, 71.7438°O) y Puerto Escondido (UTM 19N E 228,295.57 / N 2,027,512.28; elev. 395.00 m). Son distancias en línea recta, no por carretera.</caption>
       </table>
       <div class="callout warn">
         <strong>Qué falta para validar la hipótesis logística.</strong> 1) Conectividad física: qué sectores tienen acceso efectivo y por qué caminos. 2) Viabilidad operacional: vehículos, pendientes, radios, ancho, pavimento. 3) Capacidad estructural: pavimentos, puentes, alcantarillas. 4) Competitividad logística: comparación con rutas alternativas. 5) Compatibilidad ambiental y legal: restricciones territoriales.
@@ -502,13 +558,16 @@
     <div class="card">
       <h2>Referencias de localidades usadas en el mapa</h2>
       <table>
-        <thead><tr><th>Localidad</th><th class="num">Lat (°N)</th><th class="num">Lon (°O)</th><th class="num">E (m)</th><th class="num">N (m)</th><th>Función</th></tr></thead>
+        <thead><tr><th>Localidad</th><th>Tipo</th><th class="num">Lat (°N)</th><th class="num">Lon (°O)</th><th class="num">E (m)</th><th class="num">N (m)</th><th class="num">Elev. (m)</th><th>Función</th></tr></thead>
         <tbody>
-          <tr><td>Pedernales</td><td class="num">18.0382</td><td class="num">71.7438</td><td class="num" id="pedE">—</td><td class="num" id="pedN">—</td><td>Cabecera provincial; nodo de referencia</td></tr>
-          <tr><td>Puerto Escondido</td><td class="num">17.9164</td><td class="num">71.5847</td><td class="num" id="peE">—</td><td class="num" id="peN">—</td><td>Nodo costero; referencia del corredor PPD</td></tr>
+          <tr><td>Pedernales</td><td>Cabecera provincial</td><td class="num">18.0382</td><td class="num">71.7438</td><td class="num" id="pedE">—</td><td class="num" id="pedN">—</td><td class="num">—</td><td>Nodo de referencia</td></tr>
+          <tr><td>Puerto Escondido</td><td><strong>Localidad interior</strong></td><td class="num" id="peLat">—</td><td class="num" id="peLon">—</td><td class="num" id="peE">228,295.57</td><td class="num" id="peN">2,027,512.28</td><td class="num">395.00</td><td>Nodo de referencia del corredor PPD; <strong>no es nodo costero</strong></td></tr>
         </tbody>
-        <caption>Coordenadas aproximadas de referencia. No son puntos de muestreo ni límites administrativos oficiales.</caption>
+        <caption>Puerto Escondido es una localidad interior, no un punto de transferencia marítimo. La eventual salida portuaria de un corredor minero debe buscarse en otro punto, que este informe no puede afirmar. Coordenadas UTM suministradas; Lat/Lon se calculan en el navegador.</caption>
       </table>
+      <div class="callout warn">
+        <strong>Corrección v2.3.</strong> La versión 2.2 describía Puerto Escondido como “nodo costero”. Esa clasificación era incorrecta y afectaba la interpretación de la cadena logística: un nodo interior no cumple función de transferencia marítima. La v2.3 lo reubica como localidad interior con coordenadas UTM suministradas.
+      </div>
     </div>
 
     <div class="card">
@@ -785,7 +844,7 @@
 
     <div class="card">
       <h2>Relación entre la Carretera Internacional y la PPD</h2>
-      <p>La carretera Pedernales–Puerto Escondido puede examinarse como una posible conexión complementaria dentro de una red vial regional. No debe confundirse esta posibilidad con una designación oficial como corredor minero.</p>
+      <p>La carretera Pedernales–Puerto Escondido puede examinarse como una posible conexión complementaria dentro de una red vial regional. No debe confundirse esta posibilidad con una designación oficial como corredor minero. Puerto Escondido es una localidad interior (no costera); la eventual salida portuaria debe buscarse en otro punto, no afirmado en este informe.</p>
       <h3>Tres niveles de funcionalidad que no deben confundirse</h3>
       <table>
         <thead><tr><th>Nivel</th><th>Significado</th></tr></thead>
@@ -817,6 +876,17 @@
       <div class="callout">
         <strong>Escenarios de tránsito.</strong> La evaluación debe realizarse con escenarios de tránsito definidos, no con una hipótesis genérica de minería.
       </div>
+      <h3>Escenarios de tránsito (por cuantificar)</h3>
+      <table>
+        <thead><tr><th>Escenario</th><th>Característica</th><th>Tránsito estimado</th><th>Cargas por eje</th><th>ESAL</th><th>Capacidad requerida</th><th>Costo de adecuación</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Base</strong></td><td>Tránsito regional actual</td><td><span class="badge b-amber">Por medir</span></td><td><span class="badge b-amber">Por medir</span></td><td><span class="badge b-amber">Por calcular</span></td><td><span class="badge b-amber">Por evaluar</span></td><td><span class="badge b-amber">Por estimar</span></td></tr>
+          <tr><td><strong>Exploración</strong></td><td>Personal, vehículos técnicos y equipos</td><td><span class="badge b-amber">Por estimar</span></td><td><span class="badge b-amber">Por estimar</span></td><td><span class="badge b-amber">Por calcular</span></td><td><span class="badge b-amber">Por evaluar</span></td><td><span class="badge b-amber">Por estimar</span></td></tr>
+          <tr><td><strong>Construcción</strong></td><td>Maquinaria y transporte de materiales</td><td><span class="badge b-amber">Por estimar</span></td><td><span class="badge b-amber">Por estimar</span></td><td><span class="badge b-amber">Por calcular</span></td><td><span class="badge b-amber">Por evaluar</span></td><td><span class="badge b-amber">Por estimar</span></td></tr>
+          <tr><td><strong>Operación</strong></td><td>Transporte industrial pesado</td><td><span class="badge b-amber">Por estimar</span></td><td><span class="badge b-amber">Por estimar</span></td><td><span class="badge b-amber">Por calcular</span></td><td><span class="badge b-amber">Por evaluar</span></td><td><span class="badge b-amber">Por estimar</span></td></tr>
+        </tbody>
+        <caption>Ninguno de los cuatro escenarios está cuantificado. La matriz convierte la lista de variables en una estructura verificable; cada celda requiere datos externos (aforos, inventario vial, cargas por eje, capacidad de puentes).</caption>
+      </table>
     </div>
   </section>
 
@@ -847,7 +917,7 @@
         </div>
       </div>
       <div class="callout danger">
-        <strong>No afirmar.</strong> La posibilidad de una instalación de procesamiento en Haití no está demostrada y no debe presentarse como una decisión adoptada. Tampoco existe evidencia de un plan de disposición de residuos en Haití.
+        <strong>No afirmar.</strong> La posibilidad de una instalación de procesamiento en Haití no está demostrada y no debe presentarse como una decisión adoptada. Tampoco existe evidencia de un plan de disposición de residuos en Haití. Puerto Escondido es localidad interior, no nodo costero; la salida portuaria no está identificada en este informe.
       </div>
     </div>
 
@@ -887,6 +957,7 @@
           <tr><td><strong>Precisiones analíticas</strong></td><td>Incorporar advertencia EPA 3051; distinguir NixPro2 de ICP-OES; documentar validación espacial pendiente; reconciliar profundidad con GitHub.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Modelo SIG de tres escenarios</strong></td><td>Mapa 1: potencial geológico; Mapa 2: conectividad logística; Mapa 3: restricciones ambientales. Mismo sistema de referencia y simbología coherente.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Reproducibilidad</strong></td><td>Descargar el repositorio GitHub; verificar n efectivo pXRF; reconciliar Tabla 1 (unidad de profundidad); verificar exclusión de Aceitillar; reconstruir tabla RMSE promedio/optimizado.</td><td><span class="badge b-red">Alta</span></td></tr>
+          <tr><td><strong>Validación externa de modelos</strong></td><td>LODO, validación por bloques espaciales, muestras nuevas, intervalos de incertidumbre.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Seguimiento de investigación minera</strong></td><td>Nuevas campañas de muestreo, resultados de perforaciones, publicación de estimaciones de recursos, identificación de operadores, solicitudes de concesión, estudios metalúrgicos, evaluaciones ambientales y proyectos de inversión.</td><td><span class="badge b-amber">Media</span></td></tr>
           <tr><td><strong>Seguimiento institucional</strong></td><td>Verificar anuncios oficiales sobre cooperación minera RD–EE.UU., participación de organismos estadounidenses, nuevos programas de exploración, inversiones industriales, plantas de procesamiento, infraestructura logística y proyectos de exportación.</td><td><span class="badge b-amber">Media</span></td></tr>
         </tbody>
@@ -901,7 +972,7 @@
       <table>
         <thead><tr><th>Prioridad</th><th>Contenido</th></tr></thead>
         <tbody>
-          <tr><td><span class="badge b-red">P1 · Ciencia</span></td><td>Precisar digestión EPA 3051; reconciliar profundidad; corregir definición REE; documentar n efectivo y validación; actualizar nota documental.</td></tr>
+          <tr><td><span class="badge b-red">P1 · Ciencia</span></td><td>Precisar digestión EPA 3051; reconciliar profundidad; corregir definición REE; documentar n efectivo y validación; actualizar nota documental; validar GitHub.</td></tr>
           <tr><td><span class="badge b-red">P2 · Cartografía</span></td><td>Mapa específico del corredor; rutas y accesos secundarios; pendientes y distancias; separar puntos de muestras de áreas mineralizadas; datum y precisión GPS.</td></tr>
           <tr><td><span class="badge b-amber">P3 · Infraestructura</span></td><td>Matriz de capacidad vial; análisis de puentes; evaluación de pavimentos; comparación de rutas logísticas; ESAL y cargas por eje.</td></tr>
           <tr><td><span class="badge b-amber">P4 · Estratégico</span></td><td>Madurez del proyecto minero; cadena de valor industrial; escenarios de procesamiento; seguimiento institucional.</td></tr>
@@ -973,13 +1044,19 @@
     <div class="card">
       <h2>Condicionantes ambientales y territoriales</h2>
       <p>La Sierra de Bahoruco posee una importancia ambiental que debe incorporarse desde las primeras etapas de cualquier planificación minera. La presencia de ecosistemas sensibles y áreas protegidas puede limitar o condicionar las actividades de exploración, explotación y construcción de infraestructura.</p>
-      <ul class="clean">
-        <li>Áreas protegidas, cobertura boscosa, biodiversidad.</li>
-        <li>Recursos hídricos, zonas de recarga.</li>
-        <li>Erosión, estabilidad de laderas, alteración del paisaje.</li>
-        <li>Generación de residuos e impactos acumulativos.</li>
-        <li>Implicaciones sociales y territoriales de una eventual actividad minera.</li>
-      </ul>
+      <h3>Matriz de superposición espacial (capas a integrar)</h3>
+      <table>
+        <thead><tr><th>Capa</th><th>Qué aporta</th><th>Estado</th><th>Fuente requerida</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Sectores de interés geológico</strong></td><td>Puntos o polígonos de mineralización</td><td><span class="badge b-green">Puntos disponibles</span></td><td>Chappell 2025 (puntos); polígonos no disponibles</td></tr>
+          <tr><td><strong>Áreas protegidas</strong></td><td>Restricciones legales de uso</td><td><span class="badge b-red">No superpuesto</span></td><td>Autoridad ambiental / SIAN</td></tr>
+          <tr><td><strong>Cobertura forestal</strong></td><td>Restricciones de cambio de uso</td><td><span class="badge b-red">No superpuesto</span></td><td>Inventario forestal nacional</td></tr>
+          <tr><td><strong>Cuencas y zonas de recarga</strong></td><td>Vulnerabilidad hídrica</td><td><span class="badge b-red">No superpuesto</span></td><td>Autoridad del agua / IDE-RD</td></tr>
+          <tr><td><strong>Concesiones y derechos mineros</strong></td><td>Estado legal del suelo</td><td><span class="badge b-red">No superpuesto</span></td><td>Dirección General de Minería</td></tr>
+          <tr><td><strong>Restricciones territoriales</strong></td><td>Zonificación, frontera, uso de suelo</td><td><span class="badge b-red">No superpuesto</span></td><td>Ordenamiento territorial</td></tr>
+        </tbody>
+        <caption>Por ahora esta sección es una lista de condicionantes, no una evaluación ambiental espacial. La matriz convierte la lista en capas verificables; ninguna está superpuesta cuantitativamente.</caption>
+      </table>
       <div class="callout warn">
         <strong>Disponibilidad legal.</strong> El acceso a zonas de interés geológico no implica que todas sean legal o ambientalmente disponibles para explotación. La delimitación de concesiones, permisos y restricciones ambientales debe verificarse con las autoridades competentes.
       </div>
@@ -990,17 +1067,38 @@
   <section class="panel" id="referencias">
     <div class="card">
       <h2>Referencias bibliográficas y documentales</h2>
+      <h3>Fuente primaria (Chappell et al. 2025)</h3>
       <ol class="clean">
         <li>Chappell M., Rojas H., Andros C., Acree A., Masue-Slowey Y., Young C., Fowler P., Lotufo E., Rowland W., Wynter M., Salles M., Gonzalez L. (2025). Geochemical exploration of rare earth element resources in highland karstic bauxite deposits in the Sierra de Bahoruco, Pedernales Province, Southwestern Dominican Republic. <em>PLOS ONE</em> 20(1): e0315147. doi:10.1371/journal.pone.0315147. Datos y código: github.com/candros/DR_REE_pXRF_Modeling</li>
+      </ol>
+
+      <h3>Fuentes secundarias citadas en el artículo (verificar detalle)</h3>
+      <ol class="clean">
         <li>Villanova-de-Benavent et al. (2023). REE ultra-rich karst bauxite deposits in the Pedernales Peninsula, Dominican Republic: Mineralogy of REE phosphates and carbonates. <em>Ore Geology Reviews</em> 157: 105422. doi:10.1016/j.oregeorev.2023.105422</li>
         <li>Torró et al. (2017). Investigación geológica y mineralógica del depósito de bauxita de Las Mercedes, República Dominicana. <em>Ore Geology Reviews</em> 89: 114–131.</li>
-        <li>Goldich (1947). Investigación sobre suelos lateríticos aluminosos de la Sierra de Bahoruco.</li>
-        <li>Grant et al. (2005). Estudio comparativo de depósitos de bauxita de República Dominicana, Jamaica y Surinam.</li>
-        <li>Cartografía geotemática de la Hoja Puerto Escondido, proyecto SYSMIN II, SGN — referencia para accesos montañosos existentes.</li>
-        <li>LeBlanc et al. (referencia citada en Chappell et al. para clima de RD).</li>
+        <li>Goldich (1947). Investigación sobre suelos lateríticos aluminosos de la Sierra de Bahoruco. <em>[Referencia incompleta: completar volumen y páginas]</em>.</li>
+        <li>Grant et al. (2005). Estudio comparativo de depósitos de bauxita de República Dominicana, Jamaica y Surinam. <em>[Referencia incompleta: completar]</em>.</li>
+        <li>LeBlanc et al. (referencia citada en Chappell et al. para clima de RD). <em>[Referencia incompleta: completar]</em>.</li>
+        <li>Cartografía geotemática de la Hoja Puerto Escondido, proyecto SYSMIN II, SGN — referencia para accesos montañosos existentes. <em>[Referencia incompleta: completar]</em>.</li>
       </ol>
+
+      <h3>Atribución de datos por fuente</h3>
+      <table>
+        <thead><tr><th>Dato</th><th>Fuente</th><th>Nivel de evidencia</th></tr></thead>
+        <tbody>
+          <tr><td>Medianas superficiales (2,258 / 1,325 / 630 mg/kg)</td><td>Chappell 2025 (texto completo)</td><td><span class="badge b-green">Publicado</span></td></tr>
+          <tr><td>Tabla RMSE promedio/optimizado</td><td>Auditoría del texto completo (no en extracto pp. 1–9)</td><td><span class="badge b-amber">Verificar página exacta</span></td></tr>
+          <tr><td>Exclusión de Aceitillar de calibración</td><td>Auditoría del texto completo</td><td><span class="badge b-amber">Verificar página exacta</span></td></tr>
+          <tr><td>Profundidad 24.5 ± 4.7 cm</td><td>Auditoría del texto completo</td><td><span class="badge b-amber">No reconciliable con Tabla 1</span></td></tr>
+          <tr><td>Coordenadas UTM de Puerto Escondido</td><td>Dato suministrado para v2.3</td><td><span class="badge b-green">Suministrado</span></td></tr>
+          <tr><td>Coordenadas UTM de Aceitillar</td><td>Fuente no especificada</td><td><span class="badge b-amber">Verificar</span></td></tr>
+          <tr><td>Coordenadas de los 10 grupos de Tabla 1</td><td>Chappell 2025, Tabla 1</td><td><span class="badge b-green">Publicado</span></td></tr>
+          <tr><td>Datum y precisión GPS</td><td>No documentado en Chappell 2025</td><td><span class="badge b-red">Ausente</span></td></tr>
+        </tbody>
+      </table>
+
       <div class="callout warn">
-        <strong>Nota de alcance.</strong> Este documento reconstruye y desarrolla el informe técnico-estratégico a partir del contenido disponible. No debe confundirse con una transcripción literal del documento previo ni con un estudio de factibilidad minera o vial. Las cifras de RMSE promedio/optimizado y la exclusión de Aceitillar provienen de la auditoría del texto completo; las inconsistencias de la fuente se documentan en «Limitaciones».
+        <strong>Nota de alcance.</strong> Este documento reconstruye y desarrolla el informe técnico-estratégico a partir del contenido disponible. No debe confundirse con una transcripción literal del documento previo ni con un estudio de factibilidad minera o vial. Las cifras de RMSE promedio/optimizado y la exclusión de Aceitillar provienen de la auditoría del texto completo y requieren verificación de página; las inconsistencias de la fuente se documentan en «Limitaciones».
       </div>
     </div>
   </section>
@@ -1008,7 +1106,7 @@
 </div>
 
 <footer>
-  Informe técnico-estratégico · Versión 2.2 · 19-DIC-2026 · Documento preliminar, no vinculante · Formato numérico RD (coma millares, punto decimal)
+  Informe técnico-estratégico · Versión 2.3 · 19-DIC-2026 · Documento preliminar, no vinculante · Formato numérico RD (coma millares, punto decimal)
 </footer>
 
 <script>
@@ -1110,8 +1208,6 @@
 
   /* ============================================================
      SITIOS DE MUESTREO — Chappell et al. (2025), Tabla 1 + Fig. 2
-     Coordenadas representativas del grupo. La Tabla 1 contiene
-     múltiples filas por grupo. Aceitillar no está en Tabla 1.
      ============================================================ */
   const sites = [
     { name:'Los Arroyos',    lat:18.2377, lon:-71.7522, elev:1257,    ree:1325, note:'Tierras altas; interés logístico. Mediana superficial según texto completo.' },
@@ -1138,11 +1234,28 @@
     s.approx = false;
   });
 
+  /* ============================================================
+     LOCALIDADES DE REFERENCIA — v2.3
+     Puerto Escondido: localidad INTERIOR (no nodo costero).
+     Coordenadas suministradas: UTM 19N E 228,295.57 / N 2,027,512.28;
+     elev. 395.00 m. Se convierte a WGS84 en el navegador.
+     ============================================================ */
   const refPoints = [
-    { name:'Pedernales',        lat:18.0382, lon:-71.7438, role:'Cabecera provincial; nodo de referencia' },
-    { name:'Puerto Escondido',  lat:17.9164, lon:-71.5847, role:'Nodo costero; referencia del corredor PPD' }
+    { name:'Pedernales',        lat:18.0382, lon:-71.7438,
+      role:'Cabecera provincial; nodo de referencia', elev:null },
+    { name:'Puerto Escondido',
+      utm:{easting:228295.57, northing:2027512.28, zone:19},
+      elev:395.00,
+      role:'Localidad interior; nodo de referencia del corredor PPD. NO es nodo costero ni punto de transferencia marítimo.' }
   ];
-  refPoints.forEach(p => { p.utm = latLonToUTM(p.lat, p.lon, 19); });
+  refPoints.forEach(p => {
+    if(p.utm){
+      const ll = utmToLatLon(p.utm.easting, p.utm.northing, 19);
+      p.lat = ll.lat; p.lon = ll.lon;
+    } else {
+      p.utm = latLonToUTM(p.lat, p.lon, 19);
+    }
+  });
 
   sites.forEach(s => {
     s.distPed = haversineKm(s.lat, s.lon, refPoints[0].lat, refPoints[0].lon);
@@ -1172,7 +1285,7 @@
     let h = `<strong>${s.name}</strong><br>`;
     h += `Dist. a Pedernales: <strong>${fmtKm(s.distPed)}</strong><br>`;
     h += `Dist. a Puerto Escondido: <strong>${fmtKm(s.distPE)}</strong><br>`;
-    h += `<em style="font-size:.82rem;color:#5b6b7c">Distancia en línea recta; no es distancia por carretera.</em>`;
+    h += `<em style="font-size:.82rem;color:#5b6b7c">Distancia en línea recta; no es distancia por carretera. Puerto Escondido es localidad interior, no nodo costero.</em>`;
     return h;
   }
 
@@ -1334,13 +1447,17 @@
 
     const refLayer = L.layerGroup();
     refPoints.forEach(p => {
+      const elevLine = p.elev ? '<br>Elev.: ' + fmtRD(p.elev,2) + ' m' : '';
       const m = L.marker([p.lat, p.lon], {
         icon: L.divIcon({
           className: 'ref-label',
           html: `<div style="background:#0f4c81;color:#fff;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)">${p.name}</div>`,
           iconSize: [0, 0], iconAnchor: [0, 0]
         })
-      }).bindPopup(`<strong>${p.name}</strong><br>${p.role}<br><span style="color:#5b6b7c">Lat: ${p.lat}°N · Lon: ${Math.abs(p.lon)}°O</span>`);
+      }).bindPopup(`<strong>${p.name}</strong><br>${p.role}<br>
+        <span style="color:#5b6b7c">Lat: ${p.lat.toFixed(4)}°N · Lon: ${Math.abs(p.lon).toFixed(4)}°O</span><br>
+        <span style="color:#5b6b7c">UTM 19N: E ${fmtUTM(p.utm.easting)} · N ${fmtUTM(p.utm.northing)}</span>
+        ${elevLine}`);
       m.addTo(refLayer);
     });
 
@@ -1434,10 +1551,14 @@
     const pedN = document.getElementById('pedN');
     const peE  = document.getElementById('peE');
     const peN  = document.getElementById('peN');
+    const peLat = document.getElementById('peLat');
+    const peLon = document.getElementById('peLon');
     if(pedE) pedE.textContent = fmtUTM(refPoints[0].utm.easting);
     if(pedN) pedN.textContent = fmtUTM(refPoints[0].utm.northing);
     if(peE)  peE.textContent  = fmtUTM(refPoints[1].utm.easting);
     if(peN)  peN.textContent  = fmtUTM(refPoints[1].utm.northing);
+    if(peLat) peLat.textContent = refPoints[1].lat.toFixed(4);
+    if(peLon) peLon.textContent = Math.abs(refPoints[1].lon).toFixed(4);
   }
 
   /* ============================================================
