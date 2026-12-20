@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tierras raras en la Sierra de Bahoruco · Hipótesis del corredor logístico minero (v3.0)</title>
+<title>Tierras raras en la Sierra de Bahoruco · Hipótesis del corredor logístico minero (v3.1)</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -108,7 +108,7 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="pill-row" style="margin-bottom:8px">
-      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Versión 3.0 · 2026</span>
+      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Versión 3.1 · 2026</span>
       <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Autor: Ing. Piter Bonilla</span>
       <span class="pill" style="background:rgba(224,161,0,.25);color:#ffe9ad;border-color:rgba(224,161,0,.5)">Análisis preliminar</span>
     </div>
@@ -351,7 +351,7 @@
     <div class="card">
       <h2>Limitaciones del muestreo</h2>
       <p>Las muestras se obtuvieron en superficie y subsuperficie, mediante hoyos manuales (posthole digger) y material compuesto de cuatro hoyos por depósito. Los métodos indican que la excavación se limitó a “no more than 30 cm due to the nearly impenetrable dense clay layer”.</p>
-      <div class="callout warn"><strong>Reconciliación de profundidad (v2.8).</strong> Los 36 valores de subsuperficie de la Tabla 1 son múltiplos exactos de 0.635 cm (¼ de pulgada). Convertidos a pulgadas dan media 24.5, desviación 4.6 y rango 17.0–39.0, que reproducen la cifra del texto de resultados (24.5 ± 4.7; 17–39). Conclusión: la Tabla 1 está en <strong>cm</strong> (no m), y la cifra de resultados está en <strong>pulgadas</strong> (no cm). Las profundidades de subsuperficie serían entonces de ≈43–99 cm (media ≈62 cm), y el “≤30 cm” de métodos no cuadra con los datos. Es una inferencia aritmética, no una aclaración de los autores; se recomienda confirmarla con ellos o con el repositorio de datos.</div>
+      <div class="callout warn"><strong>Reconciliación de profundidad.</strong> Los 36 valores de subsuperficie de la Tabla 1 son múltiplos exactos de 0.635 cm (¼ de pulgada). Convertidos a pulgadas dan media 24.5, desviación 4.6 y rango 17.0–39.0, que reproducen la cifra del texto de resultados (24.5 ± 4.7; 17–39). Conclusión: la Tabla 1 está en <strong>cm</strong> (no m), y la cifra de resultados está en <strong>pulgadas</strong> (no cm). Las profundidades de subsuperficie serían entonces de ≈43–99 cm (media ≈62 cm), y el “≤30 cm” de métodos no cuadra con los datos. Es una inferencia aritmética, no una aclaración de los autores; se recomienda confirmarla con ellos o con el repositorio de datos.</div>
       <h3>Tabla de reconciliación de profundidades</h3>
       <table>
         <thead><tr><th>Valor reportado</th><th>Ubicación</th><th>Unidad declarada</th><th>Unidad interpretada</th><th>Justificación</th><th>Estado</th></tr></thead>
@@ -870,7 +870,7 @@
           <tr><td><strong>Modelo geoespacial integrado (SIG)</strong></td><td>Integrar puntos de muestreo, polígonos de mineralización confirmada, áreas de exploración, concesiones y derechos mineros, Reserva Fiscal Minera Ávila (verificar delimitación oficial), Carretera Internacional, PPD, red vial secundaria, Puerto Escondido, centros poblados, puertos, áreas protegidas, MDT, hidrografía, pendientes y restricciones topográficas.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Análisis de accesibilidad</strong></td><td>Determinar distancias, pendientes, tiempos de recorrido, condiciones de acceso, restricciones geométricas, necesidad de caminos secundarios y puntos críticos. Estudiar rutas alternativas para comparar costos y condiciones operacionales.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Evaluación de capacidad vial</strong></td><td>Evaluar Carretera Internacional y PPD como componentes de una posible red de transporte industrial. Identificar tramos que podrían requerir rehabilitación, reforzamiento, mejoramiento geométrico, ampliación, obras de drenaje, rehabilitación de puentes y medidas de seguridad.</td><td><span class="badge b-red">Alta</span></td></tr>
-          <tr><td><strong>Precisiones analíticas</strong></td><td>Incorporar advertencia EPA 3051; distinguir NixPro2 de ICP-OES; documentar validación espacial pendiente; profundidad ya reconciliada (v2.8); contrastar con los autores o el repositorio.</td><td><span class="badge b-red">Alta</span></td></tr>
+          <tr><td><strong>Precisiones analíticas</strong></td><td>Incorporar advertencia EPA 3051; distinguir NixPro2 de ICP-OES; documentar validación espacial pendiente; profundidad ya reconciliada; contrastar con los autores o el repositorio.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Modelo SIG de tres escenarios</strong></td><td>Mapa 1: potencial geológico; Mapa 2: conectividad logística; Mapa 3: restricciones ambientales. Mismo sistema de referencia y simbología coherente.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Reproducibilidad</strong></td><td>Descargar el repositorio GitHub; verificar n efectivo pXRF; confirmar la unidad de profundidad con los autores (Tabla 1 en cm; texto en pulgadas); exclusión de Aceitillar y tabla RMSE ya verificadas contra el PDF.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Validación externa de modelos</strong></td><td>LODO, validación por bloques espaciales, muestras nuevas, intervalos de incertidumbre.</td><td><span class="badge b-red">Alta</span></td></tr>
@@ -958,9 +958,9 @@
         <thead><tr><th>Capa</th><th>Qué aporta</th><th>Estado</th><th>Fuente requerida</th></tr></thead>
         <tbody>
           <tr><td><strong>Sectores de interés geológico</strong></td><td>Puntos o polígonos de mineralización</td><td><span class="badge b-green">Puntos disponibles</span></td><td>Chappell 2025 (puntos); polígonos no disponibles</td></tr>
-          <tr><td><strong>Áreas protegidas</strong></td><td>Restricciones legales de uso</td><td><span class="badge b-red">No superpuesto</span></td><td>Autoridad ambiental / SIAN</td></tr>
+          <tr><td><strong>Áreas protegidas</strong></td><td>Restricciones legales de uso</td><td><span class="badge b-red">No superpuesto</span></td><td>Ministerio de Medio Ambiente y Recursos Naturales</td></tr>
           <tr><td><strong>Cobertura forestal</strong></td><td>Restricciones de cambio de uso</td><td><span class="badge b-red">No superpuesto</span></td><td>Inventario forestal nacional</td></tr>
-          <tr><td><strong>Cuencas y zonas de recarga</strong></td><td>Vulnerabilidad hídrica</td><td><span class="badge b-red">No superpuesto</span></td><td>Autoridad del agua / IDE-RD</td></tr>
+          <tr><td><strong>Cuencas y zonas de recarga</strong></td><td>Vulnerabilidad hídrica</td><td><span class="badge b-red">No superpuesto</span></td><td>Ministerio de Medio Ambiente y Recursos Naturales; datos geoespaciales vía IDE-RD (IGN)</td></tr>
           <tr><td><strong>Concesiones y derechos mineros</strong></td><td>Estado legal del suelo</td><td><span class="badge b-red">No superpuesto</span></td><td>Dirección General de Minería</td></tr>
           <tr><td><strong>Restricciones territoriales</strong></td><td>Zonificación, frontera, uso de suelo</td><td><span class="badge b-red">No superpuesto</span></td><td>Ordenamiento territorial</td></tr>
         </tbody>
@@ -1011,7 +1011,7 @@
 </div>
 
 <footer>
-  Informe técnico-estratégico · Versión 3.0 · 2026 · Autor: Ing. Piter Bonilla · Documento preliminar, no vinculante
+  Informe técnico-estratégico · Versión 3.1 · 2026 · Autor: Ing. Piter Bonilla · Documento preliminar, no vinculante
 </footer>
 <script>
 (function(){
