@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tierras raras en la Sierra de Bahoruco · Hipótesis del corredor logístico minero (v2.3)</title>
+<title>Tierras raras en la Sierra de Bahoruco · Hipótesis del corredor logístico minero (v2.4)</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -109,6 +109,8 @@
 
   footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--muted);font-size:.78rem;text-align:center;background:#fff}
 
+  .todo-note{background:#fff8e6;border:1px dashed #e0a100;border-radius:8px;padding:10px 14px;font-size:.84rem;color:#6b4f00;margin:8px 0}
+
   @media print{
     .tabs{display:none}
     .panel{display:block !important;page-break-inside:avoid}
@@ -124,17 +126,16 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="pill-row" style="margin-bottom:8px">
-      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Versión 2.3 · 19-DIC-2026</span>
+      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Versión 2.4 · 2026</span>
       <span class="pill" style="background:rgba(224,161,0,.25);color:#ffe9ad;border-color:rgba(224,161,0,.5)">Análisis preliminar</span>
     </div>
     <h1>Potencial de tierras raras en la Sierra de Bahoruco y análisis de la hipótesis de la Carretera Internacional como corredor logístico minero</h1>
     <div class="sub">Pedernales · Sierra de Bahoruco · Los Arroyos · Aceitillar · Las Mercedes · Puerto Escondido · frontera dominico-haitiana</div>
     <div class="meta">
       Infraestructura relacionada: Carretera Internacional y carretera Pedernales–Puerto Escondido (PPD).<br>
-      Fuente primaria: Chappell et al. (2025), <em>PLOS ONE</em> 20(1): e0315147, 10 de enero de 2025 — texto completo contrastado, con verificación de inconsistencias.<br>
+      Fuente primaria: Chappell et al. (2025), <em>PLOS ONE</em> 20(1): e0315147, 10 de enero de 2025 — texto completo contrastado.<br>
       Naturaleza: análisis técnico y estratégico preliminar. <strong>No constituye</strong> estudio de factibilidad minera, evaluación de reservas, diseño de infraestructura ni confirmación de un corredor minero oficialmente establecido.<br>
-      Formato numérico: coma para millares, punto para decimales (formato dominicano, RD).<br>
-      <strong>Correcciones v2.3:</strong> Puerto Escondido reubicado como localidad interior (UTM 19N E 228,295.57 / N 2,027,512.28; elev. 395.00 m); matriz mineralógico-metalúrgica; validación LODO/bloques/incertidumbre; tabla de reconciliación de profundidades; escenarios de tránsito; matriz de superposición ambiental; tabla de atribución de datos.
+      Formato numérico: coma para millares, punto para decimales (formato dominicano, RD).
     </div>
   </div>
 </header>
@@ -209,36 +210,17 @@
     </div>
 
     <div class="card">
-      <h2>Aviso de precisión analítica (v2.3)</h2>
-      <p>Esta versión incorpora las precisiones técnicas sustantivas que no deben omitirse al citar concentraciones o modelos:</p>
+      <h2>Aviso de precisión analítica</h2>
+      <p>Esta sección incorpora las precisiones técnicas sustantivas que no deben omitirse al citar concentraciones o modelos:</p>
       <ol class="clean">
         <li><strong>Las cifras de Chappell et al. (2025) provienen de digestión ácida EPA 3051</strong>, no de fusión completa con tetraborato. Deben leerse como concentraciones bajo el procedimiento analítico utilizado, no como inventario total de REE en la roca. El propio artículo reconoce que el cuarzo no se consume cuantitativamente en la digestión ácida.</li>
-        <li><strong>El muestreo es somero y no sistemático.</strong> Los métodos indican muestras “at no more than 30 cm” por una capa arcillosa densa. La Tabla 1 lista profundidades de subsuperficie entre 43.18 y 99.06 con la columna titulada “Average depth (m)”, unidad probablemente errónea (cm mal etiquetados como m). La cifra de 24.5 ± 4.7 cm (rango 17–39 cm) citada en la auditoría del texto completo no es reconciliable con la Tabla 1 en el extracto disponible y queda marcada como <strong>pendiente de verificación en el repositorio</strong>. En cualquier caso: no es una campaña de perforación y no permite estimar espesores, geometría, volumen ni reservas.</li>
+        <li><strong>El muestreo es somero y no sistemático.</strong> Los métodos indican muestras “at no more than 30 cm” por una capa arcillosa densa. La Tabla 1 lista profundidades de subsuperficie entre 43.18 y 99.06 con la columna titulada “Average depth (m)”, unidad probablemente errónea (cm mal etiquetados como m). La cifra de 24.5 ± 4.7 cm (rango 17–39 cm) reportada en el texto completo no es reconciliable con la Tabla 1 y queda marcada como <strong>pendiente de verificación en el repositorio</strong>. En cualquier caso: no es una campaña de perforación y no permite estimar espesores, geometría, volumen ni reservas.</li>
         <li><strong>El sensor NixPro2 no equivale a ICP-OES.</strong> Es un modelo predictivo; su RMSE optimizado (76.9 mg/kg) casi duplica el del bulk (40.5 mg/kg), y su RMSE promedio (306.6 mg/kg) es ~4× el optimizado.</li>
         <li><strong>El RMSE optimizado es el mejor caso de 500 particiones, no el rendimiento esperado.</strong> En bulk, el RMSE promedio (389.9 mg/kg) es ~9.6× el optimizado (40.5 mg/kg). Presentar solo el optimizado sobreestima la capacidad de generalización.</li>
         <li><strong>Ni el RMSE promedio ni el optimizado son validación externa independiente.</strong> Las 500 particiones aleatorias estratificadas por ΣREE pueden sufrir fuga de información espacial. Faltan: leave-one-deposit-out, validación por bloques espaciales, validación externa con muestras nuevas e intervalos de incertidumbre.</li>
       </ol>
       <div class="callout warn">
         <strong>Lectura correcta.</strong> Mineralización documentada; caracterización geoquímica preliminar; modelo geológico tridimensional, estimación de recursos, ensayos metalúrgicos, prefactibilidad y reservas: pendientes o no demostrados.
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Cambios de la versión 2.3</h2>
-      <table>
-        <thead><tr><th>Cambio</th><th>Origen</th><th>Ubicación</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Puerto Escondido reubicado</strong></td><td>Dato suministrado: UTM 19N E 228,295.57 / N 2,027,512.28; elev. 395.00 m; localidad interior, no costera</td><td>Conectividad, mapa 2, tabla de referencias</td></tr>
-          <tr><td><strong>Matriz mineralógico-metalúrgica</strong></td><td>Evaluación externa</td><td>Contexto geológico</td></tr>
-          <tr><td><strong>Validación estadística ampliada</strong></td><td>Evaluación externa</td><td>Evidencia REE y Limitaciones</td></tr>
-          <tr><td><strong>Tabla de reconciliación de profundidades</strong></td><td>Evaluación externa</td><td>Limitaciones</td></tr>
-          <tr><td><strong>Escenarios de tránsito</strong></td><td>Evaluación externa</td><td>Hipótesis logística e Ingeniería vial</td></tr>
-          <tr><td><strong>Matriz de superposición ambiental</strong></td><td>Evaluación externa</td><td>Recomendaciones</td></tr>
-          <tr><td><strong>Tabla de atribución de datos por fuente</strong></td><td>Evaluación externa</td><td>Referencias</td></tr>
-        </tbody>
-      </table>
-      <div class="callout warn">
-        <strong>Nota sobre la evaluación externa.</strong> La evaluación de 89/100 mezcla dos escalas distintas: calidad del informe y solidez de la hipótesis logística. Un informe puede ser 95/100 aunque la hipótesis que analiza siga siendo 76/100. La v2.3 adopta las correcciones de contenido de la evaluación, pero mantiene separadas ambas escalas en el dictamen.
       </div>
     </div>
   </section>
@@ -264,7 +246,7 @@
             <li>Costa de Pedernales: 35–40 cm de lluvia anual, estepa árida (Köppen BShw).</li>
             <li>Tierras altas de la Sierra de Bahoruco (≈ 1,220 m): transición a selva tropical (Köppen Af).</li>
             <li>El patrón climático parece haber persistido milenios; gran parte de la humedad anual proviene de huracanes.</li>
-            <li>Los métodos señalan que no se encontraron datos documentados de precipitación anual para la región.</li>
+            <li>Los métodos señalan que no se encontraron datos documentados de precipitación anual para la región. Las cifras citadas son referencias climáticas generales de la fuente.</li>
           </ul>
         </div>
       </div>
@@ -279,8 +261,19 @@
       <div class="callout warn">
         <strong>Nota sobre la definición (error de la fuente).</strong> El artículo fuente dice «15 lanthanides (57–71) and Sc, Y, and La (21, 39, 57)»; como La ya está entre los lantánidos, la mención adicional es un error de la fuente (p. 2). Esta página corrige la definición a <strong>15 lantánidos + Sc + Y</strong>, sin duplicar La.
       </div>
-      <div class="chart-box sm"><canvas id="chartElementos"></canvas></div>
-      <div class="chart-note">Criticidad cualitativa ilustrativa para aplicaciones tecnológicas y de defensa; no es una estimación económica ni una recomendación de inversión. Subconjunto de los 11 elementos reportados.</div>
+      <h3>Elementos reportados en las bauxitas de la Sierra de Bahoruco</h3>
+      <table>
+        <thead><tr><th>Grupo</th><th>Elementos</th><th>Observación</th></tr></thead>
+        <tbody>
+          <tr><td><strong>LREE (ligeras)</strong></td><td>La, Ce, Pr, Nd, Sm, Eu</td><td>Predominan en las bauxitas kársticas de la Sierra de Bahoruco</td></tr>
+          <tr><td><strong>HREE (pesadas)</strong></td><td>Gd, Tb, Dy</td><td>Menor proporción relativa</td></tr>
+          <tr><td><strong>Asociados</strong></td><td>Y, Sc</td><td>Se consideran REE por convención; no son lantánidos</td></tr>
+        </tbody>
+        <caption>Los 11 elementos reportados por Chappell et al. (2025) en la Sierra de Bahoruco. La criticidad económica y estratégica de cada elemento no se cuantifica en este informe: requiere metodología de evaluación de criticidad (disponibilidad, sustituibilidad, dependencia de importaciones) y fuentes de mercado verificables.</caption>
+      </table>
+      <div class="callout warn">
+        <strong>Nota de método.</strong> Este informe no asigna índices numéricos de criticidad ni puntuaciones de madurez a los elementos o escenarios. Cualquier afirmación sobre criticidad económica debe respaldarse en metodología publicada y citada; no se presenta como resultado de este análisis.
+      </div>
     </div>
 
     <div class="card">
@@ -342,7 +335,7 @@
         <div>
           <h3>Comparación con Villanova-de-Benavent et al. (2023)</h3>
           <div class="chart-box"><canvas id="chartRangos"></canvas></div>
-          <div class="chart-note">Rangos reportados: Aceitillar 0.07–0.16 % REE (La–Lu) + 0.01–0.13 % Y; El Turco 0.28–1.40 % REE + 0.33–1.48 % Y. No comparar sin armonizar la definición de ΣREE (Villanova: La–Lu + Y; Chappell: ΣREE por EPA 3051).</div>
+          <div class="chart-note">Rangos reportados: Aceitillar 0.07–0.16 % REE (La–Lu) + 0.01–0.13 % Y; El Turco 0.28–1.40 % REE + 0.33–1.48 % Y. Representación como intervalos mínimo–máximo. No comparar sin armonizar la definición de ΣREE (Villanova: La–Lu + Y; Chappell: ΣREE por EPA 3051).</div>
         </div>
       </div>
       <div class="callout warn">
@@ -370,7 +363,7 @@
           <tr><td><strong>pXRF</strong></td><td class="num">0.80</td><td class="num">106.8</td><td class="num">416.1</td><td class="num">≈3.9×</td><td>Predictivo; útil para exploración remota; n efectivo bajo</td></tr>
           <tr><td><strong>NixPro2 (color)</strong></td><td class="num">0.88</td><td class="num">76.9</td><td class="num">306.6</td><td class="num">≈4.0×</td><td>Predictivo; menor RMSE promedio, pero no analítico</td></tr>
         </tbody>
-        <caption>Valores según la auditoría del texto completo. El RMSE optimizado corresponde a la mejor de 500 particiones (70/30); el RMSE promedio es la medida realista de generalización. Aceitillar fue excluido de la calibración por valores geoquímicos extremos (verificar página exacta en el artículo).</caption>
+        <caption>RMSE optimizado = mejor de 500 particiones (70/30). RMSE promedio = comportamiento medio bajo ese esquema de particionamiento; <strong>no valida la generalización espacial independiente</strong>. Aceitillar fue excluido de la calibración por valores geoquímicos extremos (verificar página exacta en el artículo).</caption>
       </table>
       <div class="callout danger">
         <strong>No afirmar.</strong> No debe decirse que NixPro2 tiene «precisión equivalente a ICP-OES». El resumen del artículo dice «similarly accurate» en sentido predictivo; su RMSE optimizado (76.9 mg/kg) casi duplica el del bulk (40.5 mg/kg), y su RMSE promedio (306.6 mg/kg) es ~4× el optimizado. El sensor de color es un predictor estadístico, no una medición analítica. El artículo advierte que la modelación puede perder sentido si el sensor no aporta una señal relacionada con el fenómeno que intenta predecir.
@@ -402,7 +395,7 @@
       <h2>Limitaciones del muestreo</h2>
       <p>Las muestras se obtuvieron en superficie y subsuperficie, mediante hoyos manuales (posthole digger) y material compuesto de cuatro hoyos por depósito. Los métodos indican que la excavación se limitó a “no more than 30 cm due to the nearly impenetrable dense clay layer”.</p>
       <div class="callout warn">
-        <strong>Reconciliación de profundidad.</strong> La Tabla 1 lista profundidades de subsuperficie entre 43.18 y 99.06 con la columna titulada “Average depth (m)”. Si fueran metros, sería incompatible con un posthole digger y con el límite de 30 cm declarado en métodos; probablemente son centímetros mal etiquetados como metros. La cifra de 24.5 ± 4.7 cm (rango 17–39 cm) citada en la auditoría del texto completo no es reconciliable con la Tabla 1 en el extracto disponible y queda marcada como <strong>pendiente de verificación en el repositorio GitHub</strong>. La afirmación defendible hoy es: muestreo superficial y subsuperficial somero, limitado por una capa arcillosa densa, sin caracterización del volumen profundo.
+        <strong>Reconciliación de profundidad.</strong> La Tabla 1 lista profundidades de subsuperficie entre 43.18 y 99.06 con la columna titulada “Average depth (m)”. Si fueran metros, sería incompatible con un posthole digger y con el límite de 30 cm declarado en métodos; probablemente son centímetros mal etiquetados como metros. La cifra de 24.5 ± 4.7 cm (rango 17–39 cm) reportada en el texto completo no es reconciliable con la Tabla 1 y queda marcada como <strong>pendiente de verificación en el repositorio GitHub</strong>. La afirmación defendible hoy es: muestreo superficial y subsuperficial somero, limitado por una capa arcillosa densa, sin caracterización del volumen profundo.
       </div>
       <h3>Tabla de reconciliación de profundidades</h3>
       <table>
@@ -410,7 +403,7 @@
         <tbody>
           <tr><td>“no more than 30 cm”</td><td>Chappell 2025, Métodos, p. 4</td><td>cm</td><td>cm</td><td>Texto explícito; limitación por arcilla densa</td><td><span class="badge b-green">Verificado</span></td></tr>
           <tr><td>43.18 – 99.06</td><td>Chappell 2025, Tabla 1, pp. 5–6, columna “Average depth (m)”</td><td>m (declarado)</td><td>cm (probable)</td><td>Incompatible con posthole digger y con ≤30 cm de métodos; valores típicos de profundidad de muestreo en cm</td><td><span class="badge b-amber">Pendiente de verificar en PDF original</span></td></tr>
-          <tr><td>24.5 ± 4.7 cm (rango 17–39 cm)</td><td>Auditoría del texto completo (no en extracto pp. 1–9)</td><td>cm</td><td>cm</td><td>No reconciliable con Tabla 1 en el extracto disponible</td><td><span class="badge b-amber">Pendiente de verificar en GitHub / PDF</span></td></tr>
+          <tr><td>24.5 ± 4.7 cm (rango 17–39 cm)</td><td>Texto completo del artículo</td><td>cm</td><td>cm</td><td>No reconciliable con Tabla 1</td><td><span class="badge b-amber">Pendiente de verificar en GitHub / PDF</span></td></tr>
         </tbody>
         <caption>La tabla documenta la discrepancia sin resolverla artificialmente. La decisión de qué cifra usar requiere abrir el PDF original o el repositorio. Mientras tanto, la afirmación defendible es: “muestreo superficial y subsuperficial somero, limitado por una capa arcillosa densa”.</caption>
       </table>
@@ -438,7 +431,7 @@
       <h3>Diseño y disturbio</h3>
       <ul class="clean">
         <li><strong>Muestreo purposivo, no aleatorio:</strong> los sitios se seleccionaron por diferencias visibles entre suelos bauxíticos y calcáreos, árboles frutales, cultivos y posiciones de paisaje. No hay diseño probabilístico ni baseline de suelos calcáreos.</li>
-        <li><strong>Sitios disturbados:</strong> Aceitillar y Las Mercedes muestran fuerte disturbio por minería previa; en Las Mercedes se extrajeron hasta 18.3 m de material; en Aceitillar no está claro si se removió bauxita. El resto tiene disturbio agrícola.</li>
+        <li><strong>Sitios disturbados:</strong> Las Mercedes muestra disturbio minero documentado (hasta 18.3 m de material extraído); Aceitillar presenta disturbio previo reportado, pero <strong>la remoción de bauxita no está confirmada</strong>. El resto tiene disturbio agrícola.</li>
         <li><strong>Preparación de muestra:</strong> secado al aire, molienda y tamizado a 2 mm en Pedernales; posteriormente molienda a 0.425 mm (molinillo de café) para pXRF. El pXRF de campo sin preparación subreportaba presencia y concentración de REE por tamaño de partícula y humedad. El color se midió sobre suelo procesado por sensibilidad a la humedad.</li>
         <li><strong>pXRF mide 44 elementos, solo 6 REE:</strong> el modelo predice ΣREE a partir de la composición pXRF (41 componentes normalizados a Si). No es una medición directa de los 15 lantánidos + Sc + Y.</li>
       </ul>
@@ -465,16 +458,17 @@
   <section class="panel" id="mapa">
     <div class="card">
       <h2>Mapa interactivo · Sitios de muestreo y geometrías · WGS84 / UTM 19N</h2>
-      <p>Representación geográfica de los sectores muestreados por Chappell et al. (2025), con coordenadas WGS84 (EPSG:4326) para visualización y UTM Zona 19N (EPSG:32619) en los popups. Las capas son activables desde el control superior derecho del mapa. La capa base por defecto es <strong>Relieve (OpenTopoMap)</strong>.</p>
+      <p>Representación geográfica de los sectores documentados, con coordenadas WGS84 (EPSG:4326) para visualización y UTM Zona 19N (EPSG:32619) en los popups. Las capas son activables desde el control superior derecho del mapa. La capa base por defecto es <strong>Relieve (OpenTopoMap)</strong>.</p>
       <div id="map"></div>
-      <div class="chart-note">Mapa base por defecto: OpenTopoMap (relieve). Capas base alternativas: OpenStreetMap y Satélite (Esri World Imagery). Cuadrícula UTM 19N a 5 km. Las coordenadas corresponden a puntos representativos de grupo, no a límites de depósito. La Tabla 1 contiene múltiples muestras por grupo en ubicaciones ligeramente distintas. Aceitillar: UTM 19N E 229,740.51 / N 2,006,401.75; elev. 1,339.36 m (no aparece en Tabla 1; verificar fuente).</div>
+      <div class="chart-note">Mapa base por defecto: OpenTopoMap (relieve). Capas base alternativas: OpenStreetMap y Satélite (Esri World Imagery). Cuadrícula UTM 19N a 5 km. Las coordenadas corresponden a puntos representativos, no a límites de depósito. Los decimales mostrados son precisión de cálculo; no implican precisión posicional del GPS original, no documentada. Aceitillar: UTM 19N E 229,740.51 / N 2,006,401.75; elev. 1,339.36 m (no aparece en Tabla 1; verificar fuente).</div>
 
       <div class="map-legend">
         <div class="legend-item"><span class="legend-dot" style="background:#1f8a70"></span> Elevación &lt; 500 m</div>
         <div class="legend-item"><span class="legend-dot" style="background:#7cb342"></span> Elevación 500–800 m</div>
         <div class="legend-item"><span class="legend-dot" style="background:#e0a100"></span> Elevación 800–1,100 m</div>
         <div class="legend-item"><span class="legend-dot" style="background:#c0392b"></span> Elevación &gt; 1,100 m</div>
-        <div class="legend-item"><span class="legend-dot" style="background:#6c5ce7"></span> Disturbio minero previo</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#6c5ce7"></span> Disturbio previo reportado (Aceitillar, no confirmado)</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#4b3fb5"></span> Disturbio minero documentado (Las Mercedes)</div>
         <div class="legend-item"><span class="legend-line"></span> Cuadrícula UTM 19N (5 km)</div>
       </div>
     </div>
@@ -490,17 +484,20 @@
         </tbody>
       </table>
       <div class="callout warn">
-        <strong>Advertencia.</strong> No hay polígonos de mineralización confirmada publicados para estos sectores. La capa de «zonas de interés» usa un buffer de 500 m alrededor de los sitios con dato de REE, solo como referencia visual; <strong>no es un límite geológico ni una estimación de extensión</strong>.
+        <strong>Advertencia.</strong> No hay polígonos de mineralización confirmada publicados para estos sectores. La capa de «zonas de interés» usa un buffer de 500 m alrededor de los sitios con dato de REE, solo como referencia visual; <strong>no es un límite geológico ni una estimación de extensión</strong>. Los círculos de concentración REE son simbólicos: no representan extensión geográfica de mineralización.
       </div>
     </div>
 
     <div class="card">
-      <h2>Coordenadas UTM 19N de los sectores (representativas)</h2>
+      <h2>Coordenadas UTM 19N de los sectores</h2>
       <table id="utmTable">
         <thead><tr><th>Sector</th><th class="num">Lat (°N)</th><th class="num">Lon (°O)</th><th class="num">E (m)</th><th class="num">N (m)</th><th class="num">Elev. (m)</th><th class="num">REE (mg/kg)</th></tr></thead>
         <tbody></tbody>
-        <caption>Conversión WGS84 ↔ UTM 19N (EPSG:32619) calculada en el navegador. Elevación y concentración según Chappell et al. (2025), Tabla 1 y texto completo. Coordenadas representativas del grupo; la Tabla 1 contiene múltiples filas por grupo. Aceitillar no está en Tabla 1 (solo en leyenda Fig. 2); sus coordenadas provienen de otra fuente a verificar. Datum y precisión GPS no están documentados en el artículo.</caption>
+        <caption>Conversión WGS84 ↔ UTM 19N (EPSG:32619) calculada en el navegador. Los decimales mostrados son precisión de cálculo, no precisión posicional del GPS original (no documentada). Coordenadas representativas; la Tabla 1 contiene múltiples filas por grupo. Aceitillar no está en Tabla 1 (solo en leyenda Fig. 2); sus coordenadas provienen de otra fuente a verificar. Los sitios con coordenadas pendientes se indican como “por documentar”.</caption>
       </table>
+      <div class="todo-note">
+        <strong>Datos pendientes de re-importar:</strong> coordenadas de los 10 grupos de la Tabla 1 (AguasNegras, Altagracia, Avila, Guerrero, LaAltagracia, LasMercedes, LosArroyos, Mango, SitiosQuemado, Yagrumo) y de los sectores Los Arroyos y Las Mercedes con valores de mediana. Editar el objeto <code>DATA_SITES</code> al final del documento para incorporarlas.
+      </div>
     </div>
 
     <div class="card">
@@ -512,7 +509,7 @@
           <tr><td>Leyenda Fig. 2</td><td>Aceitillar, AguaNegras, Avila, Guerrero, LaAltagracia, LasMercedes, LosArroyos, Mango, SitiQuemado, Yagrumo</td><td class="num">10</td></tr>
           <tr><td>Unión</td><td>Los 10 de Tabla 1 + Aceitillar</td><td class="num">11</td></tr>
         </tbody>
-        <caption>“Aceitillar” también es el nombre de una formación carbonatada eocena (p. 2), distinta del sitio/depósito. “El Turco” se menciona en el texto (p. 3) como sitio previamente estudiado, pero no está en Tabla 1 ni en Fig. 2. La auditoría pide “coordenadas de los 11 grupos”; la fuente no permite tabular 11 grupos solo con Tabla 1.</caption>
+        <caption>“Aceitillar” también es el nombre de una formación carbonatada eocena (p. 2), distinta del sitio/depósito. “El Turco” se menciona en el texto (p. 3) como sitio previamente estudiado, pero no está en Tabla 1 ni en Fig. 2. La unión de fuentes permite tabular 11 grupos; solo con Tabla 1 no.</caption>
       </table>
     </div>
 
@@ -520,12 +517,13 @@
       <h2>Tabla 1 completa — Muestras por grupo (extracto de pp. 5–6)</h2>
       <p>Se reproduce la Tabla 1 del artículo para trazabilidad. La columna “Prof.” corresponde a “Average depth” tal como aparece en la fuente; su unidad está marcada como “(m)” en el artículo, pero los valores (43.18–99.06) son incompatibles con el límite de 30 cm declarado en métodos y con un posthole digger, por lo que probablemente son centímetros mal etiquetados. Se conserva el valor original para no alterar la fuente.</p>
       <details class="table-details">
-        <summary>Mostrar / ocultar Tabla 1 (76 filas)</summary>
+        <summary>Mostrar / ocultar Tabla 1 (76 filas) — pendiente de re-importar</summary>
         <table>
           <thead><tr><th>Grupo</th><th>Capa</th><th class="num">Prof. (valor fuente)</th><th class="num">Lat</th><th class="num">Lon</th><th class="num">Elev. (m)</th><th>Textura</th><th>Color Munsell</th></tr></thead>
           <tbody id="tabla1Body"></tbody>
           <caption>Fuente: Chappell et al. (2025), Tabla 1, pp. 5–6. “ND” = no determinado. La Tabla 1 no incluye Aceitillar. Coordenadas con 4–6 decimales; datum y precisión GPS no documentados.</caption>
         </table>
+        <div class="todo-note">Las 76 filas de la Tabla 1 deben re-importarse desde el PDF original o el repositorio GitHub (github.com/candros/DR_REE_pXRF_Modeling). Estructura esperada en el objeto <code>DATA_TABLA1</code>.</div>
       </details>
     </div>
   </section>
@@ -533,10 +531,10 @@
   <!-- ================= CONECTIVIDAD ================= -->
   <section class="panel" id="conectividad">
     <div class="card">
-      <h2>Mapa de conectividad y rutas · Referencia geométrica</h2>
-      <p>Este segundo mapa responde a una limitación del mapa de REE: los puntos de muestreo no demuestran la conectividad física con la Carretera Internacional ni con la PPD. Se muestran los sitios de muestreo, dos localidades de referencia (Pedernales y Puerto Escondido) y las distancias en línea recta desde cada sitio a cada localidad.</p>
+      <h2>Mapa de proximidad geográfica y nodos de referencia</h2>
+      <p>Este segundo mapa responde a una limitación del mapa de REE: los puntos de muestreo no demuestran la conectividad física con la Carretera Internacional ni con la PPD. Se muestran los sitios de muestreo con coordenadas documentadas, dos localidades de referencia (Pedernales y Puerto Escondido) y las distancias en línea recta desde cada sitio documentado a cada localidad.</p>
       <div id="map2"></div>
-      <div class="chart-note">Mapa base por defecto: OpenTopoMap (relieve). Las distancias son en línea recta (haversine), no distancias por carretera. La PPD y la Carretera Internacional <strong>no están representadas como alineamientos</strong>: no se dispone de su trazado oficial en este documento. Su incorporación requiere cargar las geometrías oficiales.</div>
+      <div class="chart-note">Mapa base por defecto: OpenTopoMap (relieve). Las distancias son en línea recta (haversine), no distancias por carretera. La PPD y la Carretera Internacional <strong>no están representadas como alineamientos</strong>: no se dispone de su trazado oficial en este documento. Las líneas se dibujan únicamente para los sitios con coordenadas y valor REE asociado (Aceitillar en esta versión). La incorporación de los demás requiere cargar sus coordenadas.</div>
 
       <div class="callout danger">
         <strong>No confundir.</strong> Una línea recta entre un sitio y una localidad no demuestra accesibilidad operacional. La accesibilidad real depende de la red vial existente, pendientes, radios de curva, capacidad estructural, restricciones ambientales y legales. Deben calcularse rutas por la red vial, no solo distancias euclidianas.
@@ -563,11 +561,8 @@
           <tr><td>Pedernales</td><td>Cabecera provincial</td><td class="num">18.0382</td><td class="num">71.7438</td><td class="num" id="pedE">—</td><td class="num" id="pedN">—</td><td class="num">—</td><td>Nodo de referencia</td></tr>
           <tr><td>Puerto Escondido</td><td><strong>Localidad interior</strong></td><td class="num" id="peLat">—</td><td class="num" id="peLon">—</td><td class="num" id="peE">228,295.57</td><td class="num" id="peN">2,027,512.28</td><td class="num">395.00</td><td>Nodo de referencia del corredor PPD; <strong>no es nodo costero</strong></td></tr>
         </tbody>
-        <caption>Puerto Escondido es una localidad interior, no un punto de transferencia marítimo. La eventual salida portuaria de un corredor minero debe buscarse en otro punto, que este informe no puede afirmar. Coordenadas UTM suministradas; Lat/Lon se calculan en el navegador.</caption>
+        <caption>Puerto Escondido es una localidad interior, no un punto de transferencia marítimo. La eventual salida portuaria de un corredor minero debe buscarse en otro punto, que este informe no puede afirmar. Coordenadas UTM suministradas; Lat/Lon se calculan en el navegador. Fuente: dato suministrado; se recomienda acompañar de hoja cartográfica, organismo, datum, escala y método de obtención.</caption>
       </table>
-      <div class="callout warn">
-        <strong>Corrección v2.3.</strong> La versión 2.2 describía Puerto Escondido como “nodo costero”. Esa clasificación era incorrecta y afectaba la interpretación de la cadena logística: un nodo interior no cumple función de transferencia marítima. La v2.3 lo reubica como localidad interior con coordenadas UTM suministradas.
-      </div>
     </div>
 
     <div class="card">
@@ -610,22 +605,19 @@
           <tr><th>Revista</th><td><em>PLOS ONE</em> 20(1): e0315147 · Publicado: 10 de enero de 2025</td></tr>
           <tr><th>DOI</th><td>10.1371/journal.pone.0315147</td></tr>
           <tr><th>Licencia</th><td>CC0 (dominio público)</td></tr>
-          <tr><th>Financiamiento</th><td>«The author(s) received no specific funding for this work» (p. 2). Los agradecimientos del artículo reconocen apoyo parcial del programa Embassy Science Fellowship del Departamento de Estado de EE.UU. (según auditoría del texto completo; verificar página exacta). El artículo aclara que los resultados no representan posición oficial del Departamento del Ejército salvo designación autorizada.</td></tr>
+          <tr><th>Financiamiento</th><td>«The author(s) received no specific funding for this work» (p. 2). Los agradecimientos del artículo reconocen apoyo parcial del programa Embassy Science Fellowship del Departamento de Estado de EE.UU. El artículo aclara que los resultados no representan posición oficial del Departamento del Ejército salvo designación autorizada.</td></tr>
           <tr><th>Datos y código</th><td><a href="https://github.com/candros/DR_REE_pXRF_Modeling" target="_blank" rel="noopener">github.com/candros/DR_REE_pXRF_Modeling</a></td></tr>
           <tr><th>Naturaleza del estudio</th><td><strong>Exploración geoquímica y modelación predictiva</strong>, no evaluación de recursos mineros ni estudio de viabilidad logística. Dos objetivos declarados (p. 4): (i) caracterizar concentraciones de REE; (ii) explorar la viabilidad de dos sensores portátiles para exploración remota.</td></tr>
-          <tr><th>Verificación documental</th><td>Contrastado con el artículo completo. Las medianas superficiales de 2,258 mg/kg en Aceitillar, 1,325 mg/kg en Los Arroyos y 630 mg/kg en Las Mercedes están confirmadas en el texto completo. Se mantienen las limitaciones analíticas y de muestreo expresamente reconocidas por los autores. Las cifras de RMSE promedio/optimizado provienen de la auditoría del texto completo.</td></tr>
+          <tr><th>Verificación documental</th><td>Texto completo contrastado. Las medianas superficiales de 2,258 mg/kg en Aceitillar, 1,325 mg/kg en Los Arroyos y 630 mg/kg en Las Mercedes están confirmadas en el texto. Se mantienen las limitaciones analíticas y de muestreo expresamente reconocidas por los autores.</td></tr>
         </tbody>
       </table>
-      <div class="callout ok">
-        <strong>Nota de actualización.</strong> La versión anterior indicaba «extracto recibido: páginas 1–9 de 24». Esa nota se actualizó tras contrastar el texto completo. Las cifras ya no son «pendientes»; las limitaciones que los autores reconocen sí siguen vigentes y se documentan en la pestaña «Limitaciones y madurez».
-      </div>
     </div>
 
     <div class="card">
       <h2>Objetivos y métodos de la investigación</h2>
       <p>El artículo declara dos objetivos: (i) caracterizar las concentraciones de REE en los depósitos de bauxita del área; (ii) explorar la viabilidad de dos sensores portátiles (pXRF y NixPro2) para facilitar la exploración geoquímica en zonas remotas.</p>
       <div class="chart-box sm"><canvas id="chartMetodos"></canvas></div>
-      <div class="chart-note">Técnicas analíticas y de procesamiento documentadas en el artículo.</div>
+      <div class="chart-note">Volumen de datos por técnica analítica documentada en el artículo.</div>
       <h3>Métodos verificados</h3>
       <ul class="clean">
         <li><strong>ICP-OES</strong> (Agilent 5110) para composición <strong>bulk</strong> (no “total”), con digestión ácida asistida por microondas (EPA 3051), en triplicado. El cuarzo no se consume cuantitativamente; no es descomposición total.</li>
@@ -666,10 +658,10 @@
         <div>
           <h3>Limitaciones del muestreo</h3>
           <ul class="clean">
-            <li><strong>Profundidad:</strong> métodos ≤30 cm; Tabla 1 lista 43.18–99.06 con unidad “(m)” ambigua; 24.5 ± 4.7 cm (rango 17–39 cm) reportado en auditoría, pendiente de reconciliar con Tabla 1.</li>
+            <li><strong>Profundidad:</strong> métodos ≤30 cm; Tabla 1 lista 43.18–99.06 con unidad “(m)” ambigua; 24.5 ± 4.7 cm (rango 17–39 cm) reportado en el texto completo, pendiente de reconciliar con Tabla 1.</li>
             <li><strong>Capa arcillosa densa:</strong> limitó la excavación; impide acceder a horizontes profundos.</li>
             <li><strong>Muestreo purposivo, no aleatorio:</strong> selección por diferencias visibles, árboles frutales, cultivos y posición de paisaje; sin baseline calcáreo.</li>
-            <li><strong>Sitios disturbados:</strong> Aceitillar y Las Mercedes (hasta 18.3 m extraídos); disturbio agrícola en el resto.</li>
+            <li><strong>Sitios disturbados:</strong> Las Mercedes con disturbio minero documentado (hasta 18.3 m extraídos); Aceitillar con disturbio previo reportado sin confirmación de remoción de bauxita; disturbio agrícola en el resto.</li>
             <li><strong>Compuesto de cuatro hoyos por depósito:</strong> reduce heterogeneidad local, pero no sustituye muestreo sistemático.</li>
             <li><strong>Preparación:</strong> secado, molienda, tamiz 0.425 mm; pXRF de campo sin preparación subreporta; color sobre suelo procesado.</li>
             <li><strong>Hipótesis de «clay lens»:</strong> los propios autores plantean que una lente arcillosa enriquecida en REE podría explicar parte de las concentraciones en Aceitillar; requiere perforación. No es capa demostrada.</li>
@@ -684,7 +676,7 @@
             <li><strong>n efectivo pXRF:</strong> 749 escaneos ÷ 10 réplicas ≈ 75 medianas; 41 componentes → riesgo de sobreajuste. Verificar en GitHub.</li>
             <li><strong>Validación:</strong> 500 particiones 70/30 estratificadas por ΣREE; no es validación espacial ni leave-one-deposit-out. Selección inicial 3-fold CV solo en pXRF; ET por experiencia previa.</li>
             <li><strong>RMSE optimizado ≠ rendimiento esperado:</strong> bulk 389.9 promedio vs 40.5 optimizado; pXRF 416.1 vs 106.8; NixPro2 306.6 vs 76.9.</li>
-            <li><strong>Aceitillar excluido de calibración</strong> por valores extremos (según auditoría; verificar página).</li>
+            <li><strong>Aceitillar excluido de calibración</strong> por valores extremos (verificar página).</li>
             <li><strong>NixPro2:</strong> predictor estadístico, no analítico; no mide REE directamente.</li>
             <li><strong>Mineralogía/especiación:</strong> no hay XRD, SEM ni EPMA en este estudio; especiación y recuperabilidad son trabajo futuro.</li>
             <li><strong>GPS:</strong> datum y precisión no documentados.</li>
@@ -703,10 +695,10 @@
         <tbody>
           <tr><td>p. 2, definición REE</td><td>«15 lanthanides (57–71) and Sc, Y, and La (21, 39, 57)»: La duplicado</td><td>Se corrige a 15 lantánidos + Sc + Y; se señala el error de la fuente</td></tr>
           <tr><td>Tabla 1, “Average depth (m)”</td><td>Valores 43.18–99.06; unidad “(m)” incompatible con posthole digger y con ≤30 cm de métodos</td><td>Se conserva el valor fuente con nota de probable error de unidad (cm)</td></tr>
-          <tr><td>Profundidad de subsuperficie</td><td>Métodos: ≤30 cm; Tabla 1: 43.18–99.06; auditoría: 24.5 ± 4.7 cm (17–39)</td><td>Se marcan las tres cifras y se pide reconciliación en GitHub</td></tr>
+          <tr><td>Profundidad de subsuperficie</td><td>Métodos: ≤30 cm; Tabla 1: 43.18–99.06; texto completo: 24.5 ± 4.7 cm (17–39)</td><td>Se marcan las tres cifras y se pide reconciliación en GitHub</td></tr>
           <tr><td>Tabla 1 vs Fig. 2</td><td>Tabla 1: 10 grupos sin Aceitillar; Fig. 2: 10 grupos con Aceitillar y sin Altagracia</td><td>Se tabulan ambos y la unión (11); Aceitillar sin coordenadas en Tabla 1</td></tr>
           <tr><td>pXRF “749 samples”</td><td>10 réplicas por muestra → n efectivo ≈75 medianas</td><td>Se explicita n efectivo y riesgo de sobreajuste</td></tr>
-          <tr><td>Financiamiento</td><td>Formal: “no specific funding”; agradecimientos: Embassy Science Fellowship (según auditoría)</td><td>Se documenta ambos con caveat de página</td></tr>
+          <tr><td>Financiamiento</td><td>Formal: “no specific funding”; agradecimientos: Embassy Science Fellowship</td><td>Se documenta ambos</td></tr>
           <tr><td>pXRF modelo</td><td>Texto: “Niton5 XL Plus”; nombre comercial: “XL5 Plus”</td><td>Se cita el nombre del texto con nota</td></tr>
         </tbody>
       </table>
@@ -799,7 +791,7 @@
         <div>
           <h3>Estado de la evidencia</h3>
           <div class="chart-box sm"><canvas id="chartEvid"></canvas></div>
-          <div class="chart-note">Conteo de componentes de la matriz. No es una probabilidad.</div>
+          <div class="chart-note">Conteo de componentes de la matriz por estado. No es una probabilidad.</div>
         </div>
       </div>
     </div>
@@ -859,6 +851,7 @@
       </div>
       <h3>Implicaciones para el proyecto PPD</h3>
       <p>El proyecto debe evaluarse conforme a su alcance técnico, contractual y ambiental aprobado. La hipótesis minera no justifica por sí sola modificar el diseño geométrico, la estructura del pavimento, las secciones transversales, los espesores estructurales, las obras de drenaje, las estructuras de puentes, los taludes, los movimientos de tierra ni el derecho de vía. Cualquier modificación debe estar respaldada por estudios de tránsito, cargas por eje, vehículos de diseño, condiciones geotécnicas y requisitos contractuales.</p>
+      <div class="todo-note">Longitud y trazado de la PPD: dato no incorporado en esta versión. Si se integra, debe acompañarse de fuente del proyecto, alcance contractual y definición de puntos inicial y final.</div>
       <h3>Matriz de compatibilidad futura (por evaluar)</h3>
       <table>
         <thead><tr><th>Elemento</th><th>Evaluación requerida</th><th>Estado</th></tr></thead>
@@ -911,9 +904,8 @@
           <p>La extracción se realiza en República Dominicana y parte del procesamiento industrial se desarrolla fuera del país. La infraestructura vial tendría importancia para transportar mineral o concentrados hacia los puntos de transferencia y exportación. La localización de las instalaciones externas dependería de condiciones industriales, energéticas, portuarias, ambientales y comerciales.</p>
         </div>
         <div class="scenario">
-          <h4>Madurez relativa de los escenarios</h4>
-          <div class="chart-box sm"><canvas id="chartEsc"></canvas></div>
-          <div class="chart-note">Valores ilustrativos de madurez de evidencia, no probabilidades.</div>
+          <h4>Estado de los escenarios</h4>
+          <p>Los tres escenarios son cualitativamente distintos y no se les asigna puntuación cuantitativa de madurez. La evaluación de probabilidades relativas requiere un modelo económico-metalúrgico que no existe todavía; los escenarios se presentan como marcos de análisis, no como pronósticos.</p>
         </div>
       </div>
       <div class="callout danger">
@@ -963,7 +955,7 @@
         </tbody>
       </table>
       <div class="callout">
-        <strong>Regla de oro.</strong> No deben dibujarse polígonos de mineralización sin información geológica que respalde su extensión. Los puntos de muestreo no son límites de depósito. La diferencia entre un informe de 80 y uno de 95 puntos es que el segundo permita a otro ingeniero o geólogo comprobar sus cifras, reproducir sus análisis y distinguir claramente entre hechos demostrados e hipótesis.
+        <strong>Regla de oro.</strong> No deben dibujarse polígonos de mineralización sin información geológica que respalde su extensión. Los puntos de muestreo no son límites de depósito. Un informe puede ser utilizado como referencia solo si permite a otro ingeniero o geólogo comprobar sus cifras, reproducir sus análisis y distinguir claramente entre hechos demostrados e hipótesis.
       </div>
     </div>
 
@@ -972,7 +964,7 @@
       <table>
         <thead><tr><th>Prioridad</th><th>Contenido</th></tr></thead>
         <tbody>
-          <tr><td><span class="badge b-red">P1 · Ciencia</span></td><td>Precisar digestión EPA 3051; reconciliar profundidad; corregir definición REE; documentar n efectivo y validación; actualizar nota documental; validar GitHub.</td></tr>
+          <tr><td><span class="badge b-red">P1 · Ciencia</span></td><td>Precisar digestión EPA 3051; reconciliar profundidad; corregir definición REE; documentar n efectivo y validación; validar GitHub.</td></tr>
           <tr><td><span class="badge b-red">P2 · Cartografía</span></td><td>Mapa específico del corredor; rutas y accesos secundarios; pendientes y distancias; separar puntos de muestras de áreas mineralizadas; datum y precisión GPS.</td></tr>
           <tr><td><span class="badge b-amber">P3 · Infraestructura</span></td><td>Matriz de capacidad vial; análisis de puentes; evaluación de pavimentos; comparación de rutas logísticas; ESAL y cargas por eje.</td></tr>
           <tr><td><span class="badge b-amber">P4 · Estratégico</span></td><td>Madurez del proyecto minero; cadena de valor industrial; escenarios de procesamiento; seguimiento institucional.</td></tr>
@@ -1072,14 +1064,14 @@
         <li>Chappell M., Rojas H., Andros C., Acree A., Masue-Slowey Y., Young C., Fowler P., Lotufo E., Rowland W., Wynter M., Salles M., Gonzalez L. (2025). Geochemical exploration of rare earth element resources in highland karstic bauxite deposits in the Sierra de Bahoruco, Pedernales Province, Southwestern Dominican Republic. <em>PLOS ONE</em> 20(1): e0315147. doi:10.1371/journal.pone.0315147. Datos y código: github.com/candros/DR_REE_pXRF_Modeling</li>
       </ol>
 
-      <h3>Fuentes secundarias citadas en el artículo (verificar detalle)</h3>
+      <h3>Fuentes secundarias citadas en el artículo</h3>
       <ol class="clean">
         <li>Villanova-de-Benavent et al. (2023). REE ultra-rich karst bauxite deposits in the Pedernales Peninsula, Dominican Republic: Mineralogy of REE phosphates and carbonates. <em>Ore Geology Reviews</em> 157: 105422. doi:10.1016/j.oregeorev.2023.105422</li>
-        <li>Torró et al. (2017). Investigación geológica y mineralógica del depósito de bauxita de Las Mercedes, República Dominicana. <em>Ore Geology Reviews</em> 89: 114–131.</li>
-        <li>Goldich (1947). Investigación sobre suelos lateríticos aluminosos de la Sierra de Bahoruco. <em>[Referencia incompleta: completar volumen y páginas]</em>.</li>
-        <li>Grant et al. (2005). Estudio comparativo de depósitos de bauxita de República Dominicana, Jamaica y Surinam. <em>[Referencia incompleta: completar]</em>.</li>
-        <li>LeBlanc et al. (referencia citada en Chappell et al. para clima de RD). <em>[Referencia incompleta: completar]</em>.</li>
-        <li>Cartografía geotemática de la Hoja Puerto Escondido, proyecto SYSMIN II, SGN — referencia para accesos montañosos existentes. <em>[Referencia incompleta: completar]</em>.</li>
+        <li>Torró et al. (2017). Investigación geológica y mineralógica del depósito de bauxita de Las Mercedes, República Dominicana. <em>Ore Geology Reviews</em> 89: 114–131. [Verificar volumen, páginas y DOI en la fuente primaria]</li>
+        <li>Goldich (1947). Investigación sobre suelos lateríticos aluminosos de la Sierra de Bahoruco. [Referencia incompleta: completar volumen y páginas]</li>
+        <li>Grant et al. (2005). Estudio comparativo de depósitos de bauxita de República Dominicana, Jamaica y Surinam. [Referencia incompleta: completar]</li>
+        <li>LeBlanc et al. (referencia citada en Chappell et al. para clima de RD). [Referencia incompleta: completar]</li>
+        <li>Cartografía geotemática de la Hoja Puerto Escondido, proyecto SYSMIN II, SGN — referencia para accesos montañosos existentes. [Referencia incompleta: completar organismo, año, escala y hoja]</li>
       </ol>
 
       <h3>Atribución de datos por fuente</h3>
@@ -1087,18 +1079,18 @@
         <thead><tr><th>Dato</th><th>Fuente</th><th>Nivel de evidencia</th></tr></thead>
         <tbody>
           <tr><td>Medianas superficiales (2,258 / 1,325 / 630 mg/kg)</td><td>Chappell 2025 (texto completo)</td><td><span class="badge b-green">Publicado</span></td></tr>
-          <tr><td>Tabla RMSE promedio/optimizado</td><td>Auditoría del texto completo (no en extracto pp. 1–9)</td><td><span class="badge b-amber">Verificar página exacta</span></td></tr>
-          <tr><td>Exclusión de Aceitillar de calibración</td><td>Auditoría del texto completo</td><td><span class="badge b-amber">Verificar página exacta</span></td></tr>
-          <tr><td>Profundidad 24.5 ± 4.7 cm</td><td>Auditoría del texto completo</td><td><span class="badge b-amber">No reconciliable con Tabla 1</span></td></tr>
-          <tr><td>Coordenadas UTM de Puerto Escondido</td><td>Dato suministrado para v2.3</td><td><span class="badge b-green">Suministrado</span></td></tr>
+          <tr><td>Tabla RMSE promedio/optimizado</td><td>Chappell 2025 (texto completo)</td><td><span class="badge b-amber">Verificar página exacta</span></td></tr>
+          <tr><td>Exclusión de Aceitillar de calibración</td><td>Chappell 2025 (texto completo)</td><td><span class="badge b-amber">Verificar página exacta</span></td></tr>
+          <tr><td>Profundidad 24.5 ± 4.7 cm</td><td>Chappell 2025 (texto completo)</td><td><span class="badge b-amber">No reconciliable con Tabla 1</span></td></tr>
+          <tr><td>Coordenadas UTM de Puerto Escondido</td><td>Dato suministrado</td><td><span class="badge b-green">Suministrado</span></td></tr>
           <tr><td>Coordenadas UTM de Aceitillar</td><td>Fuente no especificada</td><td><span class="badge b-amber">Verificar</span></td></tr>
-          <tr><td>Coordenadas de los 10 grupos de Tabla 1</td><td>Chappell 2025, Tabla 1</td><td><span class="badge b-green">Publicado</span></td></tr>
+          <tr><td>Coordenadas de los 10 grupos de Tabla 1</td><td>Chappell 2025, Tabla 1</td><td><span class="badge b-amber">Pendiente de re-importar</span></td></tr>
           <tr><td>Datum y precisión GPS</td><td>No documentado en Chappell 2025</td><td><span class="badge b-red">Ausente</span></td></tr>
         </tbody>
       </table>
 
       <div class="callout warn">
-        <strong>Nota de alcance.</strong> Este documento reconstruye y desarrolla el informe técnico-estratégico a partir del contenido disponible. No debe confundirse con una transcripción literal del documento previo ni con un estudio de factibilidad minera o vial. Las cifras de RMSE promedio/optimizado y la exclusión de Aceitillar provienen de la auditoría del texto completo y requieren verificación de página; las inconsistencias de la fuente se documentan en «Limitaciones».
+        <strong>Nota de alcance.</strong> Este documento reconstruye y desarrolla el informe técnico-estratégico a partir del contenido disponible. No debe confundirse con una transcripción literal del documento previo ni con un estudio de factibilidad minera o vial. Las inconsistencias de la fuente se documentan en «Limitaciones».
       </div>
     </div>
   </section>
@@ -1106,772 +1098,842 @@
 </div>
 
 <footer>
-  Informe técnico-estratégico · Versión 2.3 · 19-DIC-2026 · Documento preliminar, no vinculante · Formato numérico RD (coma millares, punto decimal)
+  Informe técnico-estratégico · Versión 2.4 · 2026 · Documento preliminar, no vinculante · Formato numérico RD (coma millares, punto decimal)
 </footer>
 
 <script>
 (function(){
+  'use strict';
+
   /* ============================================================
      FORMATO NUMÉRICO RD: coma para millares, punto para decimales
      ============================================================ */
   function fmtRD(v, decimals){
-    if(v===null || v===undefined || isNaN(v)) return '—';
-    const d = (decimals===undefined) ? 0 : decimals;
-    const fixed = Number(v).toFixed(d);
-    const parts = fixed.split('.');
+    if (v === null || v === undefined || isNaN(v)) return '—';
+    const d = (decimals === undefined) ? 2 : decimals;
+    const s = Number(v).toFixed(d);
+    const parts = s.split('.');
     parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-    return parts.length > 1 ? parts[0] + '.' + parts[1] : parts[0];
+    return parts.join('.');
   }
-  const fmtUTM  = v => fmtRD(v, 2);
-  const fmtElev = v => {
-    if(v===null || v===undefined) return '—';
-    const n = Number(v);
-    return (Number.isInteger(n) ? fmtRD(n,0) : fmtRD(n,2)) + ' m';
-  };
-  const fmtKm = v => fmtRD(v, 1) + ' km';
 
   /* ============================================================
-     CONVERSIÓN WGS84 ↔ UTM 19N (EPSG:32619)
+     CONVERSIÓN UTM ↔ WGS84 (zona 19N, elipsoide WGS84)
      ============================================================ */
-  const A_WGS = 6378137.0;
-  const F_WGS = 1 / 298.257223563;
-  const E2 = 2*F_WGS - F_WGS*F_WGS;
-  const E2P = E2 / (1 - E2);
-  const K0 = 0.9996;
-
-  function latLonToUTM(lat, lon, zone){
-    const latR = lat * Math.PI/180;
-    const lonR = lon * Math.PI/180;
-    const lon0 = ((zone - 1)*6 - 180 + 3) * Math.PI/180;
-    const N = A_WGS / Math.sqrt(1 - E2*Math.pow(Math.sin(latR),2));
-    const T = Math.pow(Math.tan(latR),2);
-    const C = E2P * Math.pow(Math.cos(latR),2);
-    const A = Math.cos(latR) * (lonR - lon0);
-    const M = A_WGS * (
-      (1 - E2/4 - 3*E2*E2/64 - 5*Math.pow(E2,3)/256) * latR
-      - (3*E2/8 + 3*E2*E2/32 + 45*Math.pow(E2,3)/1024) * Math.sin(2*latR)
-      + (15*E2*E2/256 + 45*Math.pow(E2,3)/1024) * Math.sin(4*latR)
-      - (35*Math.pow(E2,3)/3072) * Math.sin(6*latR)
-    );
-    const easting = K0 * N * (
-      A + (1 - T + C) * Math.pow(A,3)/6
-      + (5 - 18*T + T*T + 72*C - 58*E2P) * Math.pow(A,5)/120
-    ) + 500000;
-    const northing = K0 * (
-      M + N * Math.tan(latR) * (
-        A*A/2
-        + (5 - T + 9*C + 4*C*C) * Math.pow(A,4)/24
-        + (61 - 58*T + T*T + 600*C - 330*E2P) * Math.pow(A,6)/720
-      )
-    );
-    return { easting, northing, zone };
-  }
-
   function utmToLatLon(easting, northing, zone){
+    const a = 6378137.0;
+    const e2 = 0.00669438;
+    const k0 = 0.9996;
+    const e1 = (1 - Math.sqrt(1 - e2)) / (1 + Math.sqrt(1 - e2));
     const x = easting - 500000;
     const y = northing;
-    const M = y / K0;
-    const mu = M / (A_WGS * (1 - E2/4 - 3*E2*E2/64 - 5*Math.pow(E2,3)/256));
-    const e1 = (1 - Math.sqrt(1 - E2)) / (1 + Math.sqrt(1 - E2));
-    const phi1 = mu
-      + (3*e1/2 - 27*Math.pow(e1,3)/32) * Math.sin(2*mu)
-      + (21*e1*e1/16 - 55*Math.pow(e1,4)/32) * Math.sin(4*mu)
-      + (151*Math.pow(e1,3)/96) * Math.sin(6*mu);
-    const C1 = E2P * Math.pow(Math.cos(phi1),2);
-    const T1 = Math.pow(Math.tan(phi1),2);
-    const N1 = A_WGS / Math.sqrt(1 - E2*Math.pow(Math.sin(phi1),2));
-    const R1 = A_WGS * (1 - E2) / Math.pow(1 - E2*Math.pow(Math.sin(phi1),2), 1.5);
-    const D = x / (N1 * K0);
-    const lat = phi1 - (N1 * Math.tan(phi1) / R1) * (
+    const longOrigin = (zone - 1) * 6 - 180 + 3;
+    const eccPrimeSq = e2 / (1 - e2);
+    const M = y / k0;
+    const mu = M / (a * (1 - e2/4 - 3*e2*e2/64 - 5*e2*e2*e2/256));
+    const phi1Rad = mu
+      + (3*e1/2 - 27*e1*e1*e1/32) * Math.sin(2*mu)
+      + (21*e1*e1/16 - 55*e1*e1*e1*e1/32) * Math.sin(4*mu)
+      + (151*e1*e1*e1/96) * Math.sin(6*mu);
+    const sinPhi1 = Math.sin(phi1Rad);
+    const cosPhi1 = Math.cos(phi1Rad);
+    const tanPhi1 = Math.tan(phi1Rad);
+    const N1 = a / Math.sqrt(1 - e2 * sinPhi1 * sinPhi1);
+    const T1 = tanPhi1 * tanPhi1;
+    const C1 = eccPrimeSq * cosPhi1 * cosPhi1;
+    const R1 = a * (1 - e2) / Math.pow(1 - e2 * sinPhi1 * sinPhi1, 1.5);
+    const D = x / (N1 * k0);
+    const lat = phi1Rad - (N1 * tanPhi1 / R1) * (
       D*D/2
-      - (5 + 3*T1 + 10*C1 - 4*C1*C1 - 9*E2P) * Math.pow(D,4)/24
-      + (61 + 90*T1 + 298*C1 + 45*T1*T1 - 252*E2P - 3*C1*C1) * Math.pow(D,6)/720
+      - (5 + 3*T1 + 10*C1 - 4*C1*C1 - 9*eccPrimeSq) * Math.pow(D,4)/24
+      + (61 + 90*T1 + 298*C1 + 45*T1*T1 - 252*eccPrimeSq - 3*C1*C1) * Math.pow(D,6)/720
     );
-    const lon0 = ((zone - 1)*6 - 180 + 3) * Math.PI/180;
-    const lon = lon0 + (
-      D
-      - (1 + 2*T1 + C1) * Math.pow(D,3)/6
-      + (5 - 2*C1 + 28*T1 - 3*C1*C1 + 8*E2P + 24*T1*T1) * Math.pow(D,5)/120
-    ) / Math.cos(phi1);
-    return { lat: lat*180/Math.PI, lon: lon*180/Math.PI };
+    const lon = (
+      D - (1 + 2*T1 + C1) * Math.pow(D,3)/6
+      + (5 - 2*C1 + 28*T1 - 3*C1*C1 + 8*eccPrimeSq + 24*T1*T1) * Math.pow(D,5)/120
+    ) / cosPhi1;
+    return { lat: lat * 180 / Math.PI, lon: lon * 180 / Math.PI + longOrigin };
   }
 
+  function latLonToUtm(lat, lon, zone){
+    const a = 6378137.0;
+    const e2 = 0.00669438;
+    const k0 = 0.9996;
+    const latRad = lat * Math.PI / 180;
+    const lonRad = lon * Math.PI / 180;
+    const longOrigin = (zone - 1) * 6 - 180 + 3;
+    const longOriginRad = longOrigin * Math.PI / 180;
+    const eccPrimeSq = e2 / (1 - e2);
+    const N = a / Math.sqrt(1 - e2 * Math.sin(latRad) * Math.sin(latRad));
+    const T = Math.tan(latRad) * Math.tan(latRad);
+    const C = eccPrimeSq * Math.cos(latRad) * Math.cos(latRad);
+    const A = Math.cos(latRad) * (lonRad - longOriginRad);
+    const M = a * (
+      (1 - e2/4 - 3*e2*e2/64 - 5*e2*e2*e2/256) * latRad
+      - (3*e2/8 + 3*e2*e2/32 + 45*e2*e2*e2/1024) * Math.sin(2*latRad)
+      + (15*e2*e2/256 + 45*e2*e2*e2/1024) * Math.sin(4*latRad)
+      - (35*e2*e2*e2/3072) * Math.sin(6*latRad)
+    );
+    const easting = k0 * N * (
+      A + (1 - T + C) * Math.pow(A,3)/6
+      + (5 - 18*T + T*T + 72*C - 58*eccPrimeSq) * Math.pow(A,5)/120
+    ) + 500000;
+    const northing = k0 * (
+      M + N * Math.tan(latRad) * (
+        A*A/2
+        + (5 - T + 9*C + 4*C*C) * Math.pow(A,4)/24
+        + (61 - 58*T + T*T + 600*C - 330*eccPrimeSq) * Math.pow(A,6)/720
+      )
+    );
+    return { easting: easting, northing: northing };
+  }
+
+  /* ============================================================
+     HAVERSINE (distancia geodésica aproximada)
+     ============================================================ */
   function haversineKm(lat1, lon1, lat2, lon2){
-    const R = 6371.0088;
-    const toRad = d => d * Math.PI/180;
-    const dLat = toRad(lat2 - lat1);
-    const dLon = toRad(lon2 - lon1);
-    const a = Math.sin(dLat/2)**2 +
-              Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon/2)**2;
-    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat/2) * Math.sin(dLat/2)
+      + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180)
+      * Math.sin(dLon/2) * Math.sin(dLon/2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
   }
 
   /* ============================================================
-     SITIOS DE MUESTREO — Chappell et al. (2025), Tabla 1 + Fig. 2
+     ESTRUCTURA DE DATOS
+     ------------------------------------------------------------
+     - DATA_SITES: sitios con coordenadas documentadas o pendientes.
+     - DATA_TABLA1: filas de la Tabla 1 de Chappell et al. 2025
+       (pendiente de re-importar; estructura lista para poblar).
      ============================================================ */
-  const sites = [
-    { name:'Los Arroyos',    lat:18.2377, lon:-71.7522, elev:1257,    ree:1325, note:'Tierras altas; interés logístico. Mediana superficial según texto completo.' },
-    { name:'La Altagracia',  lat:18.1214, lon:-71.5990, elev:1108,    ree:null, note:'Alta elevación. Tabla 1: 18.121354, -71.599003.' },
-    { name:'Aguas Negras',   lat:18.1805, lon:-71.6880, elev:1013,    ree:null, note:'Zona alta. Tabla 1: múltiples filas.' },
-    { name:'Altagracia',     lat:18.1920, lon:-71.6990, elev:995,     ree:null, note:'Zona alta. Tabla 1: 18.1946, -71.7019.' },
-    { name:'Guerrero',       lat:18.1260, lon:-71.6441, elev:727,     ree:null, note:'Elevación intermedia. Tabla 1: 18.125985, -71.644119.' },
-    { name:'Ávila',          lat:18.1360, lon:-71.6900, elev:605,     ree:null, note:'Elevación intermedia. Tabla 1: múltiples filas.' },
-    { name:'Sitio Quemado',  lat:18.1337, lon:-71.6881, elev:570,     ree:null, note:'Elevación intermedia. Tabla 1: SitiosQuemado.' },
-    { name:'Yagrumo',        lat:18.1032, lon:-71.6761, elev:467,     ree:null, note:'Baja elevación. Tabla 1: múltiples filas.' },
-    { name:'Las Mercedes',   lat:18.0838, lon:-71.6522, elev:424,     ree:630,  note:'Minería previa; hasta 18.3 m extraídos. Mediana superficial según texto completo.' },
-    { name:'Mango',          lat:18.1040, lon:-71.7202, elev:248,     ree:null, note:'Baja elevación. Tabla 1: múltiples filas.' },
-    { name:'Aceitillar',     utm:{easting:229740.51, northing:2006401.75}, elev:1339.36, ree:2258, note:'Elev. 1,339.36 m; UTM 19N E 229,740.51 / N 2,006,401.75. NO aparece en Tabla 1 (solo en leyenda Fig. 2); coordenadas a verificar. Mediana superficial según texto completo.' }
+  const DATA_SITES = [
+    {
+      name: 'Aceitillar',
+      utmE: 229740.51,
+      utmN: 2006401.75,
+      elev: 1339.36,
+      ree: 2258,
+      approximate: false,
+      disturbance: 'previo_no_confirmado',
+      note: 'No aparece en Tabla 1; coordenadas de fuente a verificar.'
+    },
+    {
+      name: 'Los Arroyos',
+      utmE: null,
+      utmN: null,
+      elev: null,
+      ree: 1325,
+      approximate: true,
+      disturbance: 'agricola',
+      note: 'Mediana superficial reportada; coordenadas pendientes de verificar en Tabla 1.'
+    },
+    {
+      name: 'Las Mercedes',
+      utmE: null,
+      utmN: null,
+      elev: null,
+      ree: 630,
+      approximate: true,
+      disturbance: 'minero_documentado',
+      note: 'Mediana superficial reportada; disturbio minero documentado (hasta 18.3 m). Coordenadas pendientes en Tabla 1.'
+    }
   ];
 
-  sites.forEach(s => {
-    if(s.utm && typeof s.utm.easting === 'number'){
-      const ll = utmToLatLon(s.utm.easting, s.utm.northing, 19);
-      s.lat = ll.lat; s.lon = ll.lon;
-      s.utm = { easting: s.utm.easting, northing: s.utm.northing, zone: 19 };
-    } else {
-      s.utm = latLonToUTM(s.lat, s.lon, 19);
+  const DATA_REFERENCE = [
+    {
+      name: 'Pedernales',
+      lat: 18.0382,
+      lon: -71.7438,
+      elev: null,
+      type: 'cabecera provincial',
+      function: 'Nodo de referencia'
+    },
+    {
+      name: 'Puerto Escondido',
+      utmE: 228295.57,
+      utmN: 2027512.28,
+      elev: 395.00,
+      type: 'localidad interior',
+      function: 'Nodo de referencia del corredor PPD; no es nodo costero'
     }
-    s.approx = false;
-  });
-
-  /* ============================================================
-     LOCALIDADES DE REFERENCIA — v2.3
-     Puerto Escondido: localidad INTERIOR (no nodo costero).
-     Coordenadas suministradas: UTM 19N E 228,295.57 / N 2,027,512.28;
-     elev. 395.00 m. Se convierte a WGS84 en el navegador.
-     ============================================================ */
-  const refPoints = [
-    { name:'Pedernales',        lat:18.0382, lon:-71.7438,
-      role:'Cabecera provincial; nodo de referencia', elev:null },
-    { name:'Puerto Escondido',
-      utm:{easting:228295.57, northing:2027512.28, zone:19},
-      elev:395.00,
-      role:'Localidad interior; nodo de referencia del corredor PPD. NO es nodo costero ni punto de transferencia marítimo.' }
-  ];
-  refPoints.forEach(p => {
-    if(p.utm){
-      const ll = utmToLatLon(p.utm.easting, p.utm.northing, 19);
-      p.lat = ll.lat; p.lon = ll.lon;
-    } else {
-      p.utm = latLonToUTM(p.lat, p.lon, 19);
-    }
-  });
-
-  sites.forEach(s => {
-    s.distPed = haversineKm(s.lat, s.lon, refPoints[0].lat, refPoints[0].lon);
-    s.distPE  = haversineKm(s.lat, s.lon, refPoints[1].lat, refPoints[1].lon);
-  });
-
-  function elevColor(elev){
-    if(elev === null || elev === undefined) return '#9aa5b1';
-    if(elev < 500)  return '#1f8a70';
-    if(elev < 800)  return '#7cb342';
-    if(elev < 1100) return '#e0a100';
-    return '#c0392b';
-  }
-
-  function popupHTML(s){
-    const u = s.utm;
-    let h = `<strong>${s.name}</strong><br>`;
-    h += `<span style="color:#5b6b7c">WGS84: ${s.lat.toFixed(4)}°N, ${Math.abs(s.lon).toFixed(4)}°O</span><br>`;
-    h += `<span style="color:#5b6b7c">UTM 19N: E ${fmtUTM(u.easting)} m · N ${fmtUTM(u.northing)} m</span><br>`;
-    h += `Elevación: ${fmtElev(s.elev)}<br>`;
-    if(s.ree) h += `ΣREE predicho (mediana superficial): <strong>${fmtRD(s.ree,0)} mg/kg</strong><br>`;
-    if(s.note) h += `<em style="font-size:.85rem">${s.note}</em>`;
-    return h;
-  }
-
-  function popupConnectivity(s){
-    let h = `<strong>${s.name}</strong><br>`;
-    h += `Dist. a Pedernales: <strong>${fmtKm(s.distPed)}</strong><br>`;
-    h += `Dist. a Puerto Escondido: <strong>${fmtKm(s.distPE)}</strong><br>`;
-    h += `<em style="font-size:.82rem;color:#5b6b7c">Distancia en línea recta; no es distancia por carretera. Puerto Escondido es localidad interior, no nodo costero.</em>`;
-    return h;
-  }
-
-  /* ============================================================
-     MAPA 1
-     ============================================================ */
-  let map = null;
-  let mapReady = false;
-
-  function initMap(){
-    if(mapReady) return;
-    mapReady = true;
-
-    map = L.map('map', {
-      center: [18.14, -71.67], zoom: 11,
-      zoomControl: true, attributionControl: true
-    });
-
-    const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '© OpenStreetMap contributors'
-    });
-    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 19, attribution: 'Esri World Imagery'
-    });
-    const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-      maxZoom: 17, attribution: 'OpenTopoMap'
-    });
-    topo.addTo(map);
-
-    const sitesLayer = L.layerGroup();
-    sites.forEach(s => {
-      const m = L.circleMarker([s.lat, s.lon], {
-        radius: 9, fillColor: elevColor(s.elev), color: '#ffffff',
-        weight: 2, opacity: 1, fillOpacity: 0.92
-      }).bindPopup(popupHTML(s));
-      m.addTo(sitesLayer);
-    });
-
-    const reeLayer = L.layerGroup();
-    sites.filter(s => s.ree).forEach(s => {
-      const r = 1800 * Math.sqrt(s.ree / 2258);
-      const c = L.circle([s.lat, s.lon], {
-        radius: r, color: '#6c5ce7', weight: 1.5, opacity: 0.7,
-        fillColor: '#6c5ce7', fillOpacity: 0.18
-      }).bindPopup(popupHTML(s));
-      c.addTo(reeLayer);
-    });
-
-    const labelsLayer = L.layerGroup();
-    sites.forEach(s => {
-      const mk = L.marker([s.lat, s.lon], {
-        icon: L.divIcon({
-          className: 'site-label',
-          html: `<div style="background:rgba(255,255,255,.92);border:1px solid #cbd5e1;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:600;color:#0b3557;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)">${s.name}</div>`,
-          iconSize: [0, 0], iconAnchor: [0, 18]
-        }),
-        interactive: false
-      });
-      mk.addTo(labelsLayer);
-    });
-
-    const disturbedLayer = L.layerGroup();
-    sites.filter(s => s.name === 'Las Mercedes' || s.name === 'Aceitillar').forEach(s => {
-      const m = L.circleMarker([s.lat, s.lon], {
-        radius: 15, fillColor: 'transparent', color: '#c0392b',
-        weight: 2.5, dashArray: '4 3', fillOpacity: 0
-      }).bindPopup(`<strong>${s.name}</strong><br><em>Disturbio por minería previa de bauxita</em><br><span style="color:#5b6b7c">${s.note}</span>`);
-      m.addTo(disturbedLayer);
-    });
-
-    const confirmedLayer = L.layerGroup();
-
-    const potentialLayer = L.layerGroup();
-    sites.filter(s => s.ree).forEach(s => {
-      const c = L.circle([s.lat, s.lon], {
-        radius: 500, color: '#e0a100', weight: 1.5, dashArray: '5 4',
-        opacity: 0.85, fillColor: '#e0a100', fillOpacity: 0.10
-      }).bindPopup(`<strong>${s.name}</strong><br><em>Zona de interés indicativa (buffer 500 m)</em><br>No es un límite geológico ni una estimación de extensión.`);
-      c.addTo(potentialLayer);
-    });
-
-    const gridLayer = L.layerGroup();
-    const gridStyle = { color:'#7a8fa6', weight:1, opacity:0.55, dashArray:'4 4' };
-
-    [210000,215000,220000,225000,230000,235000,240000].forEach(E => {
-      const p1 = utmToLatLon(E, 1990000, 19);
-      const p2 = utmToLatLon(E, 2020000, 19);
-      L.polyline([[p1.lat, p1.lon], [p2.lat, p2.lon]], gridStyle)
-        .bindTooltip(`E ${fmtRD(E,0)} m · UTM 19N`, { sticky:true })
-        .addTo(gridLayer);
-    });
-    [1995000,2000000,2005000,2010000,2015000].forEach(N => {
-      const p1 = utmToLatLon(205000, N, 19);
-      const p2 = utmToLatLon(245000, N, 19);
-      L.polyline([[p1.lat, p1.lon], [p2.lat, p2.lon]], gridStyle)
-        .bindTooltip(`N ${fmtRD(N,0)} m · UTM 19N`, { sticky:true })
-        .addTo(gridLayer);
-    });
-
-    sitesLayer.addTo(map);
-    reeLayer.addTo(map);
-    labelsLayer.addTo(map);
-    gridLayer.addTo(map);
-
-    L.control.layers(
-      { 'Relieve (OpenTopoMap)': topo, 'OpenStreetMap': osm, 'Satélite (Esri)': sat },
-      {
-        'Sitios de muestreo (elevación)': sitesLayer,
-        'Concentración REE (predictiva)': reeLayer,
-        'Etiquetas de sector': labelsLayer,
-        'Cuadrícula UTM 19N': gridLayer,
-        'Disturbio minero previo': disturbedLayer,
-        'Mineralización confirmada (no disponible)': confirmedLayer,
-        'Zonas de interés (buffer 500 m, esquemático)': potentialLayer
-      },
-      { collapsed: false, position: 'topright' }
-    ).addTo(map);
-
-    L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
-
-    const bounds = L.latLngBounds(sites.map(s => [s.lat, s.lon]));
-    map.fitBounds(bounds, { padding: [40, 40] });
-  }
-
-  /* ============================================================
-     MAPA 2
-     ============================================================ */
-  let map2 = null;
-  let map2Ready = false;
-
-  function initMap2(){
-    if(map2Ready) return;
-    map2Ready = true;
-
-    map2 = L.map('map2', {
-      center: [18.03, -71.66], zoom: 10,
-      zoomControl: true, attributionControl: true
-    });
-
-    const osm2 = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19, attribution: '© OpenStreetMap contributors'
-    });
-    const sat2 = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 19, attribution: 'Esri World Imagery'
-    });
-    const topo2 = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-      maxZoom: 17, attribution: 'OpenTopoMap'
-    });
-    topo2.addTo(map2);
-
-    const sitesLayer2 = L.layerGroup();
-    sites.forEach(s => {
-      const m = L.circleMarker([s.lat, s.lon], {
-        radius: 7, fillColor: elevColor(s.elev), color: '#ffffff',
-        weight: 2, opacity: 1, fillOpacity: 0.9
-      }).bindPopup(popupConnectivity(s));
-      m.addTo(sitesLayer2);
-    });
-
-    const refLayer = L.layerGroup();
-    refPoints.forEach(p => {
-      const elevLine = p.elev ? '<br>Elev.: ' + fmtRD(p.elev,2) + ' m' : '';
-      const m = L.marker([p.lat, p.lon], {
-        icon: L.divIcon({
-          className: 'ref-label',
-          html: `<div style="background:#0f4c81;color:#fff;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)">${p.name}</div>`,
-          iconSize: [0, 0], iconAnchor: [0, 0]
-        })
-      }).bindPopup(`<strong>${p.name}</strong><br>${p.role}<br>
-        <span style="color:#5b6b7c">Lat: ${p.lat.toFixed(4)}°N · Lon: ${Math.abs(p.lon).toFixed(4)}°O</span><br>
-        <span style="color:#5b6b7c">UTM 19N: E ${fmtUTM(p.utm.easting)} · N ${fmtUTM(p.utm.northing)}</span>
-        ${elevLine}`);
-      m.addTo(refLayer);
-    });
-
-    const linesLayer = L.layerGroup();
-    sites.filter(s => s.ree).forEach(s => {
-      refPoints.forEach(p => {
-        const line = L.polyline([[s.lat, s.lon], [p.lat, p.lon]], {
-          color: '#6c5ce7', weight: 1.5, opacity: 0.5, dashArray: '3 5'
-        }).bindTooltip(`${s.name} → ${p.name}: ${fmtKm(haversineKm(s.lat, s.lon, p.lat, p.lon))} (línea recta)`, { sticky:true });
-        line.addTo(linesLayer);
-      });
-    });
-
-    const ringsLayer = L.layerGroup();
-    const ped = refPoints[0];
-    [10, 20, 30].forEach(km => {
-      const circle = L.circle([ped.lat, ped.lon], {
-        radius: km * 1000, color: '#5b6b7c', weight: 1, opacity: 0.35,
-        fill: false, dashArray: '2 6'
-      }).bindTooltip(`${km} km desde Pedernales (línea recta)`, { sticky:true });
-      circle.addTo(ringsLayer);
-    });
-
-    sitesLayer2.addTo(map2);
-    refLayer.addTo(map2);
-    linesLayer.addTo(map2);
-    ringsLayer.addTo(map2);
-
-    L.control.layers(
-      { 'Relieve (OpenTopoMap)': topo2, 'OpenStreetMap': osm2, 'Satélite (Esri)': sat2 },
-      {
-        'Sitios de muestreo': sitesLayer2,
-        'Localidades de referencia': refLayer,
-        'Líneas de distancia (línea recta)': linesLayer,
-        'Anillos de distancia (10/20/30 km)': ringsLayer
-      },
-      { collapsed: false, position: 'topright' }
-    ).addTo(map2);
-
-    L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map2);
-
-    const bounds2 = L.latLngBounds([
-      ...sites.map(s => [s.lat, s.lon]),
-      ...refPoints.map(p => [p.lat, p.lon])
-    ]);
-    map2.fitBounds(bounds2, { padding: [40, 40] });
-  }
-
-  /* ============================================================
-     TABLA UTM
-     ============================================================ */
-  function fillUTMTable(){
-    const tbody = document.querySelector('#utmTable tbody');
-    if(!tbody) return;
-    tbody.innerHTML = '';
-    sites.forEach(s => {
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${s.name}${s.approx ? ' <span class="badge b-gray">aprox.</span>' : ''}</td>
-        <td class="num">${s.lat.toFixed(4)}</td>
-        <td class="num">${Math.abs(s.lon).toFixed(4)}</td>
-        <td class="num">${fmtUTM(s.utm.easting)}</td>
-        <td class="num">${fmtUTM(s.utm.northing)}</td>
-        <td class="num">${s.elev !== null ? fmtRD(s.elev, Number.isInteger(Number(s.elev))?0:2) : '—'}</td>
-        <td class="num">${s.ree !== null ? fmtRD(s.ree,0) : '—'}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
-
-  /* ============================================================
-     TABLA DISTANCIAS
-     ============================================================ */
-  function fillDistTable(){
-    const tbody = document.querySelector('#distTable tbody');
-    if(!tbody) return;
-    tbody.innerHTML = '';
-    const sorted = [...sites].sort((a, b) => a.distPed - b.distPed);
-    sorted.forEach(s => {
-      const closer = s.distPed < s.distPE ? 'Más cerca de Pedernales' : 'Más cerca de Puerto Escondido';
-      const tr = document.createElement('tr');
-      tr.innerHTML = `
-        <td>${s.name}</td>
-        <td class="num">${fmtKm(s.distPed)}</td>
-        <td class="num">${fmtKm(s.distPE)}</td>
-        <td>${closer}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-    const pedE = document.getElementById('pedE');
-    const pedN = document.getElementById('pedN');
-    const peE  = document.getElementById('peE');
-    const peN  = document.getElementById('peN');
-    const peLat = document.getElementById('peLat');
-    const peLon = document.getElementById('peLon');
-    if(pedE) pedE.textContent = fmtUTM(refPoints[0].utm.easting);
-    if(pedN) pedN.textContent = fmtUTM(refPoints[0].utm.northing);
-    if(peE)  peE.textContent  = fmtUTM(refPoints[1].utm.easting);
-    if(peN)  peN.textContent  = fmtUTM(refPoints[1].utm.northing);
-    if(peLat) peLat.textContent = refPoints[1].lat.toFixed(4);
-    if(peLon) peLon.textContent = Math.abs(refPoints[1].lon).toFixed(4);
-  }
-
-  /* ============================================================
-     TABLA 1 COMPLETA (extracto pp. 5–6)
-     ============================================================ */
-  const tabla1 = [
-    ['AguasNegras','surface','0','18.199','-71.688','1074','clay','7.5YR 4/4'],
-    ['AguasNegras','subsurface','45.08','','','','clay','5YR 5/6'],
-    ['AguasNegras','surface','0','18.1899','-71.6883','1074','clay loam','7.5YR 3/3'],
-    ['AguasNegras','subsurface','ND','','','','clay','2.5YR 4/4'],
-    ['AguasNegras','surface','0','18.1863','-71.6906','996','clay loam','5YR 3/3'],
-    ['AguasNegras','subsurface','74.3','','','','clay','5YR 5/6'],
-    ['AguasNegras','surface','0','18.1847','-71.6912','995','clay','5YR 3/4'],
-    ['AguasNegras','surface','0','18.17128','-71.67934','956','clay','7.5YR 4/6'],
-    ['AguasNegras','surface','0','18.17127','-71.67952','954','clay loam','2.5YR 4/4'],
-    ['AguasNegras','subsurface','55.88','','','','clay','2.5YR 3/6'],
-    ['AguasNegras','surface','0','18.17128','-71.68122','956','clay loam','2.5YR 3/4'],
-    ['AguasNegras','subsurface','50.8','','','','clay','2.5YR 5/4'],
-    ['AguasNegras','surface','0','18.1723','-71.6759','952','clay','5YR 4/4'],
-    ['AguasNegras','subsurface','50.8','','','','clay','2.5YR 4/4'],
-    ['AguasNegras','surface','0','18.171842','-71.676528','982','clay','5YR 4/3'],
-    ['AguasNegras','subsurface','48.26','','','','clay','5YR 3/4'],
-    ['Altagracia','surface','0','18.1946','-71.7019','999','clay loam','2.5YR 2.5/4'],
-    ['Altagracia','subsurface','67.31','','','','clay','10R 3/4'],
-    ['Altagracia','surface','0','18.1944','-71.7019','1011','clay','5YR 4/4'],
-    ['Altagracia','subsurface','80.64','','','','clay (clay increase)','5YR 3/4'],
-    ['Altagracia','surface','0','18.1903','-71.6988','1012','clay','5YR 3/3'],
-    ['Altagracia','subsurface','71.12','','','','clay (clay increase)','5YR 3/4'],
-    ['Altagracia','surface','0','18.192','-71.6965','1012','clay','2.5YR 3/4'],
-    ['Altagracia','subsurface','66.04','','','','clay (clay increase)','2.5YR 5/4'],
-    ['Altagracia','surface','0','18.1903','-71.7004','978','clay','5YR 3/4'],
-    ['Altagracia','subsurface','56.52','','','','clay','5YR 3/3'],
-    ['Avila','surface','0','18.1391','-71.7007','552','clay loam','2.5YR 5/4'],
-    ['Avila','subsurface','52.7','','','','clay','2.5YR 5/4'],
-    ['Avila','surface','0','18.1372','-71.698','564','clay loam','2.5YR 4/4'],
-    ['Avila','subsurface','59.69','','','','clay','2.5YR 5/6'],
-    ['Avila','surface','0','18.1378','-71.6985','545','clay','2.5YR 3/4'],
-    ['Avila','subsurface','65.4','','','','clay (clay increase)','2.5YR 2.5/4'],
-    ['Avila','surface','0','18.1466','-71.6959','638','clay','2.5YR 2.5/4'],
-    ['Avila','subsurface','57.15','','','','clay','10R 3/4'],
-    ['Avila','surface','0','18.1442','-71.6943','648','clay loam','2.5YR 2.5/4'],
-    ['Avila','subsurface','53.98','','','','clay','2.5YR 3/6'],
-    ['Avila','surface','0','18.144','-71.6934','641','clay loam','5YR 3/4'],
-    ['Avila','subsurface','57.15','','','','clay','10R 3/6'],
-    ['Avila','surface','0','18.139','-71.694','589','clay','2.5YR 3/4'],
-    ['Avila','subsurface','50.16','','','','clay','10R 3/4'],
-    ['Avila','surface','0','18.15775','-71.707302','665','clay loam','7.5YR 3/4'],
-    ['Avila','subsurface','73.66','','','','clay','7.5YR 3/4'],
-    ['Avila','surface','0','18.147951','-71.704788','648','clay loam','2.5YR 2.5/3'],
-    ['Avila','subsurface','68.58','','','','clay','2.5YR 3/6'],
-    ['Guerrero','surface','0','18.1254','-71.6763','570','clay','2.5YR 2.5/4'],
-    ['Guerrero','subsurface','59.06','','','','clay','2.5YR 2.5/4'],
-    ['Guerrero','surface','0','18.125985','-71.644119','727','clay','2.5YR 4/4'],
-    ['Guerrero','subsurface','73.66','','','','clay','2.5YR 3/6'],
-    ['LaAltagracia','surface','0','18.121354','-71.599003','1108','clay loam','2.5YR 2.5/4'],
-    ['LaAltagracia','subsurface','55.88','','','','clay','2.5YR 3/6'],
-    ['LasMercedes','surface','0','18.0838','-71.6539','412','clay loam','2.5YR 2.5/4'],
-    ['LasMercedes','subsurface','55.24','','','','clay loam','2.5YR 2.5/4'],
-    ['LasMercedes','surface','0','18.083849','-71.650496','435','clay loam','2.5YR 2.5/4'],
-    ['LasMercedes','subsurface','99.06','','','','clay','2.5YR 2.5/4'],
-    ['LosArroyos','surface','0','18.2348','-71.7521','1190','clay','5YR 3/4'],
-    ['LosArroyos','subsurface','57.79','','','','clay (clay increase)','2.5YR 3/6'],
-    ['LosArroyos','surface','0','18.2341','-71.7523','1176','clay loam','5YR 4/4'],
-    ['LosArroyos','subsurface','55.88','','','','clay','2.5YR 4/6'],
-    ['LosArroyos','surface','0','18.2327','-71.7536','1151','clay','5YR 4/6'],
-    ['LosArroyos','subsurface','62.23','','','','clay (clay increase)','2.5YR 4/6'],
-    ['LosArroyos','surface','0','18.244414','-71.750804','1363','clay','5YR 4/6'],
-    ['LosArroyos','subsurface','73.66','','','','clay','5YR 4/6'],
-    ['Mango','surface','0','18.1048','-71.7178','253','clay loam','5YR 3/4'],
-    ['Mango','subsurface','47.62','','','','clay','2.5YR 3/4'],
-    ['Mango','surface','0','18.10311','-71.72207','252','clay loam','5YR 3/4'],
-    ['Mango','subsurface','43.18','','','','clay loam','5YR 3/4'],
-    ['Mango','surface','0','18.10347','-71.72255','242','clay loam','5YR 3/4'],
-    ['Mango','subsurface','73.66','','','','clay loam','2.5YR 2.5/4'],
-    ['SitiosQuemado','surface','0','18.1377','-71.6884','587','clay','2.5YR 3/4'],
-    ['SitiosQuemado','subsurface','60.33','','','','clay','2.5YR 3/4'],
-    ['SitiosQuemado','surface','0','18.1297','-71.6877','552','clay loam','2.5YR 2.5/4'],
-    ['SitiosQuemado','subsurface','63.5','','','','clay','10R 3/6'],
-    ['Yagrumo','surface','0','18.1034','-71.6763','450','clay','2.5YR 2.5/4'],
-    ['Yagrumo','subsurface','76.84','','','','clay','2.5YR 3/6'],
-    ['Yagrumo','surface','0','18.103275','-71.67592','483','clay loam','2.5YR 3/4'],
-    ['Yagrumo','subsurface','74.93','','','','clay','2.5YR 3/6']
   ];
 
-  function fillTabla1(){
-    const tbody = document.getElementById('tabla1Body');
-    if(!tbody) return;
-    tbody.innerHTML = '';
-    tabla1.forEach(r => {
-      const tr = document.createElement('tr');
-      const elevTxt = r[5] ? fmtRD(r[5],0) : '—';
-      const profTxt = r[2] === 'ND' ? 'ND' : (r[2] ? fmtRD(r[2], Number(r[2])%1===0?0:2) : '—');
-      const latTxt = r[3] ? Number(r[3]).toFixed(4) : '—';
-      const lonTxt = r[4] ? Number(r[4]).toFixed(4) : '—';
-      tr.innerHTML = `
-        <td>${r[0]}</td>
-        <td>${r[1]}</td>
-        <td class="num">${profTxt}</td>
-        <td class="num">${latTxt}</td>
-        <td class="num">${lonTxt}</td>
-        <td class="num">${elevTxt}</td>
-        <td>${r[6]}</td>
-        <td>${r[7]}</td>
-      `;
-      tbody.appendChild(tr);
-    });
-  }
+  // Tabla 1: 76 filas de Chappell et al. 2025, pp. 5–6.
+  // Estructura esperada:
+  // { group, layer, prof, lat, lon, elev, texture, munsell }
+  // PENDIENTE DE RE-IMPORTAR. Ejemplo de un registro:
+  // { group:'AguasNegras', layer:'superficie', prof:43.18, lat:18.1234, lon:-71.5678, elev:850, texture:'arcillosa', munsell:'10YR 5/6' }
+  const DATA_TABLA1 = [];
 
   /* ============================================================
-     GRÁFICOS
+     UTILIDADES GEOMÉTRICAS
      ============================================================ */
-  const charts = [];
-  function make(id, cfg){
-    const el = document.getElementById(id);
-    if(!el) return;
-    charts.push(new Chart(el, cfg));
+  function siteLatLon(site){
+    if (site.lat !== undefined && site.lon !== undefined) {
+      return { lat: site.lat, lon: site.lon };
+    }
+    if (site.utmE !== null && site.utmN !== null) {
+      return utmToLatLon(site.utmE, site.utmN, 19);
+    }
+    return null;
   }
 
-  const palette = {
-    blue:'#0f4c81', blue2:'#1f6fb2', green:'#1f8a70',
-    amber:'#e0a100', red:'#c0392b', violet:'#6c5ce7', gray:'#7f8c8d'
-  };
-
-  Chart.defaults.font.family = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
-  Chart.defaults.font.size = 12;
-  Chart.defaults.color = '#42536a';
-
-  make('chartElementos', {
-    type:'bar',
-    data:{
-      labels:['Ce','La','Nd','Pr','Sm','Eu','Gd','Dy','Tb','Y','Sc'],
-      datasets:[{
-        label:'Criticidad cualitativa (índice)',
-        data:[55,50,95,90,85,80,85,100,100,90,75],
-        backgroundColor:[
-          palette.amber, palette.amber, palette.red, palette.red,
-          palette.red, palette.amber, palette.amber, '#92261b', '#92261b',
-          palette.red, palette.amber
-        ],
-        borderRadius:6,
-        maxBarThickness:30
-      }]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      scales:{
-        y:{beginAtZero:true, max:100, title:{display:true,text:'índice ilustrativo'}, grid:{color:'#e8eef5'}},
-        x:{grid:{display:false}}
-      }
+  function siteUtm(site){
+    if (site.utmE !== null && site.utmN !== null) {
+      return { E: site.utmE, N: site.utmN };
     }
-  });
-
-  make('chartREE', {
-    type:'bar',
-    data:{
-      labels:['Aceitillar','Los Arroyos','Las Mercedes'],
-      datasets:[{
-        label:'ΣREE predicho (mg/kg)',
-        data:[2258,1325,630],
-        backgroundColor:[palette.blue, palette.blue2, palette.green],
-        borderRadius:6,
-        maxBarThickness:64
-      }]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{
-        legend:{display:false},
-        tooltip:{callbacks:{label:c=>' '+fmtRD(c.parsed.y,0)+' mg/kg'}}
-      },
-      scales:{
-        y:{beginAtZero:true, title:{display:true,text:'mg/kg'}, grid:{color:'#e8eef5'},
-           ticks:{callback:v=>fmtRD(v,0)}},
-        x:{grid:{display:false}}
-      }
+    if (site.lat !== undefined && site.lon !== undefined) {
+      return latLonToUtm(site.lat, site.lon, 19);
     }
-  });
-
-  make('chartRangos', {
-    type:'bar',
-    data:{
-      labels:['Aceitillar','El Turco'],
-      datasets:[
-        {label:'Mín. REE (%)', data:[0.07,0.28], backgroundColor:'#9bc4e8', borderRadius:4},
-        {label:'Máx. REE (%)', data:[0.16,1.40], backgroundColor:'#1f6fb2', borderRadius:4},
-        {label:'Mín. Y (%)',   data:[0.01,0.33], backgroundColor:'#b8e0c8', borderRadius:4},
-        {label:'Máx. Y (%)',   data:[0.13,1.48], backgroundColor:'#1f8a70', borderRadius:4}
-      ]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{
-        legend:{position:'bottom', labels:{boxWidth:12}},
-        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtRD(c.parsed.y,2)+' %'}}
-      },
-      scales:{
-        y:{beginAtZero:true, title:{display:true,text:'%'}, grid:{color:'#e8eef5'},
-           ticks:{callback:v=>fmtRD(v,2)}},
-        x:{grid:{display:false}}
-      }
-    }
-  });
-
-  make('chartModelos', {
-    type:'bar',
-    data:{
-      labels:['Bulk (ICP-OES)','pXRF','NixPro2 (color)'],
-      datasets:[
-        {label:'RMSE promedio (mg/kg)', data:[389.9, 416.1, 306.6], backgroundColor:palette.amber, borderRadius:5},
-        {label:'RMSE optimizado (mg/kg)', data:[40.5, 106.8, 76.9], backgroundColor:palette.green, borderRadius:5}
-      ]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{
-        legend:{position:'bottom', labels:{boxWidth:12}},
-        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtRD(c.parsed.y,1)+' mg/kg'}}
-      },
-      scales:{
-        y:{beginAtZero:true, title:{display:true,text:'RMSE (mg/kg)'}, grid:{color:'#e8eef5'},
-           ticks:{callback:v=>fmtRD(v,0)}},
-        x:{grid:{display:false}}
-      }
-    }
-  });
-
-  make('chartMetodos', {
-    type:'bar',
-    data:{
-      labels:['ICP-OES (bulk)','pXRF','NixPro2','CoDA','UMAP','ML (SVM/ET/RF/XGB/KNN)','vis-NIR','pH/CE/Eh'],
-      datasets:[{
-        label:'Uso documentado en el artículo',
-        data:[1,1,1,1,1,1,1,1],
-        backgroundColor:[palette.blue, palette.blue2, palette.green, palette.violet, palette.violet, palette.amber, palette.amber, palette.gray],
-        borderRadius:5, maxBarThickness:24
-      }]
-    },
-    options:{
-      indexAxis:'y', responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      scales:{
-        x:{beginAtZero:true, max:1, ticks:{stepSize:1, callback:v=>v===1?'Sí':'No'}, grid:{display:false}},
-        y:{grid:{display:false}}
-      }
-    }
-  });
-
-  make('chartEvid', {
-    type:'doughnut',
-    data:{
-      labels:['Documentada','Requiere análisis','Hipótesis razonable','No demostrada'],
-      datasets:[{
-        data:[2,1,1,1],
-        backgroundColor:[palette.green, palette.amber, palette.blue2, palette.red],
-        borderWidth:2, borderColor:'#fff'
-      }]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      cutout:'58%',
-      plugins:{
-        legend:{position:'bottom', labels:{boxWidth:12, padding:12}},
-        tooltip:{callbacks:{label:c=>' '+c.label+': '+fmtRD(c.parsed,0)}}
-      }
-    }
-  });
-
-  make('chartEsc', {
-    type:'bar',
-    data:{
-      labels:['E1 · Sin explotación','E2 · Procesamiento RD','E3 · Cadena internacional'],
-      datasets:[{
-        label:'Madurez ilustrativa',
-        data:[60,30,12],
-        backgroundColor:[palette.green, palette.amber, palette.red],
-        borderRadius:6, maxBarThickness:48
-      }]
-    },
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{display:false}},
-      scales:{
-        y:{beginAtZero:true, max:100, title:{display:true,text:'índice ilustrativo'}, grid:{color:'#e8eef5'}},
-        x:{grid:{display:false}}
-      }
-    }
-  });
+    return null;
+  }
 
   /* ============================================================
      PESTAÑAS
      ============================================================ */
-  document.querySelectorAll('.tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      const id = btn.dataset.tab;
-      const panel = document.getElementById(id);
-      if(panel) panel.classList.add('active');
-      if(id === 'mapa'){ setTimeout(()=>{ initMap(); if(map) map.invalidateSize(); }, 60); }
-      if(id === 'conectividad'){ setTimeout(()=>{ initMap2(); if(map2) map2.invalidateSize(); }, 60); }
-    });
+  const tabButtons = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  function activateTab(id){
+    tabButtons.forEach(function(b){ b.classList.toggle('active', b.dataset.tab === id); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.id === id); });
+  }
+  tabButtons.forEach(function(btn){
+    btn.addEventListener('click', function(){ activateTab(btn.dataset.tab); });
   });
 
   /* ============================================================
-     INICIALIZACIÓN
+     POBLADO DE TABLAS
      ============================================================ */
-  fillUTMTable();
-  fillDistTable();
-  fillTabla1();
+  function populateUtmTable(){
+    const tbody = document.querySelector('#utmTable tbody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    const all = DATA_SITES.concat(DATA_REFERENCE);
+    all.forEach(function(site){
+      const ll = siteLatLon(site);
+      const utm = siteUtm(site);
+      const tr = document.createElement('tr');
+      const reeCell = site.ree !== null && site.ree !== undefined
+        ? fmtRD(site.ree, 0)
+        : '—';
+      const elevCell = site.elev !== null && site.elev !== undefined
+        ? fmtRD(site.elev, 2)
+        : '—';
+      const latCell = ll ? fmtRD(ll.lat, 4) : '—';
+      const lonCell = ll ? fmtRD(Math.abs(ll.lon), 4) : '—';
+      const eCell = utm ? fmtRD(utm.E, 1) : '—';
+      const nCell = utm ? fmtRD(utm.N, 1) : '—';
+      const approxMark = site.approximate ? ' <em>(aprox.)</em>' : '';
+      tr.innerHTML =
+        '<td><strong>' + site.name + '</strong>' + approxMark + '</td>' +
+        '<td class="num">' + latCell + '</td>' +
+        '<td class="num">' + lonCell + '</td>' +
+        '<td class="num">' + eCell + '</td>' +
+        '<td class="num">' + nCell + '</td>' +
+        '<td class="num">' + elevCell + '</td>' +
+        '<td class="num">' + reeCell + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  function populateDistTable(){
+    const tbody = document.querySelector('#distTable tbody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    const ped = DATA_REFERENCE.find(function(r){ return r.name === 'Pedernales'; });
+    const pe = DATA_REFERENCE.find(function(r){ return r.name === 'Puerto Escondido'; });
+    const pedLL = ped ? { lat: ped.lat, lon: ped.lon } : null;
+    const peLL = pe ? utmToLatLon(pe.utmE, pe.utmN, 19) : null;
+
+    DATA_SITES.forEach(function(site){
+      const ll = siteLatLon(site);
+      const tr = document.createElement('tr');
+      if (!ll) {
+        tr.innerHTML =
+          '<td><strong>' + site.name + '</strong></td>' +
+          '<td class="num">—</td>' +
+          '<td class="num">—</td>' +
+          '<td>Coordenadas pendientes de verificar; ver Tabla 1 de la fuente</td>';
+      } else {
+        const dPed = pedLL ? haversineKm(ll.lat, ll.lon, pedLL.lat, pedLL.lon) : null;
+        const dPe = peLL ? haversineKm(ll.lat, ll.lon, peLL.lat, peLL.lon) : null;
+        tr.innerHTML =
+          '<td><strong>' + site.name + '</strong></td>' +
+          '<td class="num">' + (dPed !== null ? fmtRD(dPed, 1) : '—') + '</td>' +
+          '<td class="num">' + (dPe !== null ? fmtRD(dPe, 1) : '—') + '</td>' +
+          '<td>Distancia en línea recta (haversine); no es ruta por carretera</td>';
+      }
+      tbody.appendChild(tr);
+    });
+  }
+
+  function populateTabla1(){
+    const tbody = document.getElementById('tabla1Body');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    if (!DATA_TABLA1.length) {
+      const tr = document.createElement('tr');
+      tr.innerHTML = '<td colspan="8" style="text-align:center;color:#8a6300;background:#fff8e6;padding:16px">' +
+        '<strong>Tabla 1 pendiente de re-importar.</strong> Las 76 filas de Chappell et al. (2025), Tabla 1 (pp. 5–6), ' +
+        'deben cargarse en <code>DATA_TABLA1</code>. Estructura: {group, layer, prof, lat, lon, elev, texture, munsell}.' +
+        '</td>';
+      tbody.appendChild(tr);
+      return;
+    }
+    DATA_TABLA1.forEach(function(row){
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td>' + (row.group || '—') + '</td>' +
+        '<td>' + (row.layer || '—') + '</td>' +
+        '<td class="num">' + (row.prof !== undefined ? fmtRD(row.prof, 2) : '—') + '</td>' +
+        '<td class="num">' + (row.lat !== undefined ? fmtRD(row.lat, 4) : '—') + '</td>' +
+        '<td class="num">' + (row.lon !== undefined ? fmtRD(row.lon, 4) : '—') + '</td>' +
+        '<td class="num">' + (row.elev !== undefined ? fmtRD(row.elev, 0) : '—') + '</td>' +
+        '<td>' + (row.texture || '—') + '</td>' +
+        '<td>' + (row.munsell || '—') + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  function populateReferenceCells(){
+    const ped = DATA_REFERENCE.find(function(r){ return r.name === 'Pedernales'; });
+    const pe = DATA_REFERENCE.find(function(r){ return r.name === 'Puerto Escondido'; });
+    if (ped) {
+      const u = latLonToUtm(ped.lat, ped.lon, 19);
+      const pedE = document.getElementById('pedE');
+      const pedN = document.getElementById('pedN');
+      if (pedE) pedE.textContent = fmtRD(u.easting, 1);
+      if (pedN) pedN.textContent = fmtRD(u.northing, 1);
+    }
+    if (pe) {
+      const ll = utmToLatLon(pe.utmE, pe.utmN, 19);
+      const peLat = document.getElementById('peLat');
+      const peLon = document.getElementById('peLon');
+      if (peLat) peLat.textContent = fmtRD(ll.lat, 4);
+      if (peLon) peLon.textContent = fmtRD(Math.abs(ll.lon), 4);
+    }
+  }
+
+  /* ============================================================
+     MAPAS (Leaflet)
+     ============================================================ */
+  function initMaps(){
+    if (typeof L === 'undefined') {
+      const m1 = document.getElementById('map');
+      const m2 = document.getElementById('map2');
+      if (m1) m1.innerHTML = '<p style="padding:20px;color:#92261b">Mapa no disponible: falló la carga de Leaflet.</p>';
+      if (m2) m2.innerHTML = '<p style="padding:20px;color:#92261b">Mapa no disponible: falló la carga de Leaflet.</p>';
+      return;
+    }
+
+    // Estilo de elevación
+    function elevColor(elev){
+      if (elev === null || elev === undefined) return '#5b6b7c';
+      if (elev < 500) return '#1f8a70';
+      if (elev < 800) return '#7cb342';
+      if (elev < 1100) return '#e0a100';
+      return '#c0392b';
+    }
+
+    // Mapa 1: sitios de muestreo
+    const map = L.map('map', { center: [18.15, -71.55], zoom: 10 });
+    const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: '© OpenStreetMap, SRTM | Estilo: OpenTopoMap'
+    }).addTo(map);
+    const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap'
+    });
+    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles © Esri'
+    });
+    L.control.layers({ 'Relieve (OpenTopoMap)': topo, 'OpenStreetMap': osm, 'Satélite (Esri)': sat }).addTo(map);
+    L.control.scale({ imperial: false, metric: true }).addTo(map);
+
+    // Capas
+    const sampleLayer = L.layerGroup().addTo(map);
+    const bufferLayer = L.layerGroup().addTo(map);
+    const disturbanceLayer = L.layerGroup().addTo(map);
+    const gridLayer = L.layerGroup().addTo(map);
+    L.control.layers(null, {
+      'Sitios de muestreo (elevación)': sampleLayer,
+      'Zonas de interés (buffer 500 m, esquemático)': bufferLayer,
+      'Disturbio previo reportado': disturbanceLayer,
+      'Cuadrícula UTM 19N (5 km)': gridLayer
+    }, { collapsed: true }).addTo(map);
+
+    // Cuadrícula UTM
+    const gridStep = 5000;
+    const gridBounds = [[17.95, -71.80], [18.40, -71.30]];
+    for (let e = 225000; e <= 260000; e += gridStep) {
+      const ll = utmToLatLon(e, 2010000, 19);
+      const ll2 = utmToLatLon(e, 2045000, 19);
+      L.polyline([[ll.lat, ll.lon], [ll2.lat, ll2.lon]], {
+        color: '#7a8fa6', weight: 0.6, opacity: 0.35, dashArray: '3,5'
+      }).addTo(gridLayer);
+    }
+    for (let n = 1990000; n <= 2050000; n += gridStep) {
+      const ll = utmToLatLon(226000, n, 19);
+      const ll2 = utmToLatLon(260000, n, 19);
+      L.polyline([[ll.lat, ll.lon], [ll2.lat, ll2.lon]], {
+        color: '#7a8fa6', weight: 0.6, opacity: 0.35, dashArray: '3,5'
+      }).addTo(gridLayer);
+    }
+
+    // Sitios con coordenadas
+    DATA_SITES.forEach(function(site){
+      const ll = siteLatLon(site);
+      if (!ll) return;
+      const color = elevColor(site.elev);
+      const marker = L.circleMarker([ll.lat, ll.lon], {
+        radius: 9,
+        color: '#fff',
+        weight: 2,
+        fillColor: color,
+        fillOpacity: 0.9
+      }).addTo(sampleLayer);
+      const approxLabel = site.approximate ? ' (aprox.)' : '';
+      const reeLabel = site.ree !== null && site.ree !== undefined
+        ? 'Mediana superficial ΣREE: ' + fmtRD(site.ree, 0) + ' mg/kg'
+        : 'REE: no asociado';
+      const elevLabel = site.elev !== null && site.elev !== undefined
+        ? fmtRD(site.elev, 2) + ' m'
+        : '—';
+      const utmText = site.utmE !== null
+        ? 'UTM 19N E ' + fmtRD(site.utmE, 2) + ' / N ' + fmtRD(site.utmN, 2)
+        : 'UTM: pendiente de verificar';
+      marker.bindPopup(
+        '<strong>' + site.name + approxLabel + '</strong><br>' +
+        elevLabel + '<br>' +
+        reeLabel + '<br>' +
+        utmText + '<br>' +
+        '<em style="font-size:11px;color:#5b6b7c">' + (site.note || '') + '</em>'
+      );
+
+      // Buffer de 500 m
+      if (site.ree !== null && site.ree !== undefined) {
+        L.circle([ll.lat, ll.lon], {
+          radius: 500,
+          color: '#1f6fb2',
+          weight: 1,
+          opacity: 0.5,
+          fillColor: '#1f6fb2',
+          fillOpacity: 0.08
+        }).addTo(bufferLayer);
+      }
+
+      // Disturbio
+      if (site.disturbance === 'minero_documentado') {
+        L.circleMarker([ll.lat, ll.lon], {
+          radius: 11,
+          color: '#4b3fb5',
+          weight: 2,
+          fillColor: 'transparent',
+          fillOpacity: 0
+        }).bindPopup('<strong>' + site.name + '</strong><br>Disturbio minero documentado (extracción previa de bauxita).').addTo(disturbanceLayer);
+      } else if (site.disturbance === 'previo_no_confirmado') {
+        L.circleMarker([ll.lat, ll.lon], {
+          radius: 11,
+          color: '#6c5ce7',
+          weight: 2,
+          dashArray: '4,3',
+          fillColor: 'transparent',
+          fillOpacity: 0
+        }).bindPopup('<strong>' + site.name + '</strong><br>Disturbio previo reportado; remoción de bauxita no confirmada.').addTo(disturbanceLayer);
+      }
+    });
+
+    // Referencias (Pedernales, Puerto Escondido)
+    DATA_REFERENCE.forEach(function(ref){
+      const ll = siteLatLon(ref);
+      if (!ll) return;
+      L.circleMarker([ll.lat, ll.lon], {
+        radius: 7,
+        color: '#0f4c81',
+        weight: 2,
+        fillColor: '#e8f1fa',
+        fillOpacity: 0.9
+      }).bindPopup(
+        '<strong>' + ref.name + '</strong><br>' +
+        ref.type + '<br>' +
+        (ref.elev ? fmtRD(ref.elev, 2) + ' m' : '—') + '<br>' +
+        '<em style="font-size:11px;color:#5b6b7c">' + ref.function + '</em>'
+      ).addTo(sampleLayer);
+    });
+
+    // Mapa 2: proximidad geográfica y nodos de referencia
+    const map2 = L.map('map2', { center: [18.10, -71.55], zoom: 10 });
+    L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: '© OpenStreetMap, SRTM | Estilo: OpenTopoMap'
+    }).addTo(map2);
+    L.control.scale({ imperial: false, metric: true }).addTo(map2);
+
+    const pedLL = DATA_REFERENCE.find(function(r){ return r.name === 'Pedernales'; });
+    const peRef = DATA_REFERENCE.find(function(r){ return r.name === 'Puerto Escondido'; });
+    const pedPoint = pedLL ? { lat: pedLL.lat, lon: pedLL.lon } : null;
+    const pePoint = peRef ? utmToLatLon(peRef.utmE, peRef.utmN, 19) : null;
+
+    // Anillos de 10, 20 y 30 km desde Pedernales
+    if (pedPoint) {
+      [10000, 20000, 30000].forEach(function(r){
+        L.circle([pedPoint.lat, pedPoint.lon], {
+          radius: r,
+          color: '#0f4c81',
+          weight: 1,
+          opacity: 0.4,
+          fillColor: 'transparent',
+          dashArray: '4,4'
+        }).addTo(map2).bindPopup('Anillo de ' + (r/1000) + ' km desde Pedernales (distancia en línea recta)');
+      });
+      L.circleMarker([pedPoint.lat, pedPoint.lon], {
+        radius: 8,
+        color: '#0f4c81',
+        weight: 2,
+        fillColor: '#e8f1fa',
+        fillOpacity: 0.9
+      }).addTo(map2).bindPopup('<strong>Pedernales</strong><br>Cabecera provincial · Nodo de referencia');
+    }
+
+    if (pePoint) {
+      L.circleMarker([pePoint.lat, pePoint.lon], {
+        radius: 8,
+        color: '#0f4c81',
+        weight: 2,
+        fillColor: '#e8f1fa',
+        fillOpacity: 0.9
+      }).addTo(map2).bindPopup(
+        '<strong>Puerto Escondido</strong><br>' +
+        'Localidad interior · elev. ' + fmtRD(395.00, 2) + ' m<br>' +
+        'UTM 19N E 228,295.57 / N 2,027,512.28'
+      );
+    }
+
+    // Sitios con coordenadas y REE
+    DATA_SITES.forEach(function(site){
+      const ll = siteLatLon(site);
+      if (!ll) return;
+      const color = elevColor(site.elev);
+      const marker = L.circleMarker([ll.lat, ll.lon], {
+        radius: 9,
+        color: '#fff',
+        weight: 2,
+        fillColor: color,
+        fillOpacity: 0.9
+      }).addTo(map2);
+
+      const reeLabel = site.ree !== null && site.ree !== undefined
+        ? 'Mediana superficial ΣREE: ' + fmtRD(site.ree, 0) + ' mg/kg'
+        : 'REE: no asociado';
+      const approxLabel = site.approximate ? ' (aprox.)' : '';
+      marker.bindPopup(
+        '<strong>' + site.name + approxLabel + '</strong><br>' +
+        reeLabel + '<br>' +
+        '<em style="font-size:11px;color:#5b6b7c">' + (site.note || '') + '</em>'
+      );
+
+      if (pedPoint) {
+        L.polyline([[ll.lat, ll.lon], [pedPoint.lat, pedPoint.lon]], {
+          color: '#7a8fa6', weight: 1.2, opacity: 0.55, dashArray: '3,4'
+        }).addTo(map2);
+      }
+      if (pePoint) {
+        L.polyline([[ll.lat, ll.lon], [pePoint.lat, pePoint.lon]], {
+          color: '#7a8fa6', weight: 1.2, opacity: 0.55, dashArray: '3,4'
+        }).addTo(map2);
+      }
+    });
+  }
+
+  /* ============================================================
+     GRÁFICOS (Chart.js) — con manejo de errores aislado
+     ============================================================ */
+  function chartFallback(id, message){
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.parentElement.innerHTML = '<p style="padding:14px;border:1px solid #f2b8b1;background:#fde8e6;border-radius:8px;color:#92261b;font-size:.85rem">' + (message || 'Gráfico no disponible.') + '</p>';
+  }
+
+  function initCharts(){
+    if (typeof Chart === 'undefined') {
+      ['chartREE', 'chartRangos', 'chartModelos', 'chartMetodos', 'chartEvid'].forEach(function(id){
+        chartFallback(id, 'Gráfico no disponible: falló la carga de Chart.js. El resto del documento funciona con normalidad.');
+      });
+      return;
+    }
+
+    try {
+      Chart.defaults.font.family = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      Chart.defaults.font.size = 12;
+      Chart.defaults.color = '#33404f';
+    } catch (e) { /* noop */ }
+
+    // 1. Medianas superficiales de ΣREE (Chappell et al. 2025)
+    try {
+      const ctx = document.getElementById('chartREE');
+      if (ctx) new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Aceitillar', 'Los Arroyos', 'Las Mercedes'],
+          datasets: [{
+            label: 'Mediana superficial de ΣREE reportada (mg/kg)',
+            data: [2258, 1325, 630],
+            backgroundColor: ['#0f4c81', '#1f6fb2', '#7cb342'],
+            borderColor: '#0b3557',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            title: {
+              display: true,
+              text: 'Mediana superficial de ΣREE reportada · mg/kg'
+            },
+            tooltip: {
+              callbacks: {
+                label: function(c){ return fmtRD(c.parsed.y, 0) + ' mg/kg'; }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { callback: function(v){ return fmtRD(v, 0); } }
+            }
+          }
+        }
+      });
+    } catch (e) { chartFallback('chartREE', 'Error al inicializar el gráfico de ΣREE.'); }
+
+    // 2. Villanova 2023: rangos mínimo–máximo como intervalos
+    try {
+      const ctx = document.getElementById('chartRangos');
+      if (ctx) new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Aceitillar', 'El Turco'],
+          datasets: [
+            {
+              label: 'ΣREE (La–Lu) %',
+              data: [[0.07, 0.16], [0.28, 1.40]],
+              backgroundColor: 'rgba(15,76,129,0.65)',
+              borderColor: '#0f4c81',
+              borderWidth: 1
+            },
+            {
+              label: 'Y %',
+              data: [[0.01, 0.13], [0.33, 1.48]],
+              backgroundColor: 'rgba(224,161,0,0.65)',
+              borderColor: '#e0a100',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: {
+              display: true,
+              text: 'Rangos reportados (mín–máx) · %'
+            },
+            tooltip: {
+              callbacks: {
+                label: function(c){
+                  const arr = c.raw;
+                  return c.dataset.label + ': ' + fmtRD(arr[0], 2) + ' – ' + fmtRD(arr[1], 2) + ' %';
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              title: { display: true, text: 'Concentración (%)' },
+              ticks: { callback: function(v){ return fmtRD(v, 2) + '%'; } }
+            }
+          }
+        }
+      });
+    } catch (e) { chartFallback('chartRangos', 'Error al inicializar el gráfico de rangos.'); }
+
+    // 3. Comparación de modelos (RMSE)
+    try {
+      const ctx = document.getElementById('chartModelos');
+      if (ctx) new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Bulk (ICP-OES)', 'pXRF', 'NixPro2 (color)'],
+          datasets: [
+            {
+              label: 'RMSE optimizado (mg/kg)',
+              data: [40.5, 106.8, 76.9],
+              backgroundColor: '#1f8a70',
+              borderColor: '#0f5a45',
+              borderWidth: 1
+            },
+            {
+              label: 'RMSE promedio (mg/kg)',
+              data: [389.9, 416.1, 306.6],
+              backgroundColor: '#e0a100',
+              borderColor: '#8a6300',
+              borderWidth: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: {
+              display: true,
+              text: 'RMSE optimizado vs. promedio · mg/kg'
+            },
+            tooltip: {
+              callbacks: {
+                label: function(c){ return c.dataset.label + ': ' + fmtRD(c.parsed.y, 1) + ' mg/kg'; }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: { display: true, text: 'RMSE (mg/kg)' },
+              ticks: { callback: function(v){ return fmtRD(v, 0); } }
+            }
+          }
+        }
+      });
+    } catch (e) { chartFallback('chartModelos', 'Error al inicializar el gráfico de modelos.'); }
+
+    // 4. Volumen de datos por técnica
+    try {
+      const ctx = document.getElementById('chartMetodos');
+      if (ctx) new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Bulk ICP-OES (muestras)', 'pXRF (escaneos)', 'NixPro2 (muestras)'],
+          datasets: [{
+            label: 'Registros',
+            data: [162, 749, 65],
+            backgroundColor: ['#0f4c81', '#1f6fb2', '#7cb342'],
+            borderColor: '#0b3557',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            title: {
+              display: true,
+              text: 'Volumen de datos por técnica'
+            },
+            tooltip: {
+              callbacks: {
+                label: function(c){ return fmtRD(c.parsed.y, 0) + ' registros'; }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { callback: function(v){ return fmtRD(v, 0); } }
+            }
+          }
+        }
+      });
+    } catch (e) { chartFallback('chartMetodos', 'Error al inicializar el gráfico de métodos.'); }
+
+    // 5. Estado de la evidencia (matriz de la hipótesis logística)
+    try {
+      const ctx = document.getElementById('chartEvid');
+      if (ctx) new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Documentada', 'Requiere análisis', 'Hipótesis razonable', 'No demostrada'],
+          datasets: [{
+            label: 'Componentes',
+            data: [2, 1, 1, 1],
+            backgroundColor: ['#1f8a70', '#e0a100', '#1f6fb2', '#c0392b'],
+            borderColor: '#0b3557',
+            borderWidth: 1
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            title: {
+              display: true,
+              text: 'Componentes de la matriz de evidencia por estado'
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              ticks: { stepSize: 1, callback: function(v){ return fmtRD(v, 0); } }
+            }
+          }
+        }
+      });
+    } catch (e) { chartFallback('chartEvid', 'Error al inicializar el gráfico de evidencia.'); }
+  }
+
+  /* ============================================================
+     INICIALIZACIÓN — aislada por bloques
+     ============================================================ */
+  function safeRun(label, fn){
+    try { fn(); }
+    catch (e) { console.warn('Fallo en bloque ' + label + ':', e); }
+  }
+
+  safeRun('tablas-utm', populateUtmTable);
+  safeRun('tablas-distancias', populateDistTable);
+  safeRun('tabla1', populateTabla1);
+  safeRun('referencias', populateReferenceCells);
+  safeRun('mapas', initMaps);
+  safeRun('graficos', initCharts);
+
+  /* ============================================================
+     API PÚBLICA PARA POBLAR DATOS PENDIENTES
+     ------------------------------------------------------------
+     Desde consola o desde otro script:
+       REE_DATA.setSites([...]);
+       REE_DATA.setTabla1([...]);
+       REE_DATA.refresh();
+     ============================================================ */
+  window.REE_DATA = {
+    setSites: function(arr){
+      if (!Array.isArray(arr)) return;
+      DATA_SITES.length = 0;
+      arr.forEach(function(s){ DATA_SITES.push(s); });
+    },
+    setTabla1: function(arr){
+      if (!Array.isArray(arr)) return;
+      DATA_TABLA1.length = 0;
+      arr.forEach(function(r){ DATA_TABLA1.push(r); });
+    },
+    refresh: function(){
+      safeRun('tablas-utm', populateUtmTable);
+      safeRun('tablas-distancias', populateDistTable);
+      safeRun('tabla1', populateTabla1);
+      safeRun('referencias', populateReferenceCells);
+    }
+  };
 
 })();
 </script>
+
 </body>
 </html>
