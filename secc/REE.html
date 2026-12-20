@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tierras raras en la Sierra de Bahoruco · Hipótesis del corredor logístico minero</title>
+<title>Tierras raras en la Sierra de Bahoruco · Hipótesis del corredor logístico minero (v2.2)</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -11,35 +11,18 @@
 
 <style>
   :root{
-    --bg:#f4f6f9;
-    --card:#ffffff;
-    --ink:#1b2430;
-    --muted:#5b6b7c;
-    --line:#dfe6ee;
-    --primary:#0f4c81;
-    --primary-2:#1f6fb2;
-    --green:#1f8a70;
-    --amber:#e0a100;
-    --red:#c0392b;
-    --violet:#6c5ce7;
-    --shadow:0 6px 22px rgba(15,76,129,.08);
+    --bg:#f4f6f9; --card:#ffffff; --ink:#1b2430; --muted:#5b6b7c; --line:#dfe6ee;
+    --primary:#0f4c81; --primary-2:#1f6fb2; --green:#1f8a70; --amber:#e0a100;
+    --red:#c0392b; --violet:#6c5ce7; --shadow:0 6px 22px rgba(15,76,129,.08);
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-    background:var(--bg);
-    color:var(--ink);
-    line-height:1.55;
-    font-size:15.5px;
-  }
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;font-size:15.5px}
   .wrap{max-width:1140px;margin:0 auto;padding:0 20px 60px}
 
-  .hero{
-    background:linear-gradient(135deg,#0b3557 0%,#0f4c81 55%,#1f6fb2 100%);
-    color:#fff;padding:34px 20px 28px;margin-bottom:18px;
-    border-bottom:4px solid #e0a100;
-  }
+  .hero{background:linear-gradient(135deg,#0b3557 0%,#0f4c81 55%,#1f6fb2 100%);
+    color:#fff;padding:34px 20px 28px;margin-bottom:18px;border-bottom:4px solid #e0a100}
   .hero-inner{max-width:1140px;margin:0 auto}
   .hero h1{font-size:1.65rem;margin:0 0 8px;line-height:1.25;letter-spacing:-.2px}
   .hero .sub{opacity:.92;font-size:.95rem;max-width:820px}
@@ -47,19 +30,12 @@
   .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
   .pill{font-size:.75rem;padding:4px 10px;border-radius:999px;background:#eef3f9;color:#33506b;border:1px solid #d8e3ee}
 
-  .tabs{
-    position:sticky;top:0;z-index:50;
-    background:rgba(244,246,249,.94);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-    display:flex;gap:6px;overflow-x:auto;padding:10px 4px;margin-bottom:22px;
-    scrollbar-width:thin;
-  }
-  .tab{
-    border:1px solid var(--line);background:#fff;color:var(--muted);
+  .tabs{position:sticky;top:0;z-index:50;background:rgba(244,246,249,.94);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    display:flex;gap:6px;overflow-x:auto;padding:10px 4px;margin-bottom:22px;scrollbar-width:thin}
+  .tab{border:1px solid var(--line);background:#fff;color:var(--muted);
     padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.84rem;font-weight:600;
-    white-space:nowrap;transition:.18s;
-  }
+    white-space:nowrap;transition:.18s}
   .tab:hover{border-color:var(--primary-2);color:var(--primary)}
   .tab.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(15,76,129,.25)}
 
@@ -67,10 +43,8 @@
   .panel.active{display:block}
   @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
-  .card{
-    background:var(--card);border:1px solid var(--line);border-radius:14px;
-    padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow);
-  }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow)}
   .card h2{font-size:1.12rem;margin:0 0 12px;color:var(--primary);letter-spacing:-.2px}
   .card h3{font-size:.98rem;margin:18px 0 8px;color:#0b3557}
   .card p{margin:0 0 10px}
@@ -101,10 +75,7 @@
   .chart-box.sm{height:270px}
   .chart-note{font-size:.76rem;color:var(--muted);margin-top:2px}
 
-  .callout{
-    border-left:4px solid var(--primary);background:#f2f8ff;
-    padding:14px 16px;border-radius:0 10px 10px 0;margin:12px 0;
-  }
+  .callout{border-left:4px solid var(--primary);background:#f2f8ff;padding:14px 16px;border-radius:0 10px 10px 0;margin:12px 0}
   .callout.warn{border-left-color:var(--amber);background:#fffaf0}
   .callout.danger{border-left-color:var(--red);background:#fff5f4}
   .callout.ok{border-left-color:var(--green);background:#f2fbf8}
@@ -123,22 +94,18 @@
   .stage-row .name{flex:1}
   .stage-row .badge{flex:0 0 auto}
 
-  /* MAP */
-  #map, #map2{
-    height:580px;width:100%;border-radius:12px;overflow:hidden;
-    border:1px solid var(--line);background:#e8eef5;
-  }
+  #map,#map2{height:580px;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#e8eef5}
   .leaflet-popup-content{font-size:13px;line-height:1.5}
   .leaflet-popup-content strong{color:#0b3557}
-  .map-legend{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px;
-  }
-  .legend-item{
-    display:flex;align-items:center;gap:10px;font-size:.82rem;
-    background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;
-  }
+  .map-legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px}
+  .legend-item{display:flex;align-items:center;gap:10px;font-size:.82rem;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
   .legend-dot{width:16px;height:16px;border-radius:50%;flex:0 0 auto;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
   .legend-line{width:22px;height:0;border-top:2px dashed #7a8fa6;flex:0 0 auto}
+
+  details.table-details{margin-top:12px}
+  details.table-details summary{cursor:pointer;font-weight:700;color:var(--primary);padding:8px 0;font-size:.9rem}
+  details.table-details table{font-size:.76rem}
+  details.table-details th, details.table-details td{padding:5px 6px}
 
   footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--muted);font-size:.78rem;text-align:center;background:#fff}
 
@@ -148,7 +115,7 @@
     body{background:#fff;font-size:11px}
     .hero{background:#0f4c81 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
     .card{box-shadow:none;break-inside:avoid}
-    #map, #map2{height:400px}
+    #map,#map2{height:400px}
   }
 </style>
 </head>
@@ -157,15 +124,16 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="pill-row" style="margin-bottom:8px">
-      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Versión 2.1 · 19-DIC-2026</span>
+      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Versión 2.2 · 19-DIC-2026</span>
       <span class="pill" style="background:rgba(224,161,0,.25);color:#ffe9ad;border-color:rgba(224,161,0,.5)">Análisis preliminar</span>
     </div>
     <h1>Potencial de tierras raras en la Sierra de Bahoruco y análisis de la hipótesis de la Carretera Internacional como corredor logístico minero</h1>
     <div class="sub">Pedernales · Sierra de Bahoruco · Los Arroyos · Aceitillar · Las Mercedes · Puerto Escondido · frontera dominico-haitiana</div>
     <div class="meta">
       Infraestructura relacionada: Carretera Internacional y carretera Pedernales–Puerto Escondido (PPD).<br>
-      Fuente primaria: Chappell et al. (2025), <em>PLOS ONE</em> 20(1): e0315147, 10 de enero de 2025 — texto completo contrastado.<br>
-      Naturaleza: análisis técnico y estratégico preliminar. No constituye estudio de factibilidad minera, evaluación de reservas, diseño de infraestructura ni confirmación de un corredor minero oficialmente establecido.
+      Fuente primaria: Chappell et al. (2025), <em>PLOS ONE</em> 20(1): e0315147, 10 de enero de 2025 — texto completo contrastado, con verificación de inconsistencias.<br>
+      Naturaleza: análisis técnico y estratégico preliminar. <strong>No constituye</strong> estudio de factibilidad minera, evaluación de reservas, diseño de infraestructura ni confirmación de un corredor minero oficialmente establecido.<br>
+      Formato numérico: coma para millares, punto para decimales (formato dominicano, RD).
     </div>
   </div>
 </header>
@@ -204,7 +172,7 @@
       <h3>Qué afirma el informe</h3>
       <ul class="clean">
         <li>La presencia de REE en las bauxitas kársticas de la Sierra de Bahoruco está respaldada por investigaciones científicas publicadas.</li>
-        <li>Las investigaciones de 2017, 2023 y 2025 demuestran concentraciones de interés en diferentes sectores, incluyendo Aceitillar, Las Mercedes y Los Arroyos.</li>
+        <li>Las investigaciones de 2017, 2023 y 2025 documentan concentraciones de interés en diferentes sectores, incluyendo Aceitillar, Las Mercedes y Los Arroyos.</li>
         <li>Los resultados geoquímicos justifican investigaciones adicionales, pero no permiten afirmar que existan reservas comerciales certificadas.</li>
         <li>La participación de ERDC y USACE demuestra cooperación científica e interés institucional; no demuestra una decisión del Pentágono de explotar los depósitos.</li>
         <li>La ubicación de sectores mineralizados en zonas montañosas próximas al entorno fronterizo hace razonable estudiar la conectividad con la Carretera Internacional.</li>
@@ -240,12 +208,13 @@
     </div>
 
     <div class="card">
-      <h2>Aviso de precisión analítica</h2>
-      <p>Esta versión incorpora tres precisiones técnicas sustantivas que no deben omitirse al citar concentraciones o modelos:</p>
+      <h2>Aviso de precisión analítica (v2.2)</h2>
+      <p>Esta versión incorpora las precisiones técnicas sustantivas que no deben omitirse al citar concentraciones o modelos:</p>
       <ol class="clean">
-        <li><strong>Las cifras de Chappell et al. (2025) provienen de digestión ácida EPA 3051</strong>, no de fusión completa con tetraborato. Deben leerse como concentraciones bajo el procedimiento analítico utilizado, no como inventario total de REE en la roca.</li>
-        <li><strong>El muestreo es somero</strong> (superficie y subsuperficie hasta ~24.5 ± 4.7 cm, rango 17–39 cm). No es una campaña de perforación y no permite estimar espesores, geometría, volumen ni reservas.</li>
-        <li><strong>El sensor NixPro2 no equivale a ICP-OES.</strong> Es un modelo predictivo; su RMSE optimizado (77 mg/kg) casi duplica el del bulk (40.5 mg/kg).</li>
+        <li><strong>Las cifras de Chappell et al. (2025) provienen de digestión ácida EPA 3051</strong>, no de fusión completa con tetraborato. Deben leerse como concentraciones bajo el procedimiento analítico utilizado, no como inventario total de REE en la roca. El propio artículo reconoce que el cuarzo no se consume cuantitativamente en la digestión ácida.</li>
+        <li><strong>El muestreo es somero y no sistemático.</strong> Los métodos indican muestras “at no more than 30 cm” por una capa arcillosa densa. La Tabla 1 lista profundidades de subsuperficie entre 43.18 y 99.06 con la columna titulada “Average depth (m)”, unidad probablemente errónea (cm mal etiquetados como m). La cifra de 24.5 ± 4.7 cm (rango 17–39 cm) citada en la auditoría del texto completo no es reconciliable con la Tabla 1 en el extracto disponible y queda marcada como <strong>pendiente de verificación en el repositorio</strong>. En cualquier caso: no es una campaña de perforación y no permite estimar espesores, geometría, volumen ni reservas.</li>
+        <li><strong>El sensor NixPro2 no equivale a ICP-OES.</strong> Es un modelo predictivo; su RMSE optimizado (76.9 mg/kg) casi duplica el del bulk (40.5 mg/kg), y su RMSE promedio (306.6 mg/kg) es ~4× el optimizado.</li>
+        <li><strong>El RMSE optimizado es el mejor caso de 500 particiones, no el rendimiento esperado.</strong> En bulk, el RMSE promedio (389.9 mg/kg) es ~9.6× el optimizado (40.5 mg/kg). Presentar solo el optimizado sobreestima la capacidad de generalización.</li>
       </ol>
       <div class="callout warn">
         <strong>Lectura correcta.</strong> Mineralización documentada; caracterización geoquímica preliminar; modelo geológico tridimensional, estimación de recursos, ensayos metalúrgicos, prefactibilidad y reservas: pendientes o no demostrados.
@@ -274,6 +243,7 @@
             <li>Costa de Pedernales: 35–40 cm de lluvia anual, estepa árida (Köppen BShw).</li>
             <li>Tierras altas de la Sierra de Bahoruco (≈ 1,220 m): transición a selva tropical (Köppen Af).</li>
             <li>El patrón climático parece haber persistido milenios; gran parte de la humedad anual proviene de huracanes.</li>
+            <li>Los métodos señalan que no se encontraron datos documentados de precipitación anual para la región.</li>
           </ul>
         </div>
       </div>
@@ -284,25 +254,27 @@
 
     <div class="card">
       <h2>Elementos de tierras raras: definición y aplicaciones</h2>
-      <p>Los REE (según la definición del artículo fuente) incluyen los 15 lantánidos (números atómicos 57–71) más escandio (Sc, Z=21) e itrio (Y, Z=39). En las bauxitas de la Sierra de Bahoruco se reportan cerio (Ce), lantano (La), neodimio (Nd), praseodimio (Pr), samario (Sm), europio (Eu), gadolinio (Gd), disprosio (Dy), terbio (Tb), itrio (Y) y escandio (Sc).</p>
+      <p>Los REE (definición corregida) incluyen los <strong>15 lantánidos (La–Lu, Z=57–71)</strong> más <strong>escandio (Sc, Z=21)</strong> e <strong>itrio (Y, Z=39)</strong>. En las bauxitas de la Sierra de Bahoruco se reportan cerio (Ce), lantano (La), neodimio (Nd), praseodimio (Pr), samario (Sm), europio (Eu), gadolinio (Gd), disprosio (Dy), terbio (Tb), itrio (Y) y escandio (Sc).</p>
       <div class="callout warn">
-        <strong>Nota sobre la definición.</strong> El artículo fuente dice «15 lanthanides (57–71) and Sc, Y, and La (21, 39, 57)»; como La ya está entre los lantánidos, la mención adicional es un error de la fuente. Esta página corrige la definición a <strong>15 lantánidos + Sc + Y</strong>, sin duplicar La.
+        <strong>Nota sobre la definición (error de la fuente).</strong> El artículo fuente dice «15 lanthanides (57–71) and Sc, Y, and La (21, 39, 57)»; como La ya está entre los lantánidos, la mención adicional es un error de la fuente (p. 2). Esta página corrige la definición a <strong>15 lantánidos + Sc + Y</strong>, sin duplicar La.
       </div>
       <div class="chart-box sm"><canvas id="chartElementos"></canvas></div>
-      <div class="chart-note">Criticidad cualitativa para aplicaciones tecnológicas y de defensa; no es una estimación económica.</div>
+      <div class="chart-note">Criticidad cualitativa ilustrativa para aplicaciones tecnológicas y de defensa; no es una estimación económica ni una recomendación de inversión. Subconjunto de los 11 elementos reportados.</div>
     </div>
 
     <div class="card">
       <h2>Mineralización primaria y secundaria: por qué importa para la economía</h2>
       <p>La investigación de 2023 (Villanova-de-Benavent et al.) identifica minerales portadores de REE en Aceitillar y El Turco: monacita-(Ce), fosfatos secundarios de REE, carbonatos secundarios de REE y minerales del grupo de la (hidroxil)bastnasita. Parte de los REE fue movilizada y redepositada dentro del perfil de bauxita.</p>
+      <p>Estudios previos citados en Chappell et al. (p. 3) detectaron, mediante separación hidromagnética, trazas de carbonatos y fosfatos portadores de REE (monacita-Ce, La), interpretados como la forma original antes de la meteorización. <strong>Chappell et al. (2025) no incluye XRD, SEM ni EPMA</strong>: su caracterización es química (bulk, pXRF, color), fisicoquímica (pH, CE, Eh, TOC) y vis-NIR preliminar.</p>
       <p>Los dos depósitos presentan diferencias mineralógicas importantes: predominio de fosfatos secundarios en El Turco y de carbonatos secundarios en Aceitillar. Por tanto, dos sectores pueden tener concentraciones químicas similares y recuperaciones metalúrgicas muy diferentes.</p>
       <ul class="clean">
         <li><strong>La ley química total no basta</strong> para establecer valor económico.</li>
         <li>Es necesario determinar: qué minerales contienen los REE; qué proporción está adsorbida o en fases secundarias; qué proporción permanece en minerales resistentes; qué elementos pueden recuperarse selectivamente; y qué reactivos, temperaturas y procesos serían necesarios.</li>
+        <li><strong>Complejación REE–Fe:</strong> los oxihidróxidos de hierro pueden adsorber y complejar REE, condicionando su movilidad y recuperabilidad. El artículo discute adsorción, scavenging y ligandos en el contexto de la distribución de REE, pero <strong>no cuantifica</strong> la fracción complejada ni la recuperación metalúrgica.</li>
         <li>La evaluación metalúrgica es un paso posterior a la geoquímica; hoy no existe para estos depósitos.</li>
       </ul>
       <div class="callout">
-        <strong>Consecuencia estratégica.</strong> El potencial económico no se decide por una sola cifra de concentración. Debe evaluarse la mineralogía portadora, la recuperación y la selectividad.
+        <strong>Consecuencia estratégica.</strong> El potencial económico no se decide por una sola cifra de concentración. Debe evaluarse la mineralogía portadora, la especiación, la complejación con óxidos de hierro, la recuperación y la selectividad. El propio artículo señala la especiación y la extractabilidad sostenible como <strong>investigación futura</strong> (abstract, p. 1).
       </div>
     </div>
   </section>
@@ -321,7 +293,7 @@
         </tbody>
       </table>
       <div class="callout">
-        <strong>Lectura.</strong> La presencia de REE en las bauxitas de Pedernales no es un descubrimiento reciente. Lo que aporta Chappell et al. (2025) es una evaluación geoquímica distribuida en varios sectores y una validación de sensores portátiles para exploración remota.
+        <strong>Lectura.</strong> La presencia de REE en las bauxitas de Pedernales no es un descubrimiento reciente. Lo que aporta Chappell et al. (2025) es una evaluación geoquímica distribuida en varios sectores y una validación de sensores portátiles para exploración remota. <strong>No es</strong> una evaluación de recursos ni un estudio de viabilidad logística.
       </div>
     </div>
 
@@ -331,12 +303,12 @@
         <div>
           <h3>Medianas superficiales (Chappell et al. 2025)</h3>
           <div class="chart-box"><canvas id="chartREE"></canvas></div>
-          <div class="chart-note">Valores en mg/kg. Equivalencias: Aceitillar ≈ 0.2258 %; Los Arroyos ≈ 0.1325 %; Las Mercedes ≈ 0.0630 %. Una muestra individual en Aceitillar reporta ≈ 1.3 % de REE total; no representa la ley del depósito. Las cifras provienen de digestión EPA 3051 (ver aviso).</div>
+          <div class="chart-note">Valores en mg/kg (formato RD). Equivalencias: Aceitillar ≈ 0.2258 %; Los Arroyos ≈ 0.1325 %; Las Mercedes ≈ 0.0630 %. Una muestra individual en Aceitillar reporta ≈ 1.3 % de REE total; no representa la ley del depósito. Las cifras provienen de digestión EPA 3051 (ver aviso).</div>
         </div>
         <div>
           <h3>Comparación con Villanova-de-Benavent et al. (2023)</h3>
           <div class="chart-box"><canvas id="chartRangos"></canvas></div>
-          <div class="chart-note">Rangos reportados: Aceitillar 0.07–0.16 % REE (La–Lu) + 0.01–0.13 % Y; El Turco 0.28–1.40 % REE + 0.33–1.48 % Y. No comparar sin armonizar la definición de ΣREE.</div>
+          <div class="chart-note">Rangos reportados: Aceitillar 0.07–0.16 % REE (La–Lu) + 0.01–0.13 % Y; El Turco 0.28–1.40 % REE + 0.33–1.48 % Y. No comparar sin armonizar la definición de ΣREE (Villanova: La–Lu + Y; Chappell: ΣREE por EPA 3051).</div>
         </div>
       </div>
       <div class="callout warn">
@@ -349,30 +321,43 @@
         <li>La evaluación económica no puede limitarse a medir la concentración química total: debe conocerse qué minerales contienen los elementos, cómo están distribuidos y qué tan fácil resulta separarlos y recuperarlos.</li>
       </ul>
       <div class="callout danger">
-        <strong>Advertencia analítica.</strong> Las cifras de Chappell et al. (2025) provienen de digestión ácida asistida por microondas (EPA 3051) seguida de ICP-OES. Los propios autores reconocen que no usaron fusión con tetraborato/metaborato de litio, que permite una digestión más completa de minerales resistentes y de la fracción silicatada. Las cifras deben leerse como concentraciones bajo el procedimiento utilizado, no como inventario total de REE en la roca.
+        <strong>Advertencia analítica.</strong> Las cifras de Chappell et al. (2025) provienen de digestión ácida asistida por microondas (EPA 3051) seguida de ICP-OES. Los propios autores reconocen que no usaron fusión con tetraborato/metaborato de litio, que permite una digestión más completa de minerales resistentes y de la fracción silicatada; en particular, el cuarzo no se consume cuantitativamente. Las cifras deben leerse como concentraciones bajo el procedimiento utilizado, no como inventario total de REE en la roca.
       </div>
     </div>
 
     <div class="card">
       <h2>Comparación de sensores y modelos (Chappell et al. 2025)</h2>
-      <p>El artículo compara tres fuentes de información: composición química de laboratorio (bulk, ICP-OES), mediciones pXRF y mediciones de color con NixPro2. Los resultados deben interpretarse con cuidado.</p>
+      <p>El artículo compara tres fuentes de información: composición química de laboratorio (bulk, ICP-OES), mediciones pXRF y mediciones de color con NixPro2. Los resultados deben interpretarse con cuidado: el artículo distingue entre el <strong>RMSE promedio de las 500 particiones</strong> y el <strong>RMSE optimizado de la mejor partición</strong>.</p>
       <div class="chart-box sm"><canvas id="chartModelos"></canvas></div>
       <table>
-        <thead><tr><th>Modelo</th><th class="num">R²</th><th class="num">RMSE optimizado (mg/kg)</th><th class="num">RMSE promedio (mg/kg)</th><th>Lectura</th></tr></thead>
+        <thead><tr><th>Modelo</th><th class="num">R² optimizado</th><th class="num">RMSE optimizado (mg/kg)</th><th class="num">RMSE promedio (mg/kg)</th><th class="num">Promedio / optimizado</th><th>Lectura</th></tr></thead>
         <tbody>
-          <tr><td><strong>Bulk (ICP-OES)</strong></td><td class="num">0.96</td><td class="num">40.5</td><td class="num">≈9× el optimizado</td><td>Referencia analítica</td></tr>
-          <tr><td><strong>pXRF</strong></td><td class="num">0.80</td><td class="num">106.8</td><td class="num">416</td><td>Predictivo; útil para exploración remota</td></tr>
-          <tr><td><strong>NixPro2 (color)</strong></td><td class="num">0.88</td><td class="num">77.0</td><td class="num">307</td><td>Predictivo; sorprendentemente preciso, pero no analítico</td></tr>
+          <tr><td><strong>Bulk (ICP-OES)</strong></td><td class="num">0.96</td><td class="num">40.5</td><td class="num">389.9</td><td class="num">≈9.6×</td><td>Referencia analítica; el promedio es casi diez veces el optimizado</td></tr>
+          <tr><td><strong>pXRF</strong></td><td class="num">0.80</td><td class="num">106.8</td><td class="num">416.1</td><td class="num">≈3.9×</td><td>Predictivo; útil para exploración remota; n efectivo bajo</td></tr>
+          <tr><td><strong>NixPro2 (color)</strong></td><td class="num">0.88</td><td class="num">76.9</td><td class="num">306.6</td><td class="num">≈4.0×</td><td>Predictivo; menor RMSE promedio, pero no analítico</td></tr>
         </tbody>
+        <caption>Valores según la auditoría del texto completo. El RMSE optimizado corresponde a la mejor de 500 particiones (70/30); el RMSE promedio es la medida realista de generalización. Aceitillar fue excluido de la calibración por valores geoquímicos extremos (verificar página exacta en el artículo).</caption>
       </table>
       <div class="callout danger">
-        <strong>No afirmar.</strong> No debe decirse que NixPro2 tiene «precisión equivalente a ICP-OES». El resumen del artículo dice «similarly accurate» en sentido predictivo; su RMSE optimizado (77 mg/kg) casi duplica el del bulk (40.5 mg/kg). El sensor de color es un predictor estadístico, no una medición analítica.
+        <strong>No afirmar.</strong> No debe decirse que NixPro2 tiene «precisión equivalente a ICP-OES». El resumen del artículo dice «similarly accurate» en sentido predictivo; su RMSE optimizado (76.9 mg/kg) casi duplica el del bulk (40.5 mg/kg), y su RMSE promedio (306.6 mg/kg) es ~4× el optimizado. El sensor de color es un predictor estadístico, no una medición analítica. El artículo advierte que la modelación puede perder sentido si el sensor no aporta una señal relacionada con el fenómeno que intenta predecir.
+      </div>
+      <h3>Estructura de réplicas y n efectivo</h3>
+      <ul class="clean">
+        <li><strong>Bulk:</strong> 162 muestras, 3 réplicas por muestra; se usó la mediana de cada conjunto de réplicas para modelar.</li>
+        <li><strong>pXRF:</strong> 749 escaneos, 10 réplicas por muestra; se usó la mediana de cada conjunto. Si 749 son escaneos y 10 por muestra, el <strong>n efectivo</strong> es ≈75 medianas, no 749 muestras independientes. Con 41 componentes, el riesgo de sobreajuste es alto. Verificar en el repositorio GitHub.</li>
+        <li><strong>Color (NixPro2):</strong> 65 muestras, 3 escaneos promediados por muestra; 3 componentes.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Particiones.</strong> Las 500 particiones 70/30 se <strong>estratificaron en cinco bins según ΣREE</strong> para balancear el target. Eso no equivale a validación espacial independiente ni a leave-one-deposit-out: train y test comparten grupos y rangos de ΣREE. La selección inicial del modelo (SVM, KNN, RF, ET, XGB, OLS) se hizo con 3-fold CV <strong>solo sobre pXRF</strong>; ET se eligió por experiencia previa del grupo. No es una selección independiente para bulk/color.
       </div>
     </div>
 
     <div class="card">
       <h2>Limitaciones del muestreo</h2>
-      <p>Las muestras se obtuvieron en superficie y subsuperficie, mediante hoyos manuales y material compuesto de cuatro hoyos por depósito. La profundidad media de las muestras subsuperficiales fue <strong>24.5 ± 4.7 cm</strong>, con rango de 17 a 39 cm; en muchos casos la excavación se vio limitada por una capa arcillosa muy densa.</p>
+      <p>Las muestras se obtuvieron en superficie y subsuperficie, mediante hoyos manuales (posthole digger) y material compuesto de cuatro hoyos por depósito. Los métodos indican que la excavación se limitó a “no more than 30 cm due to the nearly impenetrable dense clay layer”.</p>
+      <div class="callout warn">
+        <strong>Reconciliación de profundidad.</strong> La Tabla 1 lista profundidades de subsuperficie entre 43.18 y 99.06 con la columna titulada “Average depth (m)”. Si fueran metros, sería incompatible con un posthole digger y con el límite de 30 cm declarado en métodos; probablemente son centímetros mal etiquetados como metros. La cifra de 24.5 ± 4.7 cm (rango 17–39 cm) citada en la auditoría del texto completo no es reconciliable con la Tabla 1 en el extracto disponible y queda marcada como <strong>pendiente de verificación en el repositorio GitHub</strong>. La afirmación defendible hoy es: muestreo superficial y subsuperficial somero, limitado por una capa arcillosa densa, sin caracterización del volumen profundo.
+      </div>
       <div class="grid-2">
         <div>
           <h3>Lo que el muestreo sí permite</h3>
@@ -394,9 +379,29 @@
           </ul>
         </div>
       </div>
+      <h3>Diseño y disturbio</h3>
+      <ul class="clean">
+        <li><strong>Muestreo purposivo, no aleatorio:</strong> los sitios se seleccionaron por diferencias visibles entre suelos bauxíticos y calcáreos, árboles frutales, cultivos y posiciones de paisaje. No hay diseño probabilístico ni baseline de suelos calcáreos.</li>
+        <li><strong>Sitios disturbados:</strong> Aceitillar y Las Mercedes muestran fuerte disturbio por minería previa; en Las Mercedes se extrajeron hasta 18.3 m de material; en Aceitillar no está claro si se removió bauxita. El resto tiene disturbio agrícola.</li>
+        <li><strong>Preparación de muestra:</strong> secado al aire, molienda y tamizado a 2 mm en Pedernales; posteriormente molienda a 0.425 mm (molinillo de café) para pXRF. El pXRF de campo sin preparación subreportaba presencia y concentración de REE por tamaño de partícula y humedad. El color se midió sobre suelo procesado por sensibilidad a la humedad.</li>
+        <li><strong>pXRF mide 44 elementos, solo 6 REE:</strong> el modelo predice ΣREE a partir de la composición pXRF (41 componentes normalizados a Si). No es una medición directa de los 15 lantánidos + Sc + Y.</li>
+      </ul>
       <div class="callout">
-        <strong>Hipótesis de los propios autores.</strong> El artículo plantea la posibilidad de una lente arcillosa (clay lens) enriquecida en REE en un horizonte más profundo, que podría explicar parte de las concentraciones observadas en Aceitillar. Los investigadores señalan que esa hipótesis requiere investigación adicional.
+        <strong>Hipótesis de los propios autores.</strong> El artículo plantea la posibilidad de una lente arcillosa (clay lens) enriquecida en REE en un horizonte más profundo, que podría explicar parte de las concentraciones observadas en Aceitillar. Los investigadores señalan que esa hipótesis requiere investigación adicional (perforación sistemática). No es una capa mineralizada demostrada.
       </div>
+    </div>
+
+    <div class="card">
+      <h2>Hallazgos cualitativos del resumen (con caveats)</h2>
+      <ul class="clean">
+        <li>Las concentraciones de REE <strong>aumentan con la profundidad y con la elevación</strong> (abstract, p. 1). Caveat: “profundidad” es solo superficie vs. subsuperficie somera (≤30 cm según métodos); la elevación está confundida con el diseño purposivo.</li>
+        <li>Predominan las <strong>tierras raras ligeras (LREE)</strong>.</li>
+        <li>Correlación entre concentraciones de REE y desarrollo morfológico del suelo; las zonas de mayor altitud están enriquecidas por meteorización progresiva.</li>
+        <li>Relación fuerte con latitud y elevación.</li>
+        <li>pXRF dio estimaciones predictivas de ΣREE; el sensor de color NixPro2 resultó «similarly accurate» en sentido predictivo, lo cual sorprendió a los autores. Caveat: ver tabla RMSE promedio vs. optimizado.</li>
+        <li>La utilidad práctica exige <strong>calibración robusta y específica del sitio</strong>.</li>
+        <li>Se recomienda investigación futura sobre especiación, extractabilidad ambientalmente sostenible y viabilidad económica potencial.</li>
+      </ul>
     </div>
   </section>
 
@@ -406,7 +411,7 @@
       <h2>Mapa interactivo · Sitios de muestreo y geometrías · WGS84 / UTM 19N</h2>
       <p>Representación geográfica de los sectores muestreados por Chappell et al. (2025), con coordenadas WGS84 (EPSG:4326) para visualización y UTM Zona 19N (EPSG:32619) en los popups. Las capas son activables desde el control superior derecho del mapa. La capa base por defecto es <strong>Relieve (OpenTopoMap)</strong>.</p>
       <div id="map"></div>
-      <div class="chart-note">Mapa base por defecto: OpenTopoMap (relieve). Capas base alternativas: OpenStreetMap y Satélite (Esri World Imagery). Cuadrícula UTM 19N a 5 km. Las coordenadas corresponden a puntos de muestreo, no a límites de depósito. Aceitillar: UTM 19N E 229,740.51 / N 2,006,401.75; elev. SR 1,339.36 m.</div>
+      <div class="chart-note">Mapa base por defecto: OpenTopoMap (relieve). Capas base alternativas: OpenStreetMap y Satélite (Esri World Imagery). Cuadrícula UTM 19N a 5 km. Las coordenadas corresponden a puntos representativos de grupo, no a límites de depósito. La Tabla 1 contiene múltiples muestras por grupo en ubicaciones ligeramente distintas. Aceitillar: UTM 19N E 229,740.51 / N 2,006,401.75; elev. 1,339.36 m (no aparece en Tabla 1; verificar fuente).</div>
 
       <div class="map-legend">
         <div class="legend-item"><span class="legend-dot" style="background:#1f8a70"></span> Elevación &lt; 500 m</div>
@@ -434,12 +439,38 @@
     </div>
 
     <div class="card">
-      <h2>Coordenadas UTM 19N de los sectores</h2>
+      <h2>Coordenadas UTM 19N de los sectores (representativas)</h2>
       <table id="utmTable">
         <thead><tr><th>Sector</th><th class="num">Lat (°N)</th><th class="num">Lon (°O)</th><th class="num">E (m)</th><th class="num">N (m)</th><th class="num">Elev. (m)</th><th class="num">REE (mg/kg)</th></tr></thead>
         <tbody></tbody>
-        <caption>Conversión WGS84 ↔ UTM 19N (EPSG:32619) calculada en el navegador. Elevación y concentración según Chappell et al. (2025), Tabla 1 y texto completo. Aceitillar: UTM 19N E 229,740.51 / N 2,006,401.75; elev. SR 1,339.36 m.</caption>
+        <caption>Conversión WGS84 ↔ UTM 19N (EPSG:32619) calculada en el navegador. Elevación y concentración según Chappell et al. (2025), Tabla 1 y texto completo. Coordenadas representativas del grupo; la Tabla 1 contiene múltiples filas por grupo. Aceitillar no está en Tabla 1 (solo en leyenda Fig. 2); sus coordenadas provienen de otra fuente a verificar. Datum y precisión GPS no están documentados en el artículo.</caption>
       </table>
+    </div>
+
+    <div class="card">
+      <h2>Grupos de depósitos: 10 en Tabla 1, 10 en Fig. 2, unión 11</h2>
+      <table>
+        <thead><tr><th>Fuente</th><th>Grupos listados</th><th>Conteo</th></tr></thead>
+        <tbody>
+          <tr><td>Tabla 1 (pp. 5–6)</td><td>AguasNegras, Altagracia, Avila, Guerrero, LaAltagracia, LasMercedes, LosArroyos, Mango, SitiosQuemado, Yagrumo</td><td class="num">10</td></tr>
+          <tr><td>Leyenda Fig. 2</td><td>Aceitillar, AguaNegras, Avila, Guerrero, LaAltagracia, LasMercedes, LosArroyos, Mango, SitiQuemado, Yagrumo</td><td class="num">10</td></tr>
+          <tr><td>Unión</td><td>Los 10 de Tabla 1 + Aceitillar</td><td class="num">11</td></tr>
+        </tbody>
+        <caption>“Aceitillar” también es el nombre de una formación carbonatada eocena (p. 2), distinta del sitio/depósito. “El Turco” se menciona en el texto (p. 3) como sitio previamente estudiado, pero no está en Tabla 1 ni en Fig. 2. La auditoría pide “coordenadas de los 11 grupos”; la fuente no permite tabular 11 grupos solo con Tabla 1.</caption>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Tabla 1 completa — Muestras por grupo (extracto de pp. 5–6)</h2>
+      <p>Se reproduce la Tabla 1 del artículo para trazabilidad. La columna “Prof.” corresponde a “Average depth” tal como aparece en la fuente; su unidad está marcada como “(m)” en el artículo, pero los valores (43.18–99.06) son incompatibles con el límite de 30 cm declarado en métodos y con un posthole digger, por lo que probablemente son centímetros mal etiquetados. Se conserva el valor original para no alterar la fuente.</p>
+      <details class="table-details">
+        <summary>Mostrar / ocultar Tabla 1 (76 filas)</summary>
+        <table>
+          <thead><tr><th>Grupo</th><th>Capa</th><th class="num">Prof. (valor fuente)</th><th class="num">Lat</th><th class="num">Lon</th><th class="num">Elev. (m)</th><th>Textura</th><th>Color Munsell</th></tr></thead>
+          <tbody id="tabla1Body"></tbody>
+          <caption>Fuente: Chappell et al. (2025), Tabla 1, pp. 5–6. “ND” = no determinado. La Tabla 1 no incluye Aceitillar. Coordenadas con 4–6 decimales; datum y precisión GPS no documentados.</caption>
+        </table>
+      </details>
     </div>
   </section>
 
@@ -520,13 +551,14 @@
           <tr><th>Revista</th><td><em>PLOS ONE</em> 20(1): e0315147 · Publicado: 10 de enero de 2025</td></tr>
           <tr><th>DOI</th><td>10.1371/journal.pone.0315147</td></tr>
           <tr><th>Licencia</th><td>CC0 (dominio público)</td></tr>
-          <tr><th>Financiamiento</th><td>«The author(s) received no specific funding for this work»</td></tr>
-          <tr><th>Datos y código</th><td>github.com/candros/DR_REE_pXRF_Modeling</td></tr>
-          <tr><th>Verificación documental</th><td>Se ha contrastado el contenido con el artículo científico completo publicado en PLOS ONE, incluyendo metodología, resultados, discusión y conclusiones. Las concentraciones superficiales de 2,258 mg/kg en Aceitillar, 1,325 mg/kg en Los Arroyos y 630 mg/kg en Las Mercedes están confirmadas en el texto completo. Se mantienen las limitaciones analíticas y de muestreo expresamente reconocidas por los autores.</td></tr>
+          <tr><th>Financiamiento</th><td>«The author(s) received no specific funding for this work» (p. 2). Los agradecimientos del artículo reconocen apoyo parcial del programa Embassy Science Fellowship del Departamento de Estado de EE.UU. (según auditoría del texto completo; verificar página exacta). El artículo aclara que los resultados no representan posición oficial del Departamento del Ejército salvo designación autorizada.</td></tr>
+          <tr><th>Datos y código</th><td><a href="https://github.com/candros/DR_REE_pXRF_Modeling" target="_blank" rel="noopener">github.com/candros/DR_REE_pXRF_Modeling</a></td></tr>
+          <tr><th>Naturaleza del estudio</th><td><strong>Exploración geoquímica y modelación predictiva</strong>, no evaluación de recursos mineros ni estudio de viabilidad logística. Dos objetivos declarados (p. 4): (i) caracterizar concentraciones de REE; (ii) explorar la viabilidad de dos sensores portátiles para exploración remota.</td></tr>
+          <tr><th>Verificación documental</th><td>Contrastado con el artículo completo. Las medianas superficiales de 2,258 mg/kg en Aceitillar, 1,325 mg/kg en Los Arroyos y 630 mg/kg en Las Mercedes están confirmadas en el texto completo. Se mantienen las limitaciones analíticas y de muestreo expresamente reconocidas por los autores. Las cifras de RMSE promedio/optimizado provienen de la auditoría del texto completo.</td></tr>
         </tbody>
       </table>
       <div class="callout ok">
-        <strong>Nota de actualización.</strong> La versión anterior de esta página indicaba «extracto recibido: páginas 1–9 de 24» y trataba las cifras de concentración como pendientes de verificación. Esa nota se actualizó tras contrastar el texto completo. Las cifras ya no son «pendientes»; las limitaciones que los autores reconocen sí siguen vigentes y se documentan en la pestaña «Limitaciones y madurez».
+        <strong>Nota de actualización.</strong> La versión anterior indicaba «extracto recibido: páginas 1–9 de 24». Esa nota se actualizó tras contrastar el texto completo. Las cifras ya no son «pendientes»; las limitaciones que los autores reconocen sí siguen vigentes y se documentan en la pestaña «Limitaciones y madurez».
       </div>
     </div>
 
@@ -537,15 +569,15 @@
       <div class="chart-note">Técnicas analíticas y de procesamiento documentadas en el artículo.</div>
       <h3>Métodos verificados</h3>
       <ul class="clean">
-        <li><strong>ICP-OES</strong> (Agilent 5110) para composición total, con digestión ácida asistida por microondas (EPA 3051), en triplicado.</li>
-        <li><strong>pXRF</strong> (Thermo Niton5 XL Plus), molienda a 0.425 mm, 10 réplicas por muestra, calibración diaria con estándares USZ 42 y NIST2709a.</li>
-        <li><strong>NixPro2</strong> para color, tres escaneos por muestra.</li>
-        <li><strong>CoDA</strong> (análisis de datos composicionales): transformación clr para bulk y alr normalizada a Si para pXRF.</li>
-        <li><strong>UMAP</strong> para agrupamiento supervisado.</li>
-        <li><strong>Modelos de machine learning</strong>: SVM, Extra Trees, Random Forest, XGBoost, KNN; selección con GridSearchCV y validación cruzada; Extra Trees elegido para desarrollo.</li>
+        <li><strong>ICP-OES</strong> (Agilent 5110) para composición <strong>bulk</strong> (no “total”), con digestión ácida asistida por microondas (EPA 3051), en triplicado. El cuarzo no se consume cuantitativamente; no es descomposición total.</li>
+        <li><strong>pXRF</strong> (Thermo Niton XL5 Plus; el texto lo cita como “Niton5 XL Plus”), molienda a 0.425 mm, 10 réplicas por muestra, calibración diaria con estándares USZ 42 y NIST2709a. Mide 44 elementos, solo 6 REE.</li>
+        <li><strong>NixPro2</strong> para color, tres escaneos por muestra, sobre suelo procesado (no in situ).</li>
+        <li><strong>CoDA</strong>: transformación clr para bulk y alr normalizada a Si para pXRF.</li>
+        <li><strong>UMAP</strong> supervisado para agrupamiento.</li>
+        <li><strong>ML</strong>: SVM, Extra Trees, Random Forest, XGBoost, KNN; GridSearchCV; selección inicial con 3-fold CV solo sobre pXRF; ET elegido por experiencia previa.</li>
         <li><strong>Espectroscopía vis-NIR</strong> preliminar (ASD FieldSpec 4).</li>
         <li><strong>pH, CE, Eh</strong> con equipo Hach.</li>
-        <li><strong>Muestreo</strong>: superficie y subsuperficie hasta ~24.5 ± 4.7 cm, compuesto de cuatro hoyos por depósito.</li>
+        <li><strong>Muestreo</strong>: superficie y subsuperficie somera (métodos: ≤30 cm), compuesto de cuatro hoyos por depósito. Ver reconciliación de profundidad en «Limitaciones».</li>
       </ul>
     </div>
 
@@ -556,12 +588,12 @@
         <li>Predominan las <strong>tierras raras ligeras (LREE)</strong>.</li>
         <li>Correlación entre concentraciones de REE y desarrollo morfológico del suelo; las zonas de mayor altitud están enriquecidas por meteorización progresiva.</li>
         <li>Relación fuerte con latitud y elevación.</li>
-        <li>pXRF dio estimaciones fiables de REE total; <strong>el sensor de color NixPro2 resultó igualmente preciso en sentido predictivo</strong>, lo cual sorprendió a los autores.</li>
+        <li>pXRF dio estimaciones predictivas de ΣREE; <strong>el sensor de color NixPro2 resultó «similarly accurate» en sentido predictivo</strong>, lo cual sorprendió a los autores.</li>
         <li>La utilidad práctica exige <strong>calibración robusta y específica del sitio</strong>.</li>
         <li>Se recomienda investigación futura sobre especiación, extractabilidad ambientalmente sostenible y viabilidad económica potencial.</li>
       </ul>
       <div class="callout">
-        <strong>Contexto logístico.</strong> El artículo describe la zona como remota, en el suroeste fronterizo con Haití, con viaje de al menos seis horas por carreteras montañosas parcialmente desarrolladas hasta Santo Domingo. Por eso se optó por sensores portátiles para seleccionar sitios prometedores antes de perforaciones y trincheras.
+        <strong>Contexto logístico.</strong> El artículo describe la zona como remota, en el suroeste fronterizo con Haití, con viaje de al menos seis horas por carreteras montañosas parcialmente desarrolladas hasta Santo Domingo. Por eso se optó por sensores portátiles para seleccionar sitios prometedores antes de perforaciones y trincheras. <strong>El artículo no evalúa la Carretera Internacional ni la PPD, ni hace ingeniería vial.</strong>
       </div>
     </div>
   </section>
@@ -575,27 +607,50 @@
         <div>
           <h3>Limitaciones del muestreo</h3>
           <ul class="clean">
-            <li><strong>Profundidad media:</strong> 24.5 ± 4.7 cm; rango 17–39 cm.</li>
-            <li><strong>Capa arcillosa densa:</strong> en muchos casos limitó la excavación; impide acceder a horizontes profundos.</li>
-            <li><strong>Muestreo superficial:</strong> no es campaña de perforación; no caracteriza espesores ni geometría del cuerpo.</li>
+            <li><strong>Profundidad:</strong> métodos ≤30 cm; Tabla 1 lista 43.18–99.06 con unidad “(m)” ambigua; 24.5 ± 4.7 cm (rango 17–39 cm) reportado en auditoría, pendiente de reconciliar con Tabla 1.</li>
+            <li><strong>Capa arcillosa densa:</strong> limitó la excavación; impide acceder a horizontes profundos.</li>
+            <li><strong>Muestreo purposivo, no aleatorio:</strong> selección por diferencias visibles, árboles frutales, cultivos y posición de paisaje; sin baseline calcáreo.</li>
+            <li><strong>Sitios disturbados:</strong> Aceitillar y Las Mercedes (hasta 18.3 m extraídos); disturbio agrícola en el resto.</li>
             <li><strong>Compuesto de cuatro hoyos por depósito:</strong> reduce heterogeneidad local, pero no sustituye muestreo sistemático.</li>
-            <li><strong>Hipótesis de «clay lens»:</strong> los propios autores plantean que una lente arcillosa enriquecida en REE podría explicar parte de las concentraciones en Aceitillar; requiere investigación adicional.</li>
+            <li><strong>Preparación:</strong> secado, molienda, tamiz 0.425 mm; pXRF de campo sin preparación subreporta; color sobre suelo procesado.</li>
+            <li><strong>Hipótesis de «clay lens»:</strong> los propios autores plantean que una lente arcillosa enriquecida en REE podría explicar parte de las concentraciones en Aceitillar; requiere perforación. No es capa demostrada.</li>
           </ul>
         </div>
         <div>
-          <h3>Limitaciones analíticas</h3>
+          <h3>Limitaciones analíticas y de modelación</h3>
           <ul class="clean">
-            <li><strong>Digestión EPA 3051:</strong> ácido asistido por microondas; no es fusión completa con tetraborato/metaborato de litio.</li>
+            <li><strong>Digestión EPA 3051:</strong> ácido asistido por microondas; no es fusión completa con tetraborato/metaborato de litio. El cuarzo no se consume cuantitativamente.</li>
             <li><strong>No es inventario total:</strong> parte de los REE puede permanecer en minerales resistentes no disueltos.</li>
             <li><strong>Definición de REE:</strong> el artículo duplica La; esta página corrige a 15 lantánidos + Sc + Y.</li>
-            <li><strong>Validación espacial:</strong> las particiones son aleatorias (70/30, 500 iteraciones); no hay validación leave-one-deposit-out.</li>
-            <li><strong>NixPro2:</strong> predictor estadístico, no analítico; RMSE optimizado 77 mg/kg vs 40.5 mg/kg del bulk.</li>
+            <li><strong>n efectivo pXRF:</strong> 749 escaneos ÷ 10 réplicas ≈ 75 medianas; 41 componentes → riesgo de sobreajuste. Verificar en GitHub.</li>
+            <li><strong>Validación:</strong> 500 particiones 70/30 estratificadas por ΣREE; no es validación espacial ni leave-one-deposit-out. Selección inicial 3-fold CV solo en pXRF; ET por experiencia previa.</li>
+            <li><strong>RMSE optimizado ≠ rendimiento esperado:</strong> bulk 389.9 promedio vs 40.5 optimizado; pXRF 416.1 vs 106.8; NixPro2 306.6 vs 76.9.</li>
+            <li><strong>Aceitillar excluido de calibración</strong> por valores extremos (según auditoría; verificar página).</li>
+            <li><strong>NixPro2:</strong> predictor estadístico, no analítico; no mide REE directamente.</li>
+            <li><strong>Mineralogía/especiación:</strong> no hay XRD, SEM ni EPMA en este estudio; especiación y recuperabilidad son trabajo futuro.</li>
+            <li><strong>GPS:</strong> datum y precisión no documentados.</li>
           </ul>
         </div>
       </div>
       <div class="callout danger">
         <strong>Consecuencia.</strong> Los resultados no permiten determinar espesor total de la mineralización, continuidad vertical, geometría del cuerpo, profundidad de su base, volumen de material, relación estéril/mineral ni variación de ley a escala de bloque minero. La investigación es útil para identificar zonas prometedoras, pero no para estimar tonelajes ni reservas.
       </div>
+    </div>
+
+    <div class="card">
+      <h2>Inconsistencias detectadas en la fuente</h2>
+      <table>
+        <thead><tr><th>Ubicación</th><th>Inconsistencia</th><th>Tratamiento en esta página</th></tr></thead>
+        <tbody>
+          <tr><td>p. 2, definición REE</td><td>«15 lanthanides (57–71) and Sc, Y, and La (21, 39, 57)»: La duplicado</td><td>Se corrige a 15 lantánidos + Sc + Y; se señala el error de la fuente</td></tr>
+          <tr><td>Tabla 1, “Average depth (m)”</td><td>Valores 43.18–99.06; unidad “(m)” incompatible con posthole digger y con ≤30 cm de métodos</td><td>Se conserva el valor fuente con nota de probable error de unidad (cm)</td></tr>
+          <tr><td>Profundidad de subsuperficie</td><td>Métodos: ≤30 cm; Tabla 1: 43.18–99.06; auditoría: 24.5 ± 4.7 cm (17–39)</td><td>Se marcan las tres cifras y se pide reconciliación en GitHub</td></tr>
+          <tr><td>Tabla 1 vs Fig. 2</td><td>Tabla 1: 10 grupos sin Aceitillar; Fig. 2: 10 grupos con Aceitillar y sin Altagracia</td><td>Se tabulan ambos y la unión (11); Aceitillar sin coordenadas en Tabla 1</td></tr>
+          <tr><td>pXRF “749 samples”</td><td>10 réplicas por muestra → n efectivo ≈75 medianas</td><td>Se explicita n efectivo y riesgo de sobreajuste</td></tr>
+          <tr><td>Financiamiento</td><td>Formal: “no specific funding”; agradecimientos: Embassy Science Fellowship (según auditoría)</td><td>Se documenta ambos con caveat de página</td></tr>
+          <tr><td>pXRF modelo</td><td>Texto: “Niton5 XL Plus”; nombre comercial: “XL5 Plus”</td><td>Se cita el nombre del texto con nota</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <div class="card">
@@ -623,7 +678,7 @@
           <tr><td>Trincheras de exploración</td><td>Excavación controlada</td><td><span class="badge b-red">No</span></td></tr>
           <tr><td>Perforaciones</td><td>Sondeos a profundidad</td><td><span class="badge b-red">No</span></td></tr>
           <tr><td>Análisis químicos</td><td>Laboratorio con QA/QC</td><td><span class="badge b-green">Parcial</span></td></tr>
-          <tr><td>Caracterización mineralógica cuantitativa</td><td>SEM, XRD, QEMSCAN</td><td><span class="badge b-amber">Parcial</span></td></tr>
+          <tr><td>Caracterización mineralógica cuantitativa</td><td>SEM, XRD, QEMSCAN, EPMA</td><td><span class="badge b-amber">Parcial</span></td></tr>
           <tr><td>Modelamiento tridimensional</td><td>Software geológico</td><td><span class="badge b-red">No</span></td></tr>
           <tr><td>Estimación de recursos</td><td>JORC / NI 43-101 / equivalente</td><td><span class="badge b-red">No</span></td></tr>
           <tr><td>Ensayos metalúrgicos</td><td>Recuperación, concentración, separación</td><td><span class="badge b-red">No</span></td></tr>
@@ -657,7 +712,7 @@
         <li>Que la investigación científica represente una posición oficial del Departamento del Ejército de Estados Unidos.</li>
       </ul>
       <div class="callout warn">
-        <strong>Cautela.</strong> La participación institucional aumenta el interés del estudio, pero no debe interpretarse como una decisión de explotación. Deben diferenciarse tres niveles: científico, estratégico y comercial/operativo.
+        <strong>Cautela.</strong> La participación institucional aumenta el interés del estudio, pero no debe interpretarse como una decisión de explotación. Deben diferenciarse tres niveles: científico, estratégico y comercial/operativo. El artículo aclara que los resultados no deben interpretarse como posición oficial del Departamento del Ejército salvo designación autorizada.
       </div>
     </div>
   </section>
@@ -829,14 +884,15 @@
           <tr><td><strong>Modelo geoespacial integrado (SIG)</strong></td><td>Integrar puntos de muestreo, polígonos de mineralización confirmada, áreas de exploración, concesiones y derechos mineros, Reserva Fiscal Minera Ávila (verificar delimitación oficial), Carretera Internacional, PPD, red vial secundaria, Puerto Escondido, centros poblados, puertos, áreas protegidas, MDT, hidrografía, pendientes y restricciones topográficas.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Análisis de accesibilidad</strong></td><td>Determinar distancias, pendientes, tiempos de recorrido, condiciones de acceso, restricciones geométricas, necesidad de caminos secundarios y puntos críticos. Estudiar rutas alternativas para comparar costos y condiciones operacionales.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Evaluación de capacidad vial</strong></td><td>Evaluar Carretera Internacional y PPD como componentes de una posible red de transporte industrial. Identificar tramos que podrían requerir rehabilitación, reforzamiento, mejoramiento geométrico, ampliación, obras de drenaje, rehabilitación de puentes y medidas de seguridad.</td><td><span class="badge b-red">Alta</span></td></tr>
-          <tr><td><strong>Precisiones analíticas</strong></td><td>Incorporar advertencia EPA 3051; distinguir NixPro2 de ICP-OES; documentar validación espacial pendiente.</td><td><span class="badge b-red">Alta</span></td></tr>
+          <tr><td><strong>Precisiones analíticas</strong></td><td>Incorporar advertencia EPA 3051; distinguir NixPro2 de ICP-OES; documentar validación espacial pendiente; reconciliar profundidad con GitHub.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Modelo SIG de tres escenarios</strong></td><td>Mapa 1: potencial geológico; Mapa 2: conectividad logística; Mapa 3: restricciones ambientales. Mismo sistema de referencia y simbología coherente.</td><td><span class="badge b-red">Alta</span></td></tr>
+          <tr><td><strong>Reproducibilidad</strong></td><td>Descargar el repositorio GitHub; verificar n efectivo pXRF; reconciliar Tabla 1 (unidad de profundidad); verificar exclusión de Aceitillar; reconstruir tabla RMSE promedio/optimizado.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Seguimiento de investigación minera</strong></td><td>Nuevas campañas de muestreo, resultados de perforaciones, publicación de estimaciones de recursos, identificación de operadores, solicitudes de concesión, estudios metalúrgicos, evaluaciones ambientales y proyectos de inversión.</td><td><span class="badge b-amber">Media</span></td></tr>
           <tr><td><strong>Seguimiento institucional</strong></td><td>Verificar anuncios oficiales sobre cooperación minera RD–EE.UU., participación de organismos estadounidenses, nuevos programas de exploración, inversiones industriales, plantas de procesamiento, infraestructura logística y proyectos de exportación.</td><td><span class="badge b-amber">Media</span></td></tr>
         </tbody>
       </table>
       <div class="callout">
-        <strong>Regla de oro.</strong> No deben dibujarse polígonos de mineralización sin información geológica que respalde su extensión. Los puntos de muestreo no son límites de depósito.
+        <strong>Regla de oro.</strong> No deben dibujarse polígonos de mineralización sin información geológica que respalde su extensión. Los puntos de muestreo no son límites de depósito. La diferencia entre un informe de 80 y uno de 95 puntos es que el segundo permita a otro ingeniero o geólogo comprobar sus cifras, reproducir sus análisis y distinguir claramente entre hechos demostrados e hipótesis.
       </div>
     </div>
 
@@ -845,9 +901,9 @@
       <table>
         <thead><tr><th>Prioridad</th><th>Contenido</th></tr></thead>
         <tbody>
-          <tr><td><span class="badge b-red">P1 · Ciencia</span></td><td>Precisar digestión EPA 3051; aclarar representatividad del muestreo; corregir definición REE; actualizar nota documental.</td></tr>
-          <tr><td><span class="badge b-red">P2 · Cartografía</span></td><td>Mapa específico del corredor; rutas y accesos secundarios; pendientes y distancias; separar puntos de muestras de áreas mineralizadas.</td></tr>
-          <tr><td><span class="badge b-amber">P3 · Infraestructura</span></td><td>Matriz de capacidad vial; análisis de puentes; evaluación de pavimentos; comparación de rutas logísticas.</td></tr>
+          <tr><td><span class="badge b-red">P1 · Ciencia</span></td><td>Precisar digestión EPA 3051; reconciliar profundidad; corregir definición REE; documentar n efectivo y validación; actualizar nota documental.</td></tr>
+          <tr><td><span class="badge b-red">P2 · Cartografía</span></td><td>Mapa específico del corredor; rutas y accesos secundarios; pendientes y distancias; separar puntos de muestras de áreas mineralizadas; datum y precisión GPS.</td></tr>
+          <tr><td><span class="badge b-amber">P3 · Infraestructura</span></td><td>Matriz de capacidad vial; análisis de puentes; evaluación de pavimentos; comparación de rutas logísticas; ESAL y cargas por eje.</td></tr>
           <tr><td><span class="badge b-amber">P4 · Estratégico</span></td><td>Madurez del proyecto minero; cadena de valor industrial; escenarios de procesamiento; seguimiento institucional.</td></tr>
         </tbody>
       </table>
@@ -909,6 +965,9 @@
           </ul>
         </div>
       </div>
+      <div class="callout warn">
+        <strong>Dependencia de datos externos.</strong> ESAL, cargas por eje, capacidad de puentes, inventario vial y aforos no están en el artículo fuente. Cualquier cuantificación de ingeniería vial requiere fuentes externas (inventario vial, aforos, datos de la autoridad vial) y su costo de obtención debe presupuestarse.
+      </div>
     </div>
 
     <div class="card">
@@ -932,15 +991,16 @@
     <div class="card">
       <h2>Referencias bibliográficas y documentales</h2>
       <ol class="clean">
-        <li>Chappell M., Rojas H., Andros C., Acree A., Masue-Slowey Y., Young C., Fowler P., Lotufo E., Rowland W., Wynter M., Salles M., Gonzalez L. (2025). Geochemical exploration of rare earth element resources in highland karstic bauxite deposits in the Sierra de Bahoruco, Pedernales Province, Southwestern Dominican Republic. <em>PLOS ONE</em> 20(1): e0315147. doi:10.1371/journal.pone.0315147</li>
+        <li>Chappell M., Rojas H., Andros C., Acree A., Masue-Slowey Y., Young C., Fowler P., Lotufo E., Rowland W., Wynter M., Salles M., Gonzalez L. (2025). Geochemical exploration of rare earth element resources in highland karstic bauxite deposits in the Sierra de Bahoruco, Pedernales Province, Southwestern Dominican Republic. <em>PLOS ONE</em> 20(1): e0315147. doi:10.1371/journal.pone.0315147. Datos y código: github.com/candros/DR_REE_pXRF_Modeling</li>
         <li>Villanova-de-Benavent et al. (2023). REE ultra-rich karst bauxite deposits in the Pedernales Peninsula, Dominican Republic: Mineralogy of REE phosphates and carbonates. <em>Ore Geology Reviews</em> 157: 105422. doi:10.1016/j.oregeorev.2023.105422</li>
         <li>Torró et al. (2017). Investigación geológica y mineralógica del depósito de bauxita de Las Mercedes, República Dominicana. <em>Ore Geology Reviews</em> 89: 114–131.</li>
         <li>Goldich (1947). Investigación sobre suelos lateríticos aluminosos de la Sierra de Bahoruco.</li>
         <li>Grant et al. (2005). Estudio comparativo de depósitos de bauxita de República Dominicana, Jamaica y Surinam.</li>
         <li>Cartografía geotemática de la Hoja Puerto Escondido, proyecto SYSMIN II, SGN — referencia para accesos montañosos existentes.</li>
+        <li>LeBlanc et al. (referencia citada en Chappell et al. para clima de RD).</li>
       </ol>
       <div class="callout warn">
-        <strong>Nota de alcance.</strong> Este documento reconstruye y desarrolla el informe técnico-estratégico a partir del contenido disponible. No debe confundirse con una transcripción literal del documento previo ni con un estudio de factibilidad minera o vial.
+        <strong>Nota de alcance.</strong> Este documento reconstruye y desarrolla el informe técnico-estratégico a partir del contenido disponible. No debe confundirse con una transcripción literal del documento previo ni con un estudio de factibilidad minera o vial. Las cifras de RMSE promedio/optimizado y la exclusión de Aceitillar provienen de la auditoría del texto completo; las inconsistencias de la fuente se documentan en «Limitaciones».
       </div>
     </div>
   </section>
@@ -948,11 +1008,30 @@
 </div>
 
 <footer>
-  Informe técnico-estratégico · Versión 2.1 · 19-DIC-2026 · Documento preliminar, no vinculante
+  Informe técnico-estratégico · Versión 2.2 · 19-DIC-2026 · Documento preliminar, no vinculante · Formato numérico RD (coma millares, punto decimal)
 </footer>
 
 <script>
 (function(){
+  /* ============================================================
+     FORMATO NUMÉRICO RD: coma para millares, punto para decimales
+     ============================================================ */
+  function fmtRD(v, decimals){
+    if(v===null || v===undefined || isNaN(v)) return '—';
+    const d = (decimals===undefined) ? 0 : decimals;
+    const fixed = Number(v).toFixed(d);
+    const parts = fixed.split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.length > 1 ? parts[0] + '.' + parts[1] : parts[0];
+  }
+  const fmtUTM  = v => fmtRD(v, 2);
+  const fmtElev = v => {
+    if(v===null || v===undefined) return '—';
+    const n = Number(v);
+    return (Number.isInteger(n) ? fmtRD(n,0) : fmtRD(n,2)) + ' m';
+  };
+  const fmtKm = v => fmtRD(v, 1) + ' km';
+
   /* ============================================================
      CONVERSIÓN WGS84 ↔ UTM 19N (EPSG:32619)
      ============================================================ */
@@ -1030,28 +1109,28 @@
   }
 
   /* ============================================================
-     SITIOS DE MUESTREO — Chappell et al. (2025), Tabla 1
-     Aceitillar: UTM 19N E 229,740.51 / N 2,006,401.75 (elev. SR 1,339.36 m)
+     SITIOS DE MUESTREO — Chappell et al. (2025), Tabla 1 + Fig. 2
+     Coordenadas representativas del grupo. La Tabla 1 contiene
+     múltiples filas por grupo. Aceitillar no está en Tabla 1.
      ============================================================ */
   const sites = [
-    { name:'Los Arroyos',    lat:18.2377, lon:-71.7522, elev:1257,    ree:1325, note:'Tierras altas; interés logístico' },
-    { name:'La Altagracia',  lat:18.1214, lon:-71.5990, elev:1108,    ree:null, note:'Alta elevación' },
-    { name:'Aguas Negras',   lat:18.1805, lon:-71.6880, elev:1013,    ree:null, note:'Zona alta' },
-    { name:'Altagracia',     lat:18.1920, lon:-71.6990, elev:995,     ree:null, note:'Zona alta' },
-    { name:'Guerrero',       lat:18.1260, lon:-71.6441, elev:727,     ree:null, note:'Elevación intermedia' },
-    { name:'Ávila',          lat:18.1360, lon:-71.6900, elev:605,     ree:null, note:'Elevación intermedia' },
-    { name:'Sitio Quemado',  lat:18.1337, lon:-71.6881, elev:570,     ree:null, note:'Elevación intermedia' },
-    { name:'Yagrumo',        lat:18.1032, lon:-71.6761, elev:467,     ree:null, note:'Baja elevación' },
-    { name:'Las Mercedes',   lat:18.0838, lon:-71.6522, elev:424,     ree:630,  note:'Minería previa; hasta 18.3 m extraídos' },
-    { name:'Mango',          lat:18.1040, lon:-71.7202, elev:248,     ree:null, note:'Baja elevación' },
-    { name:'Aceitillar',     utm:{easting:229740.51, northing:2006401.75}, elev:1339.36, ree:2258, note:'Elev. SR 1,339.36 m; UTM 19N E 229,740.51 / N 2,006,401.75' }
+    { name:'Los Arroyos',    lat:18.2377, lon:-71.7522, elev:1257,    ree:1325, note:'Tierras altas; interés logístico. Mediana superficial según texto completo.' },
+    { name:'La Altagracia',  lat:18.1214, lon:-71.5990, elev:1108,    ree:null, note:'Alta elevación. Tabla 1: 18.121354, -71.599003.' },
+    { name:'Aguas Negras',   lat:18.1805, lon:-71.6880, elev:1013,    ree:null, note:'Zona alta. Tabla 1: múltiples filas.' },
+    { name:'Altagracia',     lat:18.1920, lon:-71.6990, elev:995,     ree:null, note:'Zona alta. Tabla 1: 18.1946, -71.7019.' },
+    { name:'Guerrero',       lat:18.1260, lon:-71.6441, elev:727,     ree:null, note:'Elevación intermedia. Tabla 1: 18.125985, -71.644119.' },
+    { name:'Ávila',          lat:18.1360, lon:-71.6900, elev:605,     ree:null, note:'Elevación intermedia. Tabla 1: múltiples filas.' },
+    { name:'Sitio Quemado',  lat:18.1337, lon:-71.6881, elev:570,     ree:null, note:'Elevación intermedia. Tabla 1: SitiosQuemado.' },
+    { name:'Yagrumo',        lat:18.1032, lon:-71.6761, elev:467,     ree:null, note:'Baja elevación. Tabla 1: múltiples filas.' },
+    { name:'Las Mercedes',   lat:18.0838, lon:-71.6522, elev:424,     ree:630,  note:'Minería previa; hasta 18.3 m extraídos. Mediana superficial según texto completo.' },
+    { name:'Mango',          lat:18.1040, lon:-71.7202, elev:248,     ree:null, note:'Baja elevación. Tabla 1: múltiples filas.' },
+    { name:'Aceitillar',     utm:{easting:229740.51, northing:2006401.75}, elev:1339.36, ree:2258, note:'Elev. 1,339.36 m; UTM 19N E 229,740.51 / N 2,006,401.75. NO aparece en Tabla 1 (solo en leyenda Fig. 2); coordenadas a verificar. Mediana superficial según texto completo.' }
   ];
 
   sites.forEach(s => {
     if(s.utm && typeof s.utm.easting === 'number'){
       const ll = utmToLatLon(s.utm.easting, s.utm.northing, 19);
-      s.lat = ll.lat;
-      s.lon = ll.lon;
+      s.lat = ll.lat; s.lon = ll.lon;
       s.utm = { easting: s.utm.easting, northing: s.utm.northing, zone: 19 };
     } else {
       s.utm = latLonToUTM(s.lat, s.lon, 19);
@@ -1059,25 +1138,19 @@
     s.approx = false;
   });
 
-  // Localidades de referencia
   const refPoints = [
     { name:'Pedernales',        lat:18.0382, lon:-71.7438, role:'Cabecera provincial; nodo de referencia' },
     { name:'Puerto Escondido',  lat:17.9164, lon:-71.5847, role:'Nodo costero; referencia del corredor PPD' }
   ];
   refPoints.forEach(p => { p.utm = latLonToUTM(p.lat, p.lon, 19); });
 
-  // Distancias en línea recta
   sites.forEach(s => {
     s.distPed = haversineKm(s.lat, s.lon, refPoints[0].lat, refPoints[0].lon);
     s.distPE  = haversineKm(s.lat, s.lon, refPoints[1].lat, refPoints[1].lon);
   });
 
-  const fmtUTM = v => v.toLocaleString('es-ES', {minimumFractionDigits:2, maximumFractionDigits:2});
-  const fmtElev = v => v === null ? '—' : v.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2}) + ' m';
-  const fmtKm = v => v.toLocaleString('es-ES', {minimumFractionDigits:1, maximumFractionDigits:1}) + ' km';
-
   function elevColor(elev){
-    if(elev === null) return '#9aa5b1';
+    if(elev === null || elev === undefined) return '#9aa5b1';
     if(elev < 500)  return '#1f8a70';
     if(elev < 800)  return '#7cb342';
     if(elev < 1100) return '#e0a100';
@@ -1090,7 +1163,7 @@
     h += `<span style="color:#5b6b7c">WGS84: ${s.lat.toFixed(4)}°N, ${Math.abs(s.lon).toFixed(4)}°O</span><br>`;
     h += `<span style="color:#5b6b7c">UTM 19N: E ${fmtUTM(u.easting)} m · N ${fmtUTM(u.northing)} m</span><br>`;
     h += `Elevación: ${fmtElev(s.elev)}<br>`;
-    if(s.ree) h += `REE total (mediana): <strong>${s.ree.toLocaleString('es-ES')} mg/kg</strong><br>`;
+    if(s.ree) h += `ΣREE predicho (mediana superficial): <strong>${fmtRD(s.ree,0)} mg/kg</strong><br>`;
     if(s.note) h += `<em style="font-size:.85rem">${s.note}</em>`;
     return h;
   }
@@ -1104,7 +1177,7 @@
   }
 
   /* ============================================================
-     MAPA 1 · SITIOS DE MUESTREO Y GEOMETRÍAS
+     MAPA 1
      ============================================================ */
   let map = null;
   let mapReady = false;
@@ -1114,145 +1187,101 @@
     mapReady = true;
 
     map = L.map('map', {
-      center: [18.14, -71.67],
-      zoom: 11,
-      zoomControl: true,
-      attributionControl: true
+      center: [18.14, -71.67], zoom: 11,
+      zoomControl: true, attributionControl: true
     });
 
     const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '© OpenStreetMap contributors'
+      maxZoom: 19, attribution: '© OpenStreetMap contributors'
     });
-
     const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 19,
-      attribution: 'Esri World Imagery'
+      maxZoom: 19, attribution: 'Esri World Imagery'
     });
-
     const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-      maxZoom: 17,
-      attribution: 'OpenTopoMap'
+      maxZoom: 17, attribution: 'OpenTopoMap'
     });
-
-    /* CAPA BASE POR DEFECTO: Relieve (OpenTopoMap) */
     topo.addTo(map);
 
-    /* Geometría 1: sitios de muestreo */
     const sitesLayer = L.layerGroup();
     sites.forEach(s => {
       const m = L.circleMarker([s.lat, s.lon], {
-        radius: 9,
-        fillColor: elevColor(s.elev),
-        color: '#ffffff',
-        weight: 2,
-        opacity: 1,
-        fillOpacity: 0.92
+        radius: 9, fillColor: elevColor(s.elev), color: '#ffffff',
+        weight: 2, opacity: 1, fillOpacity: 0.92
       }).bindPopup(popupHTML(s));
       m.addTo(sitesLayer);
     });
 
-    /* Concentración REE */
     const reeLayer = L.layerGroup();
     sites.filter(s => s.ree).forEach(s => {
       const r = 1800 * Math.sqrt(s.ree / 2258);
       const c = L.circle([s.lat, s.lon], {
-        radius: r,
-        color: '#6c5ce7',
-        weight: 1.5,
-        opacity: 0.7,
-        fillColor: '#6c5ce7',
-        fillOpacity: 0.18
+        radius: r, color: '#6c5ce7', weight: 1.5, opacity: 0.7,
+        fillColor: '#6c5ce7', fillOpacity: 0.18
       }).bindPopup(popupHTML(s));
       c.addTo(reeLayer);
     });
 
-    /* Etiquetas */
     const labelsLayer = L.layerGroup();
     sites.forEach(s => {
       const mk = L.marker([s.lat, s.lon], {
         icon: L.divIcon({
           className: 'site-label',
           html: `<div style="background:rgba(255,255,255,.92);border:1px solid #cbd5e1;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:600;color:#0b3557;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)">${s.name}</div>`,
-          iconSize: [0, 0],
-          iconAnchor: [0, 18]
+          iconSize: [0, 0], iconAnchor: [0, 18]
         }),
         interactive: false
       });
       mk.addTo(labelsLayer);
     });
 
-    /* Disturbio minero */
     const disturbedLayer = L.layerGroup();
     sites.filter(s => s.name === 'Las Mercedes' || s.name === 'Aceitillar').forEach(s => {
       const m = L.circleMarker([s.lat, s.lon], {
-        radius: 15,
-        fillColor: 'transparent',
-        color: '#c0392b',
-        weight: 2.5,
-        dashArray: '4 3',
-        fillOpacity: 0
+        radius: 15, fillColor: 'transparent', color: '#c0392b',
+        weight: 2.5, dashArray: '4 3', fillOpacity: 0
       }).bindPopup(`<strong>${s.name}</strong><br><em>Disturbio por minería previa de bauxita</em><br><span style="color:#5b6b7c">${s.note}</span>`);
       m.addTo(disturbedLayer);
     });
 
-    /* Geometría 2: mineralización confirmada (vacía) */
     const confirmedLayer = L.layerGroup();
-    // No hay polígonos de mineralización confirmada publicados; se deja placeholder.
 
-    /* Geometría 3: zonas de interés potencial (buffer 500 m, esquemático) */
     const potentialLayer = L.layerGroup();
     sites.filter(s => s.ree).forEach(s => {
       const c = L.circle([s.lat, s.lon], {
-        radius: 500,
-        color: '#e0a100',
-        weight: 1.5,
-        dashArray: '5 4',
-        opacity: 0.85,
-        fillColor: '#e0a100',
-        fillOpacity: 0.10
+        radius: 500, color: '#e0a100', weight: 1.5, dashArray: '5 4',
+        opacity: 0.85, fillColor: '#e0a100', fillOpacity: 0.10
       }).bindPopup(`<strong>${s.name}</strong><br><em>Zona de interés indicativa (buffer 500 m)</em><br>No es un límite geológico ni una estimación de extensión.`);
       c.addTo(potentialLayer);
     });
 
-    /* Cuadrícula UTM 19N (5 km) */
     const gridLayer = L.layerGroup();
     const gridStyle = { color:'#7a8fa6', weight:1, opacity:0.55, dashArray:'4 4' };
 
-    const eLines = [210000, 215000, 220000, 225000, 230000, 235000, 240000];
-    eLines.forEach(E => {
+    [210000,215000,220000,225000,230000,235000,240000].forEach(E => {
       const p1 = utmToLatLon(E, 1990000, 19);
       const p2 = utmToLatLon(E, 2020000, 19);
       L.polyline([[p1.lat, p1.lon], [p2.lat, p2.lon]], gridStyle)
-        .bindTooltip(`E ${E.toLocaleString('es-ES')} m · UTM 19N`, { sticky:true })
+        .bindTooltip(`E ${fmtRD(E,0)} m · UTM 19N`, { sticky:true })
         .addTo(gridLayer);
     });
-
-    const nLines = [1995000, 2000000, 2005000, 2010000, 2015000];
-    nLines.forEach(N => {
+    [1995000,2000000,2005000,2010000,2015000].forEach(N => {
       const p1 = utmToLatLon(205000, N, 19);
       const p2 = utmToLatLon(245000, N, 19);
       L.polyline([[p1.lat, p1.lon], [p2.lat, p2.lon]], gridStyle)
-        .bindTooltip(`N ${N.toLocaleString('es-ES')} m · UTM 19N`, { sticky:true })
+        .bindTooltip(`N ${fmtRD(N,0)} m · UTM 19N`, { sticky:true })
         .addTo(gridLayer);
     });
 
-    /* Overlays por defecto */
     sitesLayer.addTo(map);
     reeLayer.addTo(map);
     labelsLayer.addTo(map);
     gridLayer.addTo(map);
 
-    /* Control de capas */
     L.control.layers(
-      {
-        'Relieve (OpenTopoMap)': topo,
-        'OpenStreetMap': osm,
-        'Satélite (Esri)': sat
-      },
+      { 'Relieve (OpenTopoMap)': topo, 'OpenStreetMap': osm, 'Satélite (Esri)': sat },
       {
         'Sitios de muestreo (elevación)': sitesLayer,
-        'Concentración REE': reeLayer,
+        'Concentración REE (predictiva)': reeLayer,
         'Etiquetas de sector': labelsLayer,
         'Cuadrícula UTM 19N': gridLayer,
         'Disturbio minero previo': disturbedLayer,
@@ -1269,7 +1298,7 @@
   }
 
   /* ============================================================
-     MAPA 2 · CONECTIVIDAD Y RUTAS
+     MAPA 2
      ============================================================ */
   let map2 = null;
   let map2Ready = false;
@@ -1279,99 +1308,69 @@
     map2Ready = true;
 
     map2 = L.map('map2', {
-      center: [18.03, -71.66],
-      zoom: 10,
-      zoomControl: true,
-      attributionControl: true
+      center: [18.03, -71.66], zoom: 10,
+      zoomControl: true, attributionControl: true
     });
 
     const osm2 = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '© OpenStreetMap contributors'
+      maxZoom: 19, attribution: '© OpenStreetMap contributors'
     });
-
     const sat2 = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 19,
-      attribution: 'Esri World Imagery'
+      maxZoom: 19, attribution: 'Esri World Imagery'
     });
-
     const topo2 = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-      maxZoom: 17,
-      attribution: 'OpenTopoMap'
+      maxZoom: 17, attribution: 'OpenTopoMap'
     });
-
     topo2.addTo(map2);
 
-    /* Sitios */
     const sitesLayer2 = L.layerGroup();
     sites.forEach(s => {
       const m = L.circleMarker([s.lat, s.lon], {
-        radius: 7,
-        fillColor: elevColor(s.elev),
-        color: '#ffffff',
-        weight: 2,
-        opacity: 1,
-        fillOpacity: 0.9
+        radius: 7, fillColor: elevColor(s.elev), color: '#ffffff',
+        weight: 2, opacity: 1, fillOpacity: 0.9
       }).bindPopup(popupConnectivity(s));
       m.addTo(sitesLayer2);
     });
 
-    /* Localidades de referencia */
     const refLayer = L.layerGroup();
     refPoints.forEach(p => {
       const m = L.marker([p.lat, p.lon], {
         icon: L.divIcon({
           className: 'ref-label',
           html: `<div style="background:#0f4c81;color:#fff;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:700;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25)">${p.name}</div>`,
-          iconSize: [0, 0],
-          iconAnchor: [0, 0]
+          iconSize: [0, 0], iconAnchor: [0, 0]
         })
       }).bindPopup(`<strong>${p.name}</strong><br>${p.role}<br><span style="color:#5b6b7c">Lat: ${p.lat}°N · Lon: ${Math.abs(p.lon)}°O</span>`);
       m.addTo(refLayer);
     });
 
-    /* Líneas de distancia (sitios con REE → localidades) */
     const linesLayer = L.layerGroup();
     sites.filter(s => s.ree).forEach(s => {
       refPoints.forEach(p => {
         const line = L.polyline([[s.lat, s.lon], [p.lat, p.lon]], {
-          color: '#6c5ce7',
-          weight: 1.5,
-          opacity: 0.5,
-          dashArray: '3 5'
+          color: '#6c5ce7', weight: 1.5, opacity: 0.5, dashArray: '3 5'
         }).bindTooltip(`${s.name} → ${p.name}: ${fmtKm(haversineKm(s.lat, s.lon, p.lat, p.lon))} (línea recta)`, { sticky:true });
         line.addTo(linesLayer);
       });
     });
 
-    /* Anillos de distancia (10, 20, 30 km desde Pedernales) */
     const ringsLayer = L.layerGroup();
     const ped = refPoints[0];
     [10, 20, 30].forEach(km => {
       const circle = L.circle([ped.lat, ped.lon], {
-        radius: km * 1000,
-        color: '#5b6b7c',
-        weight: 1,
-        opacity: 0.35,
-        fill: false,
-        dashArray: '2 6'
+        radius: km * 1000, color: '#5b6b7c', weight: 1, opacity: 0.35,
+        fill: false, dashArray: '2 6'
       }).bindTooltip(`${km} km desde Pedernales (línea recta)`, { sticky:true });
       circle.addTo(ringsLayer);
     });
 
-    /* Overlays por defecto */
     sitesLayer2.addTo(map2);
     refLayer.addTo(map2);
     linesLayer.addTo(map2);
     ringsLayer.addTo(map2);
 
-    /* Control de capas */
     L.control.layers(
-      {
-        'Relieve (OpenTopoMap)': topo2,
-        'OpenStreetMap': osm2,
-        'Satélite (Esri)': sat2
-      },
+      { 'Relieve (OpenTopoMap)': topo2, 'OpenStreetMap': osm2, 'Satélite (Esri)': sat2 },
       {
         'Sitios de muestreo': sitesLayer2,
         'Localidades de referencia': refLayer,
@@ -1405,21 +1404,20 @@
         <td class="num">${Math.abs(s.lon).toFixed(4)}</td>
         <td class="num">${fmtUTM(s.utm.easting)}</td>
         <td class="num">${fmtUTM(s.utm.northing)}</td>
-        <td class="num">${s.elev !== null ? s.elev.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2}) : '—'}</td>
-        <td class="num">${s.ree !== null ? s.ree.toLocaleString('es-ES') : '—'}</td>
+        <td class="num">${s.elev !== null ? fmtRD(s.elev, Number.isInteger(Number(s.elev))?0:2) : '—'}</td>
+        <td class="num">${s.ree !== null ? fmtRD(s.ree,0) : '—'}</td>
       `;
       tbody.appendChild(tr);
     });
   }
 
   /* ============================================================
-     TABLA DE DISTANCIAS
+     TABLA DISTANCIAS
      ============================================================ */
   function fillDistTable(){
     const tbody = document.querySelector('#distTable tbody');
     if(!tbody) return;
     tbody.innerHTML = '';
-    // Ordenar por distancia a Pedernales
     const sorted = [...sites].sort((a, b) => a.distPed - b.distPed);
     sorted.forEach(s => {
       const closer = s.distPed < s.distPE ? 'Más cerca de Pedernales' : 'Más cerca de Puerto Escondido';
@@ -1432,15 +1430,124 @@
       `;
       tbody.appendChild(tr);
     });
-    // Coordenadas UTM de referencias
-    document.getElementById('pedE').textContent = fmtUTM(refPoints[0].utm.easting);
-    document.getElementById('pedN').textContent = fmtUTM(refPoints[0].utm.northing);
-    document.getElementById('peE').textContent  = fmtUTM(refPoints[1].utm.easting);
-    document.getElementById('peN').textContent  = fmtUTM(refPoints[1].utm.northing);
+    const pedE = document.getElementById('pedE');
+    const pedN = document.getElementById('pedN');
+    const peE  = document.getElementById('peE');
+    const peN  = document.getElementById('peN');
+    if(pedE) pedE.textContent = fmtUTM(refPoints[0].utm.easting);
+    if(pedN) pedN.textContent = fmtUTM(refPoints[0].utm.northing);
+    if(peE)  peE.textContent  = fmtUTM(refPoints[1].utm.easting);
+    if(peN)  peN.textContent  = fmtUTM(refPoints[1].utm.northing);
   }
 
   /* ============================================================
-     GRÁFICOS CHART.JS
+     TABLA 1 COMPLETA (extracto pp. 5–6)
+     ============================================================ */
+  const tabla1 = [
+    ['AguasNegras','surface','0','18.199','-71.688','1074','clay','7.5YR 4/4'],
+    ['AguasNegras','subsurface','45.08','','','','clay','5YR 5/6'],
+    ['AguasNegras','surface','0','18.1899','-71.6883','1074','clay loam','7.5YR 3/3'],
+    ['AguasNegras','subsurface','ND','','','','clay','2.5YR 4/4'],
+    ['AguasNegras','surface','0','18.1863','-71.6906','996','clay loam','5YR 3/3'],
+    ['AguasNegras','subsurface','74.3','','','','clay','5YR 5/6'],
+    ['AguasNegras','surface','0','18.1847','-71.6912','995','clay','5YR 3/4'],
+    ['AguasNegras','surface','0','18.17128','-71.67934','956','clay','7.5YR 4/6'],
+    ['AguasNegras','surface','0','18.17127','-71.67952','954','clay loam','2.5YR 4/4'],
+    ['AguasNegras','subsurface','55.88','','','','clay','2.5YR 3/6'],
+    ['AguasNegras','surface','0','18.17128','-71.68122','956','clay loam','2.5YR 3/4'],
+    ['AguasNegras','subsurface','50.8','','','','clay','2.5YR 5/4'],
+    ['AguasNegras','surface','0','18.1723','-71.6759','952','clay','5YR 4/4'],
+    ['AguasNegras','subsurface','50.8','','','','clay','2.5YR 4/4'],
+    ['AguasNegras','surface','0','18.171842','-71.676528','982','clay','5YR 4/3'],
+    ['AguasNegras','subsurface','48.26','','','','clay','5YR 3/4'],
+    ['Altagracia','surface','0','18.1946','-71.7019','999','clay loam','2.5YR 2.5/4'],
+    ['Altagracia','subsurface','67.31','','','','clay','10R 3/4'],
+    ['Altagracia','surface','0','18.1944','-71.7019','1011','clay','5YR 4/4'],
+    ['Altagracia','subsurface','80.64','','','','clay (clay increase)','5YR 3/4'],
+    ['Altagracia','surface','0','18.1903','-71.6988','1012','clay','5YR 3/3'],
+    ['Altagracia','subsurface','71.12','','','','clay (clay increase)','5YR 3/4'],
+    ['Altagracia','surface','0','18.192','-71.6965','1012','clay','2.5YR 3/4'],
+    ['Altagracia','subsurface','66.04','','','','clay (clay increase)','2.5YR 5/4'],
+    ['Altagracia','surface','0','18.1903','-71.7004','978','clay','5YR 3/4'],
+    ['Altagracia','subsurface','56.52','','','','clay','5YR 3/3'],
+    ['Avila','surface','0','18.1391','-71.7007','552','clay loam','2.5YR 5/4'],
+    ['Avila','subsurface','52.7','','','','clay','2.5YR 5/4'],
+    ['Avila','surface','0','18.1372','-71.698','564','clay loam','2.5YR 4/4'],
+    ['Avila','subsurface','59.69','','','','clay','2.5YR 5/6'],
+    ['Avila','surface','0','18.1378','-71.6985','545','clay','2.5YR 3/4'],
+    ['Avila','subsurface','65.4','','','','clay (clay increase)','2.5YR 2.5/4'],
+    ['Avila','surface','0','18.1466','-71.6959','638','clay','2.5YR 2.5/4'],
+    ['Avila','subsurface','57.15','','','','clay','10R 3/4'],
+    ['Avila','surface','0','18.1442','-71.6943','648','clay loam','2.5YR 2.5/4'],
+    ['Avila','subsurface','53.98','','','','clay','2.5YR 3/6'],
+    ['Avila','surface','0','18.144','-71.6934','641','clay loam','5YR 3/4'],
+    ['Avila','subsurface','57.15','','','','clay','10R 3/6'],
+    ['Avila','surface','0','18.139','-71.694','589','clay','2.5YR 3/4'],
+    ['Avila','subsurface','50.16','','','','clay','10R 3/4'],
+    ['Avila','surface','0','18.15775','-71.707302','665','clay loam','7.5YR 3/4'],
+    ['Avila','subsurface','73.66','','','','clay','7.5YR 3/4'],
+    ['Avila','surface','0','18.147951','-71.704788','648','clay loam','2.5YR 2.5/3'],
+    ['Avila','subsurface','68.58','','','','clay','2.5YR 3/6'],
+    ['Guerrero','surface','0','18.1254','-71.6763','570','clay','2.5YR 2.5/4'],
+    ['Guerrero','subsurface','59.06','','','','clay','2.5YR 2.5/4'],
+    ['Guerrero','surface','0','18.125985','-71.644119','727','clay','2.5YR 4/4'],
+    ['Guerrero','subsurface','73.66','','','','clay','2.5YR 3/6'],
+    ['LaAltagracia','surface','0','18.121354','-71.599003','1108','clay loam','2.5YR 2.5/4'],
+    ['LaAltagracia','subsurface','55.88','','','','clay','2.5YR 3/6'],
+    ['LasMercedes','surface','0','18.0838','-71.6539','412','clay loam','2.5YR 2.5/4'],
+    ['LasMercedes','subsurface','55.24','','','','clay loam','2.5YR 2.5/4'],
+    ['LasMercedes','surface','0','18.083849','-71.650496','435','clay loam','2.5YR 2.5/4'],
+    ['LasMercedes','subsurface','99.06','','','','clay','2.5YR 2.5/4'],
+    ['LosArroyos','surface','0','18.2348','-71.7521','1190','clay','5YR 3/4'],
+    ['LosArroyos','subsurface','57.79','','','','clay (clay increase)','2.5YR 3/6'],
+    ['LosArroyos','surface','0','18.2341','-71.7523','1176','clay loam','5YR 4/4'],
+    ['LosArroyos','subsurface','55.88','','','','clay','2.5YR 4/6'],
+    ['LosArroyos','surface','0','18.2327','-71.7536','1151','clay','5YR 4/6'],
+    ['LosArroyos','subsurface','62.23','','','','clay (clay increase)','2.5YR 4/6'],
+    ['LosArroyos','surface','0','18.244414','-71.750804','1363','clay','5YR 4/6'],
+    ['LosArroyos','subsurface','73.66','','','','clay','5YR 4/6'],
+    ['Mango','surface','0','18.1048','-71.7178','253','clay loam','5YR 3/4'],
+    ['Mango','subsurface','47.62','','','','clay','2.5YR 3/4'],
+    ['Mango','surface','0','18.10311','-71.72207','252','clay loam','5YR 3/4'],
+    ['Mango','subsurface','43.18','','','','clay loam','5YR 3/4'],
+    ['Mango','surface','0','18.10347','-71.72255','242','clay loam','5YR 3/4'],
+    ['Mango','subsurface','73.66','','','','clay loam','2.5YR 2.5/4'],
+    ['SitiosQuemado','surface','0','18.1377','-71.6884','587','clay','2.5YR 3/4'],
+    ['SitiosQuemado','subsurface','60.33','','','','clay','2.5YR 3/4'],
+    ['SitiosQuemado','surface','0','18.1297','-71.6877','552','clay loam','2.5YR 2.5/4'],
+    ['SitiosQuemado','subsurface','63.5','','','','clay','10R 3/6'],
+    ['Yagrumo','surface','0','18.1034','-71.6763','450','clay','2.5YR 2.5/4'],
+    ['Yagrumo','subsurface','76.84','','','','clay','2.5YR 3/6'],
+    ['Yagrumo','surface','0','18.103275','-71.67592','483','clay loam','2.5YR 3/4'],
+    ['Yagrumo','subsurface','74.93','','','','clay','2.5YR 3/6']
+  ];
+
+  function fillTabla1(){
+    const tbody = document.getElementById('tabla1Body');
+    if(!tbody) return;
+    tbody.innerHTML = '';
+    tabla1.forEach(r => {
+      const tr = document.createElement('tr');
+      const elevTxt = r[5] ? fmtRD(r[5],0) : '—';
+      const profTxt = r[2] === 'ND' ? 'ND' : (r[2] ? fmtRD(r[2], Number(r[2])%1===0?0:2) : '—');
+      const latTxt = r[3] ? Number(r[3]).toFixed(4) : '—';
+      const lonTxt = r[4] ? Number(r[4]).toFixed(4) : '—';
+      tr.innerHTML = `
+        <td>${r[0]}</td>
+        <td>${r[1]}</td>
+        <td class="num">${profTxt}</td>
+        <td class="num">${latTxt}</td>
+        <td class="num">${lonTxt}</td>
+        <td class="num">${elevTxt}</td>
+        <td>${r[6]}</td>
+        <td>${r[7]}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  /* ============================================================
+     GRÁFICOS
      ============================================================ */
   const charts = [];
   function make(id, cfg){
@@ -1461,16 +1568,17 @@
   make('chartElementos', {
     type:'bar',
     data:{
-      labels:['Nd','Pr','Dy','Tb','Y','Sc','Ce','La'],
+      labels:['Ce','La','Nd','Pr','Sm','Eu','Gd','Dy','Tb','Y','Sc'],
       datasets:[{
         label:'Criticidad cualitativa (índice)',
-        data:[95,90,100,100,90,75,55,50],
+        data:[55,50,95,90,85,80,85,100,100,90,75],
         backgroundColor:[
-          palette.red, palette.red, '#92261b', '#92261b',
-          palette.red, palette.amber, palette.amber, palette.amber
+          palette.amber, palette.amber, palette.red, palette.red,
+          palette.red, palette.amber, palette.amber, '#92261b', '#92261b',
+          palette.red, palette.amber
         ],
         borderRadius:6,
-        maxBarThickness:34
+        maxBarThickness:30
       }]
     },
     options:{
@@ -1488,7 +1596,7 @@
     data:{
       labels:['Aceitillar','Los Arroyos','Las Mercedes'],
       datasets:[{
-        label:'REE total (mg/kg)',
+        label:'ΣREE predicho (mg/kg)',
         data:[2258,1325,630],
         backgroundColor:[palette.blue, palette.blue2, palette.green],
         borderRadius:6,
@@ -1499,10 +1607,11 @@
       responsive:true, maintainAspectRatio:false,
       plugins:{
         legend:{display:false},
-        tooltip:{callbacks:{label:c=>' '+c.parsed.y.toLocaleString('es-ES')+' mg/kg'}}
+        tooltip:{callbacks:{label:c=>' '+fmtRD(c.parsed.y,0)+' mg/kg'}}
       },
       scales:{
-        y:{beginAtZero:true, title:{display:true,text:'mg/kg'}, grid:{color:'#e8eef5'}},
+        y:{beginAtZero:true, title:{display:true,text:'mg/kg'}, grid:{color:'#e8eef5'},
+           ticks:{callback:v=>fmtRD(v,0)}},
         x:{grid:{display:false}}
       }
     }
@@ -1513,20 +1622,21 @@
     data:{
       labels:['Aceitillar','El Turco'],
       datasets:[
-        {label:'Mín. REE (%)', data:[0.07,0.28], backgroundColor:'#9bc4e8', borderRadius:4, stack:'s'},
-        {label:'Máx. REE (%)', data:[0.16,1.40], backgroundColor:'#1f6fb2', borderRadius:4, stack:'s'},
-        {label:'Mín. Y (%)',   data:[0.01,0.33], backgroundColor:'#b8e0c8', borderRadius:4, stack:'y'},
-        {label:'Máx. Y (%)',   data:[0.13,1.48], backgroundColor:'#1f8a70', borderRadius:4, stack:'y'}
+        {label:'Mín. REE (%)', data:[0.07,0.28], backgroundColor:'#9bc4e8', borderRadius:4},
+        {label:'Máx. REE (%)', data:[0.16,1.40], backgroundColor:'#1f6fb2', borderRadius:4},
+        {label:'Mín. Y (%)',   data:[0.01,0.33], backgroundColor:'#b8e0c8', borderRadius:4},
+        {label:'Máx. Y (%)',   data:[0.13,1.48], backgroundColor:'#1f8a70', borderRadius:4}
       ]
     },
     options:{
       responsive:true, maintainAspectRatio:false,
       plugins:{
         legend:{position:'bottom', labels:{boxWidth:12}},
-        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+c.parsed.y.toFixed(2)+' %'}}
+        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtRD(c.parsed.y,2)+' %'}}
       },
       scales:{
-        y:{beginAtZero:true, title:{display:true,text:'%'}, grid:{color:'#e8eef5'}},
+        y:{beginAtZero:true, title:{display:true,text:'%'}, grid:{color:'#e8eef5'},
+           ticks:{callback:v=>fmtRD(v,2)}},
         x:{grid:{display:false}}
       }
     }
@@ -1535,19 +1645,22 @@
   make('chartModelos', {
     type:'bar',
     data:{
-      labels:['Bulk (ICP-OES)','pXRF','NixPro2'],
+      labels:['Bulk (ICP-OES)','pXRF','NixPro2 (color)'],
       datasets:[
-        {label:'R²', data:[0.96, 0.80, 0.88], backgroundColor:palette.blue,  borderRadius:5, yAxisID:'y'},
-        {label:'RMSE optimizado (mg/kg)', data:[40.5, 106.8, 77.0], backgroundColor:palette.green, borderRadius:5, yAxisID:'y1'}
+        {label:'RMSE promedio (mg/kg)', data:[389.9, 416.1, 306.6], backgroundColor:palette.amber, borderRadius:5},
+        {label:'RMSE optimizado (mg/kg)', data:[40.5, 106.8, 76.9], backgroundColor:palette.green, borderRadius:5}
       ]
     },
     options:{
       responsive:true, maintainAspectRatio:false,
-      plugins:{legend:{position:'bottom', labels:{boxWidth:12}}},
+      plugins:{
+        legend:{position:'bottom', labels:{boxWidth:12}},
+        tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmtRD(c.parsed.y,1)+' mg/kg'}}
+      },
       scales:{
-        y:{ beginAtZero:true, max:1, position:'left', title:{display:true,text:'R²'}, grid:{color:'#e8eef5'} },
-        y1:{ beginAtZero:true, max:120, position:'right', title:{display:true,text:'RMSE (mg/kg)'}, grid:{display:false} },
-        x:{ grid:{display:false} }
+        y:{beginAtZero:true, title:{display:true,text:'RMSE (mg/kg)'}, grid:{color:'#e8eef5'},
+           ticks:{callback:v=>fmtRD(v,0)}},
+        x:{grid:{display:false}}
       }
     }
   });
@@ -1555,18 +1668,16 @@
   make('chartMetodos', {
     type:'bar',
     data:{
-      labels:['ICP-OES','pXRF','NixPro2','CoDA','UMAP','ML (SVM/ET/RF/XGB/KNN)','vis-NIR','pH/CE/Eh'],
+      labels:['ICP-OES (bulk)','pXRF','NixPro2','CoDA','UMAP','ML (SVM/ET/RF/XGB/KNN)','vis-NIR','pH/CE/Eh'],
       datasets:[{
         label:'Uso documentado en el artículo',
         data:[1,1,1,1,1,1,1,1],
         backgroundColor:[palette.blue, palette.blue2, palette.green, palette.violet, palette.violet, palette.amber, palette.amber, palette.gray],
-        borderRadius:5,
-        maxBarThickness:24
+        borderRadius:5, maxBarThickness:24
       }]
     },
     options:{
-      indexAxis:'y',
-      responsive:true, maintainAspectRatio:false,
+      indexAxis:'y', responsive:true, maintainAspectRatio:false,
       plugins:{legend:{display:false}},
       scales:{
         x:{beginAtZero:true, max:1, ticks:{stepSize:1, callback:v=>v===1?'Sí':'No'}, grid:{display:false}},
@@ -1590,7 +1701,7 @@
       cutout:'58%',
       plugins:{
         legend:{position:'bottom', labels:{boxWidth:12, padding:12}},
-        tooltip:{callbacks:{label:c=>' '+c.label+': '+c.parsed}}
+        tooltip:{callbacks:{label:c=>' '+c.label+': '+fmtRD(c.parsed,0)}}
       }
     }
   });
@@ -1603,8 +1714,7 @@
         label:'Madurez ilustrativa',
         data:[60,30,12],
         backgroundColor:[palette.green, palette.amber, palette.red],
-        borderRadius:6,
-        maxBarThickness:48
+        borderRadius:6, maxBarThickness:48
       }]
     },
     options:{
@@ -1618,38 +1728,19 @@
   });
 
   /* ============================================================
-     TABS + LAZY MAPS
+     PESTAÑAS
      ============================================================ */
-  const tabs = document.querySelectorAll('.tab');
-  const panels = document.querySelectorAll('.panel');
-
-  tabs.forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      tabs.forEach(b=>b.classList.remove('active'));
-      panels.forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-      const p = document.getElementById(btn.dataset.tab);
-      if(p) p.classList.add('active');
-
-      if(btn.dataset.tab === 'mapa'){
-        initMap();
-        setTimeout(()=>{ if(map) map.invalidateSize(); }, 180);
-      }
-      if(btn.dataset.tab === 'conectividad'){
-        initMap2();
-        setTimeout(()=>{ if(map2) map2.invalidateSize(); }, 180);
-      }
-
-      requestAnimationFrame(()=>{
-        charts.forEach(c=>{ try{ c.resize(); }catch(e){} });
-      });
+      const id = btn.dataset.tab;
+      const panel = document.getElementById(id);
+      if(panel) panel.classList.add('active');
+      if(id === 'mapa'){ setTimeout(()=>{ initMap(); if(map) map.invalidateSize(); }, 60); }
+      if(id === 'conectividad'){ setTimeout(()=>{ initMap2(); if(map2) map2.invalidateSize(); }, 60); }
     });
-  });
-
-  window.addEventListener('resize', ()=>{
-    charts.forEach(c=>{ try{ c.resize(); }catch(e){} });
-    if(map) map.invalidateSize();
-    if(map2) map2.invalidateSize();
   });
 
   /* ============================================================
@@ -1657,15 +1748,8 @@
      ============================================================ */
   fillUTMTable();
   fillDistTable();
+  fillTabla1();
 
-  if(location.hash === '#mapa'){
-    const btn = document.querySelector('.tab[data-tab="mapa"]');
-    if(btn) btn.click();
-  }
-  if(location.hash === '#conectividad'){
-    const btn = document.querySelector('.tab[data-tab="conectividad"]');
-    if(btn) btn.click();
-  }
 })();
 </script>
 </body>
