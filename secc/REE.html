@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tierras raras en la Sierra de Bahoruco · Hipótesis del corredor logístico minero (v2.5)</title>
+<title>Tierras raras en la Sierra de Bahoruco · Hipótesis del corredor logístico minero (v2.8)</title>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -108,7 +108,7 @@
 <header class="hero">
   <div class="hero-inner">
     <div class="pill-row" style="margin-bottom:8px">
-      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Versión 2.5 · 2026</span>
+      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">Versión 2.8 · 2026</span>
       <span class="pill" style="background:rgba(224,161,0,.25);color:#ffe9ad;border-color:rgba(224,161,0,.5)">Análisis preliminar</span>
     </div>
     <h1>Potencial de tierras raras en la Sierra de Bahoruco y análisis de la hipótesis de la Carretera Internacional como corredor logístico minero</h1>
@@ -143,6 +143,7 @@
       <h2>Objetivo y dictamen</h2>
       <p>El informe analiza la relación potencial entre tres elementos: la existencia de mineralizaciones de elementos de tierras raras (REE) documentadas científicamente en las bauxitas kársticas de la Sierra de Bahoruco; la ubicación de algunos sectores mineralizados en zonas elevadas y próximas al entorno fronterizo; y la posibilidad de que la Carretera Internacional y la carretera Pedernales–Puerto Escondido (PPD) formen parte de una red logística para eventuales actividades de exploración, explotación y transporte de minerales estratégicos.</p>
       <div class="callout ok"><strong>Dictamen.</strong> La hipótesis de la Carretera Internacional como corredor logístico minero tiene fundamento geográfico y estratégico suficiente para justificar un estudio técnico específico. Su confirmación dependerá de la evolución de la exploración minera, la delimitación de recursos, la viabilidad económica y la validación de la conectividad vial.</div>
+      <div class="callout"><strong>Actualización v2.6 (evidencia 2026).</strong> Domínguez-Carretero et al. (2026, <em>Economic Geology</em> 121(3): 603–624) refuerzan el <strong>potencial geológico</strong>: REY entre 514 y 28,787 ppm (mediana 1,489 ppm) en el distrito Mercedes-Aceitillar, con Sc y Ga asociados. Esto no modifica el estado de la <strong>recuperación metalúrgica</strong> (no ensayada) ni de la <strong>viabilidad comercial</strong> (no demostrada), ni convierte el corredor logístico en conclusión: sigue siendo hipótesis.</div>
       <div class="kpi-grid">
         <div class="kpi"><div class="v">Documentada</div><div class="l">Mineralización REE</div></div>
         <div class="kpi"><div class="v">No demostrada</div><div class="l">Reserva comercial</div></div>
@@ -187,7 +188,7 @@
       <h2>Aviso de precisión analítica</h2>
       <ol class="clean">
         <li><strong>Las cifras de Chappell et al. (2025) provienen de digestión ácida EPA 3051</strong>, no de fusión completa con tetraborato. Deben leerse como concentraciones bajo el procedimiento analítico utilizado, no como inventario total de REE en la roca.</li>
-        <li><strong>El muestreo es somero y no sistemático.</strong> Los métodos indican muestras “at no more than 30 cm”. La Tabla 1 lista profundidades entre 43.18 y 99.06 con la columna titulada “Average depth (m)”, unidad probablemente errónea. La cifra de 24.5 ± 4.7 cm no es reconciliable con la Tabla 1 y queda pendiente de verificación en el repositorio.</li>
+        <li><strong>El muestreo es somero y no sistemático.</strong> Los métodos indican muestras “at no more than 30 cm”, pero las profundidades de la Tabla 1 (43.18–99.06, rotuladas “m”) son incompatibles con ese límite. La reconciliación aritmética indica que la Tabla 1 está en <strong>centímetros</strong> y que la cifra de resultados (24.5 ± 4.7; rango 17–39) está en <strong>pulgadas</strong> mal rotuladas como cm: el límite de 30 cm de métodos también sería inconsistente con los datos.</li>
         <li><strong>El sensor NixPro2 no equivale a ICP-OES.</strong> Es un modelo predictivo; su RMSE optimizado (76.9 mg/kg) casi duplica el del bulk (40.5 mg/kg), y su RMSE promedio (306.6 mg/kg) es ~4× el optimizado.</li>
         <li><strong>El RMSE optimizado es el mejor caso de 500 particiones, no el rendimiento esperado.</strong> En bulk, el RMSE promedio (389.9 mg/kg) es ~9.6× el optimizado (40.5 mg/kg).</li>
         <li><strong>Ni el RMSE promedio ni el optimizado son validación externa independiente.</strong> Las 500 particiones aleatorias estratificadas por ΣREE pueden sufrir fuga de información espacial. Faltan LODO, validación por bloques, validación externa e intervalos de incertidumbre.</li>
@@ -224,17 +225,16 @@
     </div>
     <div class="card">
       <h2>Elementos de tierras raras: definición y aplicaciones</h2>
-      <p>Los REE (definición corregida) incluyen los <strong>15 lantánidos (La–Lu, Z=57–71)</strong> más <strong>escandio (Sc, Z=21)</strong> e <strong>itrio (Y, Z=39)</strong>. En las bauxitas de la Sierra de Bahoruco se reportan cerio (Ce), lantano (La), neodimio (Nd), praseodimio (Pr), samario (Sm), europio (Eu), gadolinio (Gd), disprosio (Dy), terbio (Tb), itrio (Y) y escandio (Sc).</p>
+      <p>Los REE (definición corregida) incluyen los <strong>15 lantánidos (La–Lu, Z=57–71)</strong> más <strong>escandio (Sc, Z=21)</strong> e <strong>itrio (Y, Z=39)</strong>. El artículo base clasifica como <strong>LREE</strong> a Sc, Y, La, Ce, Pr, Nd y Sm, y como <strong>HREE</strong> a Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb y Lu (p. 11). Esta página adopta esa clasificación.</p>
       <div class="callout warn"><strong>Nota sobre la definición (error de la fuente).</strong> El artículo fuente dice «15 lanthanides (57–71) and Sc, Y, and La (21, 39, 57)»; como La ya está entre los lantánidos, la mención adicional es un error de la fuente (p. 2). Esta página corrige la definición a <strong>15 lantánidos + Sc + Y</strong>, sin duplicar La.</div>
-      <h3>Elementos reportados en las bauxitas de la Sierra de Bahoruco</h3>
+      <h3>Clasificación LREE / HREE del artículo base</h3>
       <table>
         <thead><tr><th>Grupo</th><th>Elementos</th><th>Observación</th></tr></thead>
         <tbody>
-          <tr><td><strong>LREE (ligeras)</strong></td><td>La, Ce, Pr, Nd, Sm, Eu</td><td>Predominan en las bauxitas kársticas de la Sierra de Bahoruco</td></tr>
-          <tr><td><strong>HREE (pesadas)</strong></td><td>Gd, Tb, Dy</td><td>Menor proporción relativa</td></tr>
-          <tr><td><strong>Asociados</strong></td><td>Y, Sc</td><td>Se consideran REE por convención; no son lantánidos</td></tr>
+          <tr><td><strong>LREE (ligeras)</strong></td><td>Sc, Y, La, Ce, Pr, Nd, Sm</td><td>LREE/HREE &gt; 1 en las muestras; consistente con el material piroclástico de origen hipotético (p. 17)</td></tr>
+          <tr><td><strong>HREE (pesadas)</strong></td><td>Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu</td><td>La razón LREE/HREE disminuye ligeramente con la profundidad</td></tr>
         </tbody>
-        <caption>Los 11 elementos reportados por Chappell et al. (2025) en la Sierra de Bahoruco. La criticidad económica y estratégica de cada elemento no se cuantifica en este informe.</caption>
+        <caption>Clasificación de Chappell et al. (2025, p. 11), en la que Sc e Y se cuentan como LREE y Eu como HREE. Otras convenciones difieren (por ejemplo, Eu en LREE; Y y Sc aparte). La versión 2.7 listaba «11 elementos reportados», lista que no se encuentra en el artículo base y se retiró. El pXRF mide 44 elementos, de ellos solo 6 REE. La criticidad de cada elemento no se cuantifica aquí.</caption>
       </table>
       <div class="callout warn"><strong>Nota de método.</strong> Este informe no asigna índices numéricos de criticidad ni puntuaciones de madurez a los elementos o escenarios.</div>
     </div>
@@ -297,7 +297,23 @@
         <li>Una concentración elevada en una muestra individual no representa la ley promedio de un depósito.</li>
         <li>Para establecer una ley representativa se necesita conocer distribución espacial, continuidad lateral y vertical, espesor mineralizado, geometría del cuerpo, variabilidad geoquímica, densidad del material, mineralogía portadora, recuperación metalúrgica y cantidad de material disponible.</li>
       </ul>
-      <div class="callout danger"><strong>Advertencia analítica.</strong> Las cifras de Chappell et al. (2025) provienen de digestión ácida asistida por microondas (EPA 3051) seguida de ICP-OES. Los propios autores reconocen que no usaron fusión con tetraborato/metaborato de litio. Las cifras deben leerse como concentraciones bajo el procedimiento utilizado, no como inventario total de REE en la roca.</div>
+      <div class="callout danger"><strong>Advertencia analítica.</strong> Las cifras de Chappell et al. (2025) provienen de digestión ácida asistida por microondas (EPA 3051) seguida de ICP-OES. Los propios autores reconocen que no usaron fusión con tetraborato/metaborato de litio. Las cifras deben leerse como concentraciones bajo el procedimiento utilizado, no como inventario total de REE en la roca. Los autores señalan que sus valores son comparables a los publicados con fusión con tetraborato/metaborato de litio y que el ácido capta los REE de esfera externa, lo que los hace «operativamente relevantes» (p. 18); no sustituye una caracterización total.</div>
+    </div>
+    <div class="card">
+      <h2>Evidencia adicional 2026: Domínguez-Carretero et al.</h2>
+      <p>Estudio del distrito minero Mercedes-Aceitillar publicado en <em>Economic Geology</em> (DOI: <a href="https://doi.org/10.5382/econgeo.5214" target="_blank" rel="noopener">10.5382/econgeo.5214</a>). Se presenta <strong>por separado</strong> de Chappell et al. (2025): son muestras, métodos analíticos y definiciones de ΣREE distintos, y no deben combinarse ni compararse directamente.</p>
+      <table>
+        <thead><tr><th>Parámetro</th><th>Valor reportado</th><th>Lectura</th></tr></thead>
+        <tbody>
+          <tr><td>REY (rango)</td><td class="num">514 – 28,787 ppm</td><td>Bauxitas kársticas más enriquecidas en REY a nivel global, según los autores</td></tr>
+          <tr><td>REY (mediana)</td><td class="num">1,489 ppm</td><td>Valor central de la muestra estudiada; no es ley de recurso</td></tr>
+          <tr><td>Sc (mediana)</td><td class="num">62 ppm</td><td>Metal crítico asociado</td></tr>
+          <tr><td>Ga (mediana)</td><td class="num">39 ppm</td><td>Metal crítico asociado</td></tr>
+          <tr><td>Excedente potencial de ingresos</td><td class="num">≈ 20 % sobre Al<sub>2</sub>O<sub>3</sub></td><td>Estimación de los autores; <strong>no es rentabilidad demostrada</strong></td></tr>
+        </tbody>
+        <caption>Fuente: resumen publicado de Domínguez-Carretero et al. (2026). Estudio relacionado de la Reserva Fiscal Ávila (2025): Sc hasta 105 ppm y Ga hasta 54 ppm; correlación positiva REY–Th y negativa con K.</caption>
+      </table>
+      <div class="callout warn"><strong>Pendiente de verificar.</strong> La distinción mineralógica por umbral (muestras &gt; 3,000 ppm con fosfatos/carbonatos frente a muestras moderadas con REY probablemente adsorbidos en oxihidróxidos de Al) proviene de una revisión secundaria y debe confirmarse en el texto completo antes de citarse como hallazgo. La correlación REY–Th implica que Th/U deben medirse (ver matriz mineralógico-metalúrgica).</div>
     </div>
     <div class="card">
       <h2>Comparación de sensores y modelos (Chappell et al. 2025)</h2>
@@ -309,7 +325,7 @@
           <tr><td><strong>pXRF</strong></td><td class="num">0.80</td><td class="num">106.8</td><td class="num">416.1</td><td class="num">≈3.9×</td><td>Predictivo; útil para exploración remota; n efectivo bajo</td></tr>
           <tr><td><strong>NixPro2 (color)</strong></td><td class="num">0.88</td><td class="num">76.9</td><td class="num">306.6</td><td class="num">≈4.0×</td><td>Predictivo; menor RMSE promedio, pero no analítico</td></tr>
         </tbody>
-        <caption>RMSE optimizado = mejor de 500 particiones (70/30). RMSE promedio = comportamiento medio bajo ese esquema de particionamiento; <strong>no valida la generalización espacial independiente</strong>. Aceitillar fue excluido de la calibración por valores geoquímicos extremos (verificar página exacta en el artículo).</caption>
+        <caption>RMSE optimizado = mejor de 500 particiones (70/30). RMSE promedio = comportamiento medio bajo ese esquema de particionamiento; <strong>no valida la generalización espacial independiente</strong>. Aceitillar fue excluido de la calibración por ser un valor atípico extremo (Chappell 2025, p. 14).</caption>
       </table>
       <div class="callout danger"><strong>No afirmar.</strong> No debe decirse que NixPro2 tiene «precisión equivalente a ICP-OES». El resumen del artículo dice «similarly accurate» en sentido predictivo; su RMSE optimizado (76.9 mg/kg) casi duplica el del bulk (40.5 mg/kg). El sensor de color es un predictor estadístico, no una medición analítica.</div>
       <h3>Estructura de réplicas y n efectivo</h3>
@@ -334,14 +350,14 @@
     <div class="card">
       <h2>Limitaciones del muestreo</h2>
       <p>Las muestras se obtuvieron en superficie y subsuperficie, mediante hoyos manuales (posthole digger) y material compuesto de cuatro hoyos por depósito. Los métodos indican que la excavación se limitó a “no more than 30 cm due to the nearly impenetrable dense clay layer”.</p>
-      <div class="callout warn"><strong>Reconciliación de profundidad.</strong> La Tabla 1 lista profundidades de subsuperficie entre 43.18 y 99.06 con la columna titulada “Average depth (m)”. Si fueran metros, sería incompatible con un posthole digger y con el límite de 30 cm declarado en métodos; probablemente son centímetros mal etiquetados como metros. La cifra de 24.5 ± 4.7 cm no es reconciliable con la Tabla 1 y queda pendiente de verificación en el repositorio GitHub.</div>
+      <div class="callout warn"><strong>Reconciliación de profundidad (v2.8).</strong> Los 36 valores de subsuperficie de la Tabla 1 son múltiplos exactos de 0.635 cm (¼ de pulgada). Convertidos a pulgadas dan media 24.5, desviación 4.6 y rango 17.0–39.0, que reproducen la cifra del texto de resultados (24.5 ± 4.7; 17–39). Conclusión: la Tabla 1 está en <strong>cm</strong> (no m), y la cifra de resultados está en <strong>pulgadas</strong> (no cm). Las profundidades de subsuperficie serían entonces de ≈43–99 cm (media ≈62 cm), y el “≤30 cm” de métodos no cuadra con los datos. Es una inferencia aritmética, no una aclaración de los autores; se recomienda confirmarla con ellos o con el repositorio de datos.</div>
       <h3>Tabla de reconciliación de profundidades</h3>
       <table>
         <thead><tr><th>Valor reportado</th><th>Ubicación</th><th>Unidad declarada</th><th>Unidad interpretada</th><th>Justificación</th><th>Estado</th></tr></thead>
         <tbody>
-          <tr><td>“no more than 30 cm”</td><td>Chappell 2025, Métodos, p. 4</td><td>cm</td><td>cm</td><td>Texto explícito; limitación por arcilla densa</td><td><span class="badge b-green">Verificado</span></td></tr>
-          <tr><td>43.18 – 99.06</td><td>Chappell 2025, Tabla 1, pp. 5–6</td><td>m (declarado)</td><td>cm (probable)</td><td>Incompatible con posthole digger y con ≤30 cm de métodos</td><td><span class="badge b-amber">Pendiente de verificar en PDF original</span></td></tr>
-          <tr><td>24.5 ± 4.7 cm (rango 17–39 cm)</td><td>Texto completo del artículo</td><td>cm</td><td>cm</td><td>No reconciliable con Tabla 1</td><td><span class="badge b-amber">Pendiente de verificar en GitHub / PDF</span></td></tr>
+          <tr><td>“no more than 30 cm”</td><td>Chappell 2025, Métodos, p. 4</td><td>cm</td><td>cm</td><td>Texto explícito; inconsistente con las profundidades de la Tabla 1 (≈43–99 cm)</td><td><span class="badge b-amber">Texto verificado; cifra dudosa</span></td></tr>
+          <tr><td>43.18 – 99.06</td><td>Chappell 2025, Tabla 1, pp. 5–6</td><td>m (declarado)</td><td>cm</td><td>36 valores, todos múltiplos de ¼ in; media 62.2 cm, equivalente a 24.5 in</td><td><span class="badge b-green">Reconciliado (inferencia)</span></td></tr>
+          <tr><td>24.5 ± 4.7 (rango 17–39)</td><td>Chappell 2025, Resultados, p. 10</td><td>cm (declarado)</td><td>pulgadas</td><td>Tabla 1 en pulgadas: 24.5 ± 4.6; 17–39</td><td><span class="badge b-green">Reconciliado (inferencia)</span></td></tr>
         </tbody>
       </table>
       <div class="grid-2">
@@ -375,14 +391,25 @@
     <div class="card">
       <h2>Hallazgos cualitativos del resumen (con caveats)</h2>
       <ul class="clean">
-        <li>Las concentraciones de REE <strong>aumentan con la profundidad y con la elevación</strong>. Caveat: “profundidad” es solo superficie vs. subsuperficie somera (≤30 cm).</li>
+        <li>Las concentraciones de REE <strong>aumentan con la profundidad y, de forma moderada, con la elevación</strong> (r ≈ 0.34, sin los sitios perturbados). Caveat: “profundidad” es solo superficie vs. subsuperficie somera (≈43–99 cm según la Tabla 1); la subsuperficie es ≈100 mg/kg mayor que la superficie, con variación según la elevación.</li>
         <li>Predominan las <strong>tierras raras ligeras (LREE)</strong>.</li>
         <li>Correlación entre concentraciones de REE y desarrollo morfológico del suelo; las zonas de mayor altitud están enriquecidas por meteorización progresiva.</li>
-        <li>Relación fuerte con latitud y elevación.</li>
+        <li>Latitud y elevación están fuertemente correlacionadas entre sí (r = 0.96). La correlación de ΣREE con la elevación (r = 0.34) y con la latitud (r = 0.36) es <strong>moderada</strong>, y solo al excluir Aceitillar y Las Mercedes (p. 11).</li>
         <li>pXRF dio estimaciones predictivas de ΣREE; el sensor de color NixPro2 resultó «similarly accurate» en sentido predictivo. Caveat: ver tabla RMSE promedio vs. optimizado.</li>
         <li>La utilidad práctica exige <strong>calibración robusta y específica del sitio</strong>.</li>
         <li>Se recomienda investigación futura sobre especiación, extractabilidad ambientalmente sostenible y viabilidad económica potencial.</li>
       </ul>
+    </div>
+    <div class="card">
+      <h2>Recuperabilidad y perturbación según el artículo base</h2>
+      <ul class="clean">
+        <li><strong>Extractabilidad:</strong> en los sitios de mayor elevación y pH &lt; 6 los REE estarían como cationes (esfera externa), esperablemente extraíbles con solventes poco agresivos. En sitios más bajos habría mezcla de complejos de esfera externa e interna, que exigirían extractantes más agresivos (p. 17).</li>
+        <li><strong>Excepción relevante:</strong> si los REE liberados forman complejos estables con oxihidróxidos de Fe de la bauxita, su remoción económica podría verse frustrada. Los autores condicionan sus conclusiones a que esa complejación secundaria sea limitada (pp. 17 y 19); el estudio no la cuantifica.</li>
+        <li><strong>Hipótesis de la «clay lens»:</strong> una lente arcillosa enriquecida bajo el alcance de las herramientas manuales podría explicar los valores de Aceitillar, donde las mayores concentraciones aparecen con ≈3–6 m de material removido. En Las Mercedes se removieron ≈18 m, posiblemente por debajo de la lente; una muestra sobre la parte más profunda del pozo (≈25 m) alcanzó ≈1,000 mg/kg en algunas réplicas (p. 17). Es hipótesis; requiere perforación.</li>
+        <li><strong>Alcance de la calibración:</strong> los modelos con sensores solo aplican a bauxita relativamente homogénea; con calcita harían falta modelos nuevos (p. 20).</li>
+        <li><strong>Subsuperficie:</strong> es ≈100 mg/kg mayor que la superficie, con variaciones según la elevación (p. 11).</li>
+      </ul>
+      <div class="callout warn"><strong>Lectura.</strong> Estos puntos acotan la recuperabilidad, no la demuestran: no hay ensayos metalúrgicos, XRD, SEM ni especiación cuantitativa.</div>
     </div>
   </section>
 
@@ -436,7 +463,7 @@
     </div>
     <div class="card">
       <h2>Tabla 1 completa — Muestras por grupo (extracto de pp. 5–6)</h2>
-      <p>Se reproduce la Tabla 1 del artículo para trazabilidad. La columna “Prof.” corresponde a “Average depth” tal como aparece en la fuente; su unidad está marcada como “(m)” en el artículo, pero los valores (43.18–99.06) son incompatibles con el límite de 30 cm declarado en métodos y con un posthole digger, por lo que probablemente son centímetros mal etiquetados. Se conserva el valor original para no alterar la fuente.</p>
+      <p>Se reproduce la Tabla 1 del artículo para trazabilidad. La columna “Prof.” corresponde a “Average depth” tal como aparece en la fuente; su unidad está marcada como “(m)” en el artículo, pero los valores (43.18–99.06) son centímetros (equivalen a 17–39 pulgadas, ver reconciliación en la sección Evidencia REE). Se conserva el valor original para no alterar la fuente.</p>
       <details class="table-details">
         <summary>Mostrar / ocultar Tabla 1 (76 filas)</summary>
         <table>
@@ -453,7 +480,7 @@
       <h2>Mapa de proximidad geográfica y nodos de referencia</h2>
       <p>Este segundo mapa responde a una limitación del mapa de REE: los puntos de muestreo no demuestran la conectividad física con la Carretera Internacional ni con la PPD. Se muestran los sitios de muestreo con coordenadas documentadas, dos localidades de referencia (Pedernales y Puerto Escondido) y las distancias en línea recta desde cada sitio documentado a cada localidad.</p>
       <div id="map2"></div>
-      <div class="chart-note">Mapa base por defecto: OpenTopoMap (relieve). Las distancias son en línea recta (haversine), no distancias por carretera. La PPD y la Carretera Internacional <strong>no están representadas como alineamientos</strong>: no se dispone de su trazado oficial en este documento.</div>
+      <div class="chart-note">Mapa base por defecto: OpenTopoMap (relieve). Las distancias son en línea recta (haversine), no distancias por carretera. Se añadieron tres <strong>trazos suministrados (KMZ)</strong> —R-01, R-02 y Puerto Escondido → Los Arroyos— con su longitud a lo largo del trazo. <strong>No están identificados</strong> como la Carretera Internacional ni como la PPD, y no se ha verificado que sean vías existentes; el trazado oficial de ambas sigue sin representarse.</div>
       <div class="callout danger"><strong>No confundir.</strong> Una línea recta entre un sitio y una localidad no demuestra accesibilidad operacional. La accesibilidad real depende de la red vial existente, pendientes, radios de curva, capacidad estructural, restricciones ambientales y legales.</div>
     </div>
     <div class="card">
@@ -464,6 +491,19 @@
         <caption>Distancias haversine calculadas en el navegador. Coordenadas de referencia: Pedernales (18.0382°N, 71.7438°O) y Puerto Escondido (UTM 19N E 228,295.57 / N 2,027,512.28; elev. 395.00 m). Son distancias en línea recta, no por carretera.</caption>
       </table>
       <div class="callout warn"><strong>Qué falta para validar la hipótesis logística.</strong> 1) Conectividad física: qué sectores tienen acceso efectivo y por qué caminos. 2) Viabilidad operacional: vehículos, pendientes, radios, ancho, pavimento. 3) Capacidad estructural: pavimentos, puentes, alcantarillas. 4) Competitividad logística: comparación con rutas alternativas. 5) Compatibilidad ambiental y legal: restricciones territoriales.</div>
+    </div>
+    <div class="card">
+      <h2>Trazos de ruta y distancias (KMZ)</h2>
+      <table>
+        <thead><tr><th>Trazo</th><th>Tramo</th><th class="num">Longitud del trazo (km)</th><th class="num">Línea recta (km)</th><th class="num">Sinuosidad</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge b-red">R-01</span></td><td>Aceitillar → Los Arroyos</td><td class="num">77.2</td><td class="num">24.2</td><td class="num">3.2×</td></tr>
+          <tr><td><span class="badge b-amber">R-02</span></td><td>Aceitillar → Los Arroyos (alterna)</td><td class="num">56.1</td><td class="num">24.2</td><td class="num">2.3×</td></tr>
+          <tr><td><span class="badge b-violet">R-03</span></td><td>Puerto Escondido → Los Arroyos</td><td class="num">45.6</td><td class="num">21.3</td><td class="num">2.1×</td></tr>
+        </tbody>
+        <caption>Longitudes calculadas sobre los vértices del KMZ (haversine); coinciden con las etiquetas del archivo (77, 56 y 45.6 km). Los trazos se simplificaron ±12 m para el mapa. La sinuosidad es longitud del trazo ÷ distancia en línea recta entre extremos. Distancias planimétricas: no incluyen pendiente, y la elevación del KMZ es 0.</caption>
+      </table>
+      <div class="callout warn"><strong>Alcance.</strong> Los trazos son un insumo geoespacial, no una evaluación vial. No demuestran que sean carreteras transitables, su estado, su jurisdicción ni su capacidad. R-01 y R-02 unen los mismos extremos por caminos distintos, por lo que su diferencia (21 km) debe contrastarse con pendientes, estado y costo generalizado de transporte, no solo con kilómetros. El KMZ también contiene elementos de la presa Las Damas (embalse, casa de máquinas, canales) que no se incluyeron en el mapa por no ser rutas viales.</div>
     </div>
     <div class="card">
       <h2>Referencias de localidades usadas en el mapa</h2>
@@ -535,16 +575,16 @@
         <li><strong>ML</strong>: SVM, Extra Trees, Random Forest, XGBoost, KNN; GridSearchCV; selección inicial con 3-fold CV solo sobre pXRF; ET elegido por experiencia previa.</li>
         <li><strong>Espectroscopía vis-NIR</strong> preliminar (ASD FieldSpec 4).</li>
         <li><strong>pH, CE, Eh</strong> con equipo Hach.</li>
-        <li><strong>Muestreo</strong>: superficie y subsuperficie somera (métodos: ≤30 cm), compuesto de cuatro hoyos por depósito.</li>
+        <li><strong>Muestreo</strong>: superficie y subsuperficie somera (métodos: ≤30 cm; ver reconciliación de profundidad), compuesto de cuatro hoyos por depósito.</li>
       </ul>
     </div>
     <div class="card">
       <h2>Hallazgos cualitativos del resumen</h2>
       <ul class="clean">
-        <li>Las concentraciones de REE <strong>aumentan con la profundidad y con la elevación</strong>.</li>
+        <li>Las concentraciones de REE <strong>aumentan con la profundidad y, de forma moderada, con la elevación</strong> (r ≈ 0.34, sin los sitios perturbados).</li>
         <li>Predominan las <strong>tierras raras ligeras (LREE)</strong>.</li>
         <li>Correlación entre concentraciones de REE y desarrollo morfológico del suelo; las zonas de mayor altitud están enriquecidas por meteorización progresiva.</li>
-        <li>Relación fuerte con latitud y elevación.</li>
+        <li>Latitud y elevación están fuertemente correlacionadas entre sí (r = 0.96). La correlación de ΣREE con la elevación (r = 0.34) y con la latitud (r = 0.36) es <strong>moderada</strong>, y solo al excluir Aceitillar y Las Mercedes (p. 11).</li>
         <li>pXRF dio estimaciones predictivas de ΣREE; <strong>el sensor de color NixPro2 resultó «similarly accurate» en sentido predictivo</strong>, lo cual sorprendió a los autores.</li>
         <li>La utilidad práctica exige <strong>calibración robusta y específica del sitio</strong>.</li>
         <li>Se recomienda investigación futura sobre especiación, extractabilidad ambientalmente sostenible y viabilidad económica potencial.</li>
@@ -561,7 +601,7 @@
         <div>
           <h3>Limitaciones del muestreo</h3>
           <ul class="clean">
-            <li><strong>Profundidad:</strong> métodos ≤30 cm; Tabla 1 lista 43.18–99.06 con unidad “(m)” ambigua; 24.5 ± 4.7 cm (rango 17–39 cm) reportado en el texto completo, pendiente de reconciliar con Tabla 1.</li>
+            <li><strong>Profundidad:</strong> la subsuperficie se muestreó a ≈43–99 cm (Tabla 1 en cm; 17–39 in); el “≤30 cm” de métodos no cuadra con los datos. Sigue siendo muestreo somero con pala posthole.</li>
             <li><strong>Capa arcillosa densa:</strong> limitó la excavación; impide acceder a horizontes profundos.</li>
             <li><strong>Muestreo purposivo, no aleatorio:</strong> selección por diferencias visibles, árboles frutales, cultivos y posición de paisaje; sin baseline calcáreo.</li>
             <li><strong>Sitios disturbados:</strong> Las Mercedes con disturbio minero documentado (hasta 18.3 m extraídos); Aceitillar con minería previa reportada sin confirmación de remoción de bauxita; disturbio agrícola en el resto.</li>
@@ -579,7 +619,7 @@
             <li><strong>n efectivo pXRF:</strong> 749 escaneos ÷ 10 réplicas ≈ 75 medianas; 41 componentes → riesgo de sobreajuste. Verificar en GitHub.</li>
             <li><strong>Validación:</strong> 500 particiones 70/30 estratificadas por ΣREE; no es validación espacial ni leave-one-deposit-out. Selección inicial 3-fold CV solo en pXRF; ET por experiencia previa.</li>
             <li><strong>RMSE optimizado ≠ rendimiento esperado:</strong> bulk 389.9 promedio vs 40.5 optimizado; pXRF 416.1 vs 106.8; NixPro2 306.6 vs 76.9.</li>
-            <li><strong>Aceitillar excluido de calibración</strong> por valores extremos (verificar página).</li>
+            <li><strong>Aceitillar excluido de calibración</strong> por ser valor atípico extremo (p. 14).</li>
             <li><strong>NixPro2:</strong> predictor estadístico, no analítico; no mide REE directamente.</li>
             <li><strong>Mineralogía/especiación:</strong> no hay XRD, SEM ni EPMA en este estudio; especiación y recuperabilidad son trabajo futuro.</li>
             <li><strong>GPS:</strong> datum y precisión no documentados.</li>
@@ -594,8 +634,8 @@
         <thead><tr><th>Ubicación</th><th>Inconsistencia</th><th>Tratamiento en esta página</th></tr></thead>
         <tbody>
           <tr><td>p. 2, definición REE</td><td>«15 lanthanides (57–71) and Sc, Y, and La (21, 39, 57)»: La duplicado</td><td>Se corrige a 15 lantánidos + Sc + Y; se señala el error de la fuente</td></tr>
-          <tr><td>Tabla 1, “Average depth (m)”</td><td>Valores 43.18–99.06; unidad “(m)” incompatible con posthole digger y con ≤30 cm de métodos</td><td>Se conserva el valor fuente con nota de probable error de unidad (cm)</td></tr>
-          <tr><td>Profundidad de subsuperficie</td><td>Métodos: ≤30 cm; Tabla 1: 43.18–99.06; texto completo: 24.5 ± 4.7 cm (17–39)</td><td>Se marcan las tres cifras y se pide reconciliación en GitHub</td></tr>
+          <tr><td>Tabla 1, “Average depth (m)”</td><td>Valores 43.18–99.06; unidad “(m)” incompatible con posthole digger y con ≤30 cm de métodos</td><td>Se conserva el valor fuente; reconciliado como cm (equivale a pulgadas enteras y cuartos)</td></tr>
+          <tr><td>Profundidad de subsuperficie</td><td>Métodos: ≤30 cm; Tabla 1: 43.18–99.06 (rotulado m); texto: 24.5 ± 4.7 cm (17–39)</td><td>Reconciliado: Tabla 1 en cm; cifra de resultados en pulgadas; “≤30 cm” de métodos inconsistente</td></tr>
           <tr><td>Tabla 1 vs Fig. 2</td><td>Tabla 1: 10 grupos sin Aceitillar; Fig. 2: 10 grupos con Aceitillar y sin Altagracia</td><td>Se tabulan ambos y la unión (11); Aceitillar sin coordenadas en Tabla 1</td></tr>
           <tr><td>pXRF “749 samples”</td><td>10 réplicas por muestra → n efectivo ≈75 medianas</td><td>Se explicita n efectivo y riesgo de sobreajuste</td></tr>
           <tr><td>Financiamiento</td><td>Formal: “no specific funding”; agradecimientos: Embassy Science Fellowship</td><td>Se documenta ambos</td></tr>
@@ -616,6 +656,19 @@
       <div class="stage-row"><div class="n">9</div><div class="name">Factibilidad y reservas</div><span class="badge b-red">No demostradas</span></div>
       <div class="stage-row"><div class="n">10</div><div class="name">Explotación comercial</div><span class="badge b-red">No demostrada</span></div>
       <div class="chart-note">Escala construida a partir de la evidencia examinada. No es una certificación de reservas ni una clasificación JORC/NI 43-101.</div>
+    </div>
+    <div class="card">
+      <h2>Matriz de madurez por dimensión (v2.6)</h2>
+      <table>
+        <thead><tr><th>Dimensión</th><th>Estado</th><th>Base</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Geológica</strong></td><td><span class="badge b-green">Mineralización documentada</span></td><td>Chappell 2025; Domínguez-Carretero 2026; Villanova-de-Benavent 2023. Sin recursos estimados.</td></tr>
+          <tr><td><strong>Metalúrgica</strong></td><td><span class="badge b-red">No ensayada</span></td><td>Sin recuperación, reactivos ni especiación cuantitativa publicada para valorización conjunta.</td></tr>
+          <tr><td><strong>Ambiental</strong></td><td><span class="badge b-red">No evaluada</span></td><td>Sin EIA ni superposición con áreas protegidas; Th/U por medir.</td></tr>
+          <tr><td><strong>Comercial</strong></td><td><span class="badge b-red">No demostrada</span></td><td>El ≈20 % de ingresos adicionales es una estimación potencial de los autores.</td></tr>
+          <tr><td><strong>Logística</strong></td><td><span class="badge b-blue">Hipótesis</span></td><td>Sin conectividad, capacidad vial ni costos demostrados.</td></tr>
+        </tbody>
+      </table>
     </div>
     <div class="card">
       <h2>Qué falta para pasar de exploración a estimación de recursos</h2>
@@ -816,9 +869,9 @@
           <tr><td><strong>Modelo geoespacial integrado (SIG)</strong></td><td>Integrar puntos de muestreo, polígonos de mineralización confirmada, áreas de exploración, concesiones y derechos mineros, Reserva Fiscal Minera Ávila (verificar delimitación oficial), Carretera Internacional, PPD, red vial secundaria, Puerto Escondido, centros poblados, puertos, áreas protegidas, MDT, hidrografía, pendientes y restricciones topográficas.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Análisis de accesibilidad</strong></td><td>Determinar distancias, pendientes, tiempos de recorrido, condiciones de acceso, restricciones geométricas, necesidad de caminos secundarios y puntos críticos. Estudiar rutas alternativas para comparar costos y condiciones operacionales.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Evaluación de capacidad vial</strong></td><td>Evaluar Carretera Internacional y PPD como componentes de una posible red de transporte industrial. Identificar tramos que podrían requerir rehabilitación, reforzamiento, mejoramiento geométrico, ampliación, obras de drenaje, rehabilitación de puentes y medidas de seguridad.</td><td><span class="badge b-red">Alta</span></td></tr>
-          <tr><td><strong>Precisiones analíticas</strong></td><td>Incorporar advertencia EPA 3051; distinguir NixPro2 de ICP-OES; documentar validación espacial pendiente; reconciliar profundidad con GitHub.</td><td><span class="badge b-red">Alta</span></td></tr>
+          <tr><td><strong>Precisiones analíticas</strong></td><td>Incorporar advertencia EPA 3051; distinguir NixPro2 de ICP-OES; documentar validación espacial pendiente; profundidad ya reconciliada (v2.8); contrastar con los autores o el repositorio.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Modelo SIG de tres escenarios</strong></td><td>Mapa 1: potencial geológico; Mapa 2: conectividad logística; Mapa 3: restricciones ambientales. Mismo sistema de referencia y simbología coherente.</td><td><span class="badge b-red">Alta</span></td></tr>
-          <tr><td><strong>Reproducibilidad</strong></td><td>Descargar el repositorio GitHub; verificar n efectivo pXRF; reconciliar Tabla 1 (unidad de profundidad); verificar exclusión de Aceitillar; reconstruir tabla RMSE promedio/optimizado.</td><td><span class="badge b-red">Alta</span></td></tr>
+          <tr><td><strong>Reproducibilidad</strong></td><td>Descargar el repositorio GitHub; verificar n efectivo pXRF; confirmar la unidad de profundidad con los autores (Tabla 1 en cm; texto en pulgadas); exclusión de Aceitillar y tabla RMSE ya verificadas contra el PDF.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Validación externa de modelos</strong></td><td>LODO, validación por bloques espaciales, muestras nuevas, intervalos de incertidumbre.</td><td><span class="badge b-red">Alta</span></td></tr>
           <tr><td><strong>Seguimiento de investigación minera</strong></td><td>Nuevas campañas de muestreo, resultados de perforaciones, publicación de estimaciones de recursos, identificación de operadores, solicitudes de concesión, estudios metalúrgicos, evaluaciones ambientales y proyectos de inversión.</td><td><span class="badge b-amber">Media</span></td></tr>
           <tr><td><strong>Seguimiento institucional</strong></td><td>Verificar anuncios oficiales sobre cooperación minera RD–EE.UU., participación de organismos estadounidenses, nuevos programas de exploración, inversiones industriales, plantas de procesamiento, infraestructura logística y proyectos de exportación.</td><td><span class="badge b-amber">Media</span></td></tr>
@@ -831,7 +884,7 @@
       <table>
         <thead><tr><th>Prioridad</th><th>Contenido</th></tr></thead>
         <tbody>
-          <tr><td><span class="badge b-red">P1 · Ciencia</span></td><td>Precisar digestión EPA 3051; reconciliar profundidad; corregir definición REE; documentar n efectivo y validación; validar GitHub.</td></tr>
+          <tr><td><span class="badge b-red">P1 · Ciencia</span></td><td>Precisar digestión EPA 3051; reconciliar profundidad; corregir definición REE; documentar n efectivo y validación; confirmar con los autores la unidad de profundidad.</td></tr>
           <tr><td><span class="badge b-red">P2 · Cartografía</span></td><td>Mapa específico del corredor; rutas y accesos secundarios; pendientes y distancias; separar puntos de muestras de áreas mineralizadas; datum y precisión GPS.</td></tr>
           <tr><td><span class="badge b-amber">P3 · Infraestructura</span></td><td>Matriz de capacidad vial; análisis de puentes; evaluación de pavimentos; comparación de rutas logísticas; ESAL y cargas por eje.</td></tr>
           <tr><td><span class="badge b-amber">P4 · Estratégico</span></td><td>Madurez del proyecto minero; cadena de valor industrial; escenarios de procesamiento; seguimiento institucional.</td></tr>
@@ -927,6 +980,7 @@
       <ol class="clean">
         <li>Villanova-de-Benavent et al. (2023). REE ultra-rich karst bauxite deposits in the Pedernales Peninsula, Dominican Republic: Mineralogy of REE phosphates and carbonates. <em>Ore Geology Reviews</em> 157: 105422. doi:10.1016/j.oregeorev.2023.105422</li>
         <li>Torró et al. (2017). Investigación geológica y mineralógica del depósito de bauxita de Las Mercedes, República Dominicana. <em>Ore Geology Reviews</em> 89: 114–131. [Verificar volumen, páginas y DOI en la fuente primaria]</li>
+        <li>Domínguez-Carretero D., Aiglsperger T., Villanova-de-Benavent C., Torró L., et al. (2026). Rare Earth Element and Yttrium (REY) Hyper-Enriched Karst Bauxites of the Mercedes-Aceitillar Mining District, Sierra de Bahoruco, SW Dominican Republic. <em>Economic Geology</em> 121(3): 603–624. doi:10.5382/econgeo.5214</li>
         <li>Goldich (1947). Investigación sobre suelos lateríticos aluminosos de la Sierra de Bahoruco. [Referencia incompleta: completar volumen y páginas]</li>
         <li>Grant et al. (2005). Estudio comparativo de depósitos de bauxita de República Dominicana, Jamaica y Surinam. [Referencia incompleta: completar]</li>
         <li>LeBlanc et al. (referencia citada en Chappell et al. para clima de RD). [Referencia incompleta: completar]</li>
@@ -937,11 +991,11 @@
         <thead><tr><th>Dato</th><th>Fuente</th><th>Nivel de evidencia</th></tr></thead>
         <tbody>
           <tr><td>Medianas superficiales (2,258 / 1,325 / 630 mg/kg)</td><td>Chappell 2025 (texto completo)</td><td><span class="badge b-green">Publicado</span></td></tr>
-          <tr><td>Tabla RMSE promedio/optimizado</td><td>Chappell 2025 (texto completo)</td><td><span class="badge b-amber">Verificar página exacta</span></td></tr>
-          <tr><td>Exclusión de Aceitillar de calibración</td><td>Chappell 2025 (texto completo)</td><td><span class="badge b-amber">Verificar página exacta</span></td></tr>
-          <tr><td>Profundidad 24.5 ± 4.7 cm</td><td>Chappell 2025 (texto completo)</td><td><span class="badge b-amber">No reconciliable con Tabla 1</span></td></tr>
+          <tr><td>Tabla RMSE promedio/optimizado</td><td>Chappell 2025, Tabla 3, p. 15</td><td><span class="badge b-green">Verificado</span></td></tr>
+          <tr><td>Exclusión de Aceitillar de calibración</td><td>Chappell 2025, p. 14</td><td><span class="badge b-green">Verificado</span></td></tr>
+          <tr><td>Profundidad 24.5 ± 4.7 (rango 17–39)</td><td>Chappell 2025, p. 10</td><td><span class="badge b-green">Reconciliado: pulgadas</span></td></tr>
           <tr><td>Coordenadas UTM de Puerto Escondido</td><td>Dato suministrado</td><td><span class="badge b-green">Suministrado</span></td></tr>
-          <tr><td>Coordenadas UTM de Aceitillar</td><td>Fuente no especificada</td><td><span class="badge b-amber">Verificar</span></td></tr>
+          <tr><td>Coordenadas UTM de Aceitillar</td><td>Fuente no especificada en Chappell 2025; coincide con el punto de Aceitillar del KMZ suministrado (≈18.1296°N, 71.5541°O)</td><td><span class="badge b-amber">Consistente con KMZ; fuente primaria pendiente</span></td></tr>
           <tr><td>Coordenadas de los 10 grupos de Tabla 1</td><td>Chappell 2025, Tabla 1</td><td><span class="badge b-green">Publicado</span></td></tr>
           <tr><td>Datum y precisión GPS</td><td>No documentado en Chappell 2025</td><td><span class="badge b-red">Ausente</span></td></tr>
         </tbody>
@@ -953,7 +1007,7 @@
 </div>
 
 <footer>
-  Informe técnico-estratégico · Versión 2.5 · 2026 · Documento preliminar, no vinculante
+  Informe técnico-estratégico · Versión 2.8 · 2026 · Documento preliminar, no vinculante
 </footer>
 <script>
 (function(){
@@ -1397,7 +1451,27 @@
     const gridLayer = L.layerGroup().addTo(map);
     const tabla1SamplesLayer = L.layerGroup().addTo(map);
 
+    const ROUTES_KMZ = [{"id":"R-01","name":"R-01 \u00b7 Aceitillar \u2192 Los Arroyos","km":77.2,"color":"#c0392b","pts":[[18.12959,-71.55409],[18.12856,-71.55544],[18.12773,-71.55772],[18.1266,-71.55974],[18.12646,-71.56021],[18.12656,-71.5612],[18.12611,-71.56318],[18.125,-71.56469],[18.12229,-71.56737],[18.12091,-71.57001],[18.1206,-71.57104],[18.12247,-71.59011],[18.12175,-71.59523],[18.12101,-71.59669],[18.12119,-71.59748],[18.12214,-71.59843],[18.12218,-71.59938],[18.12195,-71.60004],[18.12078,-71.60171],[18.12031,-71.60422],[18.12072,-71.60893],[18.12054,-71.6105],[18.12076,-71.61161],[18.12033,-71.61446],[18.12062,-71.61517],[18.12202,-71.61635],[18.12177,-71.61786],[18.12144,-71.61807],[18.12081,-71.61794],[18.1195,-71.61692],[18.11674,-71.61595],[18.11522,-71.61429],[18.11411,-71.61418],[18.11223,-71.61141],[18.11154,-71.6114],[18.11136,-71.61167],[18.1114,-71.61211],[18.11227,-71.61286],[18.11248,-71.61336],[18.11321,-71.61795],[18.11333,-71.61974],[18.11259,-71.62117],[18.11222,-71.62137],[18.11022,-71.6211],[18.10924,-71.62028],[18.1077,-71.61984],[18.10722,-71.61981],[18.10688,-71.62002],[18.10682,-71.62047],[18.10768,-71.6228],[18.10761,-71.6234],[18.1073,-71.62364],[18.10691,-71.62362],[18.10634,-71.62285],[18.10595,-71.62264],[18.10515,-71.62297],[18.10487,-71.62334],[18.10498,-71.62482],[18.10655,-71.62833],[18.10577,-71.62936],[18.10574,-71.63062],[18.10499,-71.63296],[18.10135,-71.63629],[18.09228,-71.64311],[18.09102,-71.64492],[18.0904,-71.64547],[18.08726,-71.64702],[18.07917,-71.653],[18.0774,-71.65389],[18.07571,-71.65412],[18.07436,-71.65371],[18.07281,-71.65227],[18.07189,-71.65086],[18.07039,-71.64958],[18.06921,-71.64884],[18.06844,-71.64754],[18.06556,-71.64436],[18.0624,-71.64171],[18.06082,-71.6397],[18.05933,-71.63862],[18.0579,-71.63854],[18.05604,-71.63802],[18.05425,-71.63863],[18.0505,-71.63787],[18.04318,-71.64037],[18.03664,-71.64301],[18.0324,-71.64609],[18.02936,-71.64767],[18.00007,-71.64635],[17.99865,-71.64671],[17.99129,-71.64996],[17.97502,-71.65084],[17.97647,-71.65112],[17.97735,-71.6515],[17.98057,-71.65437],[17.98096,-71.65454],[17.98309,-71.65751],[18.0095,-71.69185],[18.02684,-71.70649],[18.02724,-71.70752],[18.03409,-71.74212],[18.03665,-71.74192],[18.03865,-71.74134],[18.04116,-71.74104],[18.04186,-71.74422],[18.04727,-71.74289],[18.05103,-71.74341],[18.0536,-71.74178],[18.06812,-71.73823],[18.0693,-71.73768],[18.07303,-71.73497],[18.07355,-71.73478],[18.08339,-71.73425],[18.08593,-71.73511],[18.08749,-71.73528],[18.0887,-71.73519],[18.09062,-71.73434],[18.09084,-71.73367],[18.09074,-71.73351],[18.09026,-71.73351],[18.09037,-71.73317],[18.09202,-71.73125],[18.09321,-71.73054],[18.09432,-71.72942],[18.09503,-71.729],[18.09543,-71.72821],[18.09603,-71.72765],[18.09626,-71.72708],[18.09818,-71.72684],[18.09984,-71.72539],[18.10598,-71.7227],[18.10866,-71.72248],[18.10889,-71.72232],[18.10931,-71.72144],[18.11066,-71.72077],[18.11412,-71.72299],[18.11696,-71.72291],[18.11775,-71.72322],[18.1192,-71.72427],[18.12062,-71.72427],[18.12222,-71.72494],[18.12295,-71.72455],[18.12396,-71.72471],[18.12421,-71.72586],[18.12506,-71.72684],[18.12524,-71.72764],[18.12563,-71.72802],[18.12533,-71.72903],[18.12483,-71.72945],[18.12497,-71.72857],[18.12442,-71.7286],[18.12377,-71.72776],[18.12358,-71.72773],[18.1232,-71.72813],[18.12341,-71.72878],[18.12184,-71.72871],[18.12056,-71.72958],[18.1204,-71.72987],[18.12052,-71.73014],[18.12117,-71.73051],[18.12405,-71.73111],[18.1263,-71.73284],[18.12696,-71.73311],[18.12777,-71.73327],[18.12831,-71.73307],[18.13085,-71.73359],[18.13138,-71.73389],[18.13315,-71.73577],[18.13413,-71.73558],[18.1346,-71.73482],[18.13533,-71.7341],[18.13948,-71.732],[18.14244,-71.73177],[18.14365,-71.73118],[18.14528,-71.73069],[18.14639,-71.7306],[18.14712,-71.73082],[18.14712,-71.73206],[18.14874,-71.73297],[18.14909,-71.73384],[18.14803,-71.73515],[18.14801,-71.73552],[18.14851,-71.73588],[18.14911,-71.7355],[18.1494,-71.73573],[18.14949,-71.73611],[18.15024,-71.73692],[18.1505,-71.73767],[18.15044,-71.7379],[18.14923,-71.73843],[18.14913,-71.7392],[18.14953,-71.73986],[18.14957,-71.74093],[18.14939,-71.74116],[18.14874,-71.74126],[18.14848,-71.74187],[18.14851,-71.74295],[18.14965,-71.74464],[18.14939,-71.7452],[18.14957,-71.74617],[18.14916,-71.74655],[18.14959,-71.74697],[18.14981,-71.74758],[18.15024,-71.74787],[18.1511,-71.74806],[18.15346,-71.74729],[18.15374,-71.74741],[18.15344,-71.7478],[18.15081,-71.74934],[18.15022,-71.75017],[18.14922,-71.75282],[18.14881,-71.75318],[18.14922,-71.75371],[18.15017,-71.75343],[18.15141,-71.75388],[18.152,-71.75433],[18.1533,-71.75419],[18.15298,-71.7556],[18.15311,-71.75688],[18.1533,-71.75742],[18.15428,-71.75804],[18.15404,-71.75846],[18.15364,-71.75819],[18.15331,-71.75852],[18.15324,-71.75962],[18.15364,-71.76056],[18.15407,-71.76089],[18.15501,-71.7608],[18.15613,-71.76127],[18.15695,-71.76136],[18.15758,-71.76206],[18.15788,-71.76287],[18.15937,-71.76363],[18.16183,-71.76385],[18.16253,-71.76326],[18.16337,-71.76322],[18.16454,-71.7622],[18.16532,-71.76205],[18.16572,-71.76224],[18.16662,-71.76337],[18.16794,-71.76318],[18.1682,-71.76369],[18.16817,-71.76558],[18.16842,-71.76577],[18.16931,-71.76531],[18.16944,-71.76551],[18.16894,-71.76629],[18.16937,-71.7671],[18.16943,-71.76767],[18.16968,-71.76783],[18.16998,-71.7677],[18.16988,-71.76852],[18.17098,-71.76884],[18.17193,-71.77097],[18.17587,-71.77301],[18.17737,-71.77342],[18.17844,-71.77328],[18.17952,-71.77455],[18.18011,-71.77459],[18.18052,-71.7749],[18.18099,-71.77447],[18.18174,-71.77451],[18.18243,-71.77405],[18.18384,-71.77516],[18.18464,-71.77543],[18.18519,-71.7754],[18.18637,-71.77486],[18.18681,-71.77445],[18.18661,-71.77383],[18.18681,-71.77287],[18.18707,-71.77286],[18.18759,-71.77337],[18.18828,-71.77337],[18.18868,-71.77275],[18.18849,-71.77219],[18.18888,-71.77178],[18.19012,-71.77131],[18.19092,-71.77037],[18.19167,-71.77022],[18.19318,-71.7682],[18.19492,-71.76685],[18.19576,-71.76569],[18.19617,-71.76556],[18.19678,-71.76599],[18.19711,-71.76579],[18.19728,-71.76509],[18.19792,-71.76496],[18.19802,-71.76453],[18.19752,-71.76378],[18.1975,-71.76348],[18.19817,-71.76383],[18.19858,-71.76384],[18.19995,-71.76263],[18.20067,-71.76173],[18.20303,-71.75974],[18.20342,-71.76008],[18.20336,-71.7608],[18.20299,-71.76158],[18.20312,-71.76303],[18.20415,-71.76369],[18.20554,-71.76349],[18.20588,-71.76445],[18.20657,-71.76525],[18.20717,-71.76287],[18.20654,-71.76138],[18.20695,-71.76053],[18.2075,-71.76004],[18.20762,-71.75921],[18.20807,-71.75969],[18.20888,-71.75973],[18.20986,-71.76032],[18.21064,-71.75913],[18.21081,-71.757],[18.21184,-71.75722],[18.21248,-71.75786],[18.21294,-71.75779],[18.2137,-71.75811],[18.21412,-71.75807],[18.21425,-71.75782],[18.21411,-71.75675],[18.21435,-71.75604],[18.21482,-71.75611],[18.2154,-71.7565],[18.21668,-71.7566],[18.21662,-71.75591],[18.21716,-71.75545],[18.21735,-71.7548],[18.21764,-71.75463],[18.2185,-71.75483],[18.21933,-71.75587],[18.22059,-71.75641],[18.22092,-71.75692],[18.22116,-71.75693],[18.22252,-71.756],[18.22329,-71.75495],[18.22386,-71.7536],[18.22519,-71.75272],[18.22529,-71.75247],[18.22491,-71.75156],[18.22498,-71.75132],[18.22616,-71.75074],[18.2268,-71.75015],[18.22874,-71.74973],[18.23025,-71.75003],[18.23039,-71.75037],[18.23021,-71.7511],[18.23025,-71.7519],[18.2319,-71.75345],[18.23253,-71.75483],[18.23262,-71.75558],[18.23312,-71.7555],[18.23397,-71.75481],[18.23477,-71.75468],[18.23596,-71.75307],[18.23633,-71.75199],[18.23656,-71.7521],[18.23696,-71.75319],[18.23801,-71.75317]],"straight":24.2},{"id":"R-02","name":"R-02 \u00b7 Aceitillar \u2192 Los Arroyos (alterna)","km":56.1,"color":"#e67e22","pts":[[18.12959,-71.55409],[18.12856,-71.55544],[18.12773,-71.55772],[18.1266,-71.55974],[18.12646,-71.56021],[18.12656,-71.5612],[18.12611,-71.56318],[18.125,-71.56469],[18.12229,-71.56737],[18.12091,-71.57001],[18.1206,-71.57104],[18.12247,-71.59011],[18.12175,-71.59523],[18.12101,-71.59669],[18.12119,-71.59748],[18.12214,-71.59843],[18.12218,-71.59938],[18.12195,-71.60004],[18.12078,-71.60171],[18.12031,-71.60422],[18.12072,-71.60893],[18.12054,-71.6105],[18.12076,-71.61161],[18.12033,-71.61446],[18.12062,-71.61517],[18.12202,-71.61635],[18.12177,-71.61786],[18.12144,-71.61807],[18.12081,-71.61794],[18.1195,-71.61692],[18.11674,-71.61595],[18.11522,-71.61429],[18.11411,-71.61418],[18.11223,-71.61141],[18.11154,-71.6114],[18.11136,-71.61167],[18.1114,-71.61211],[18.11227,-71.61286],[18.11248,-71.61336],[18.11321,-71.61795],[18.11333,-71.61974],[18.11259,-71.62117],[18.11222,-71.62137],[18.11022,-71.6211],[18.10924,-71.62028],[18.1077,-71.61984],[18.10722,-71.61981],[18.10688,-71.62002],[18.10682,-71.62047],[18.10768,-71.6228],[18.10761,-71.6234],[18.1073,-71.62364],[18.10691,-71.62362],[18.10634,-71.62285],[18.10595,-71.62264],[18.10515,-71.62297],[18.10487,-71.62334],[18.10498,-71.62482],[18.10655,-71.62833],[18.10577,-71.62936],[18.10574,-71.63062],[18.10499,-71.63296],[18.10135,-71.63629],[18.09228,-71.64311],[18.09102,-71.64492],[18.0904,-71.64547],[18.08726,-71.64702],[18.07926,-71.65294],[18.08477,-71.65423],[18.08561,-71.65482],[18.08604,-71.65537],[18.08688,-71.65787],[18.08632,-71.65974],[18.08716,-71.66335],[18.08655,-71.6639],[18.08764,-71.66558],[18.08956,-71.66599],[18.09128,-71.66432],[18.09217,-71.66511],[18.09611,-71.66743],[18.09694,-71.66827],[18.09783,-71.66874],[18.1003,-71.66931],[18.10292,-71.67023],[18.104,-71.67294],[18.10392,-71.67474],[18.10417,-71.67645],[18.10638,-71.67903],[18.10775,-71.6801],[18.10841,-71.68031],[18.10907,-71.68028],[18.11131,-71.67986],[18.11234,-71.67945],[18.11371,-71.67979],[18.11466,-71.67953],[18.11753,-71.67817],[18.1189,-71.67789],[18.12053,-71.67813],[18.12163,-71.67873],[18.12227,-71.67877],[18.12282,-71.67846],[18.12318,-71.67758],[18.12391,-71.67719],[18.12767,-71.67612],[18.12774,-71.67671],[18.12729,-71.67758],[18.12719,-71.67819],[18.12737,-71.67946],[18.1273,-71.68008],[18.1277,-71.68074],[18.12819,-71.68088],[18.12968,-71.68206],[18.13026,-71.68389],[18.13111,-71.68472],[18.1311,-71.68751],[18.13195,-71.68761],[18.13272,-71.68747],[18.13464,-71.68829],[18.13581,-71.68911],[18.13701,-71.68899],[18.13695,-71.68951],[18.13643,-71.68992],[18.13635,-71.69024],[18.1365,-71.69054],[18.13713,-71.69088],[18.13657,-71.69137],[18.13684,-71.6916],[18.13683,-71.69221],[18.13706,-71.69267],[18.13813,-71.69272],[18.13901,-71.69314],[18.1399,-71.69249],[18.14096,-71.69239],[18.14196,-71.69349],[18.1445,-71.69481],[18.14616,-71.69617],[18.14539,-71.69736],[18.14525,-71.69814],[18.14495,-71.69847],[18.14408,-71.69898],[18.1421,-71.69916],[18.14123,-71.70023],[18.14117,-71.70093],[18.13916,-71.70191],[18.13968,-71.70281],[18.14165,-71.70272],[18.14445,-71.70128],[18.14559,-71.70108],[18.14708,-71.69949],[18.14925,-71.69863],[18.15048,-71.69766],[18.15354,-71.69582],[18.1561,-71.69542],[18.15647,-71.6957],[18.15638,-71.69705],[18.15664,-71.69736],[18.15747,-71.69728],[18.15857,-71.69746],[18.1589,-71.69727],[18.15939,-71.6965],[18.15998,-71.69614],[18.16025,-71.69616],[18.16078,-71.69657],[18.16091,-71.69725],[18.16195,-71.69864],[18.16411,-71.69994],[18.16455,-71.70061],[18.16504,-71.70074],[18.1653,-71.70153],[18.1659,-71.7018],[18.16587,-71.70206],[18.16495,-71.70285],[18.16575,-71.70392],[18.16565,-71.70526],[18.16488,-71.70551],[18.16485,-71.70613],[18.16456,-71.70634],[18.16423,-71.7063],[18.16383,-71.70583],[18.16363,-71.70598],[18.16391,-71.7071],[18.16435,-71.70749],[18.16401,-71.70892],[18.16357,-71.70976],[18.16362,-71.71138],[18.16398,-71.71273],[18.16362,-71.71482],[18.16466,-71.71648],[18.16569,-71.7167],[18.16632,-71.71814],[18.16556,-71.71991],[18.16596,-71.72056],[18.16578,-71.72139],[18.16416,-71.72335],[18.16395,-71.72393],[18.16443,-71.72455],[18.16489,-71.72478],[18.16567,-71.72413],[18.166,-71.72361],[18.16623,-71.72364],[18.16642,-71.72487],[18.16701,-71.72649],[18.16723,-71.72622],[18.16756,-71.72483],[18.16773,-71.72489],[18.16792,-71.72559],[18.16828,-71.7283],[18.16904,-71.73013],[18.16913,-71.73336],[18.16954,-71.73422],[18.16879,-71.73647],[18.16788,-71.73756],[18.16813,-71.73853],[18.16793,-71.73969],[18.17168,-71.74169],[18.17807,-71.74262],[18.17886,-71.74417],[18.17941,-71.7468],[18.17928,-71.74717],[18.17948,-71.74718],[18.17966,-71.74688],[18.1803,-71.74685],[18.18106,-71.74643],[18.18139,-71.74717],[18.18074,-71.75013],[18.18073,-71.75126],[18.18033,-71.75185],[18.17832,-71.753],[18.17733,-71.75394],[18.17628,-71.75434],[18.17548,-71.75548],[18.17377,-71.75652],[18.17247,-71.75682],[18.17176,-71.75638],[18.17075,-71.75639],[18.16842,-71.75717],[18.16801,-71.75746],[18.16744,-71.75873],[18.167,-71.75889],[18.1662,-71.7598],[18.16612,-71.76023],[18.16632,-71.76096],[18.16567,-71.76219],[18.16662,-71.76337],[18.16775,-71.76314],[18.16805,-71.76327],[18.16823,-71.76393],[18.16817,-71.76558],[18.16842,-71.76577],[18.16931,-71.76531],[18.16944,-71.76551],[18.16894,-71.76629],[18.16937,-71.7671],[18.16943,-71.76767],[18.16968,-71.76783],[18.16998,-71.7677],[18.16988,-71.76852],[18.17098,-71.76884],[18.17193,-71.77097],[18.17587,-71.77301],[18.17737,-71.77342],[18.17844,-71.77328],[18.17952,-71.77455],[18.18011,-71.77459],[18.18052,-71.7749],[18.18099,-71.77447],[18.18174,-71.77451],[18.18243,-71.77405],[18.18384,-71.77516],[18.18464,-71.77543],[18.18519,-71.7754],[18.18678,-71.7745],[18.18661,-71.77383],[18.18681,-71.77287],[18.18707,-71.77286],[18.18759,-71.77337],[18.18825,-71.7734],[18.18868,-71.77275],[18.18849,-71.77219],[18.18888,-71.77178],[18.19012,-71.77131],[18.19092,-71.77037],[18.19167,-71.77022],[18.19318,-71.7682],[18.19492,-71.76685],[18.19576,-71.76569],[18.19617,-71.76556],[18.19678,-71.76599],[18.19711,-71.76579],[18.19728,-71.76509],[18.19792,-71.76496],[18.19803,-71.76467],[18.1975,-71.76348],[18.19817,-71.76383],[18.19858,-71.76384],[18.19995,-71.76263],[18.20067,-71.76173],[18.20303,-71.75974],[18.20342,-71.76008],[18.20336,-71.7608],[18.20299,-71.76158],[18.20312,-71.76303],[18.20415,-71.76369],[18.20554,-71.76349],[18.20588,-71.76445],[18.20657,-71.76525],[18.20717,-71.76287],[18.20654,-71.76138],[18.20695,-71.76053],[18.2075,-71.76004],[18.20762,-71.75921],[18.20807,-71.75969],[18.20888,-71.75973],[18.20986,-71.76032],[18.21064,-71.75913],[18.21081,-71.757],[18.21184,-71.75722],[18.21248,-71.75786],[18.21294,-71.75779],[18.2137,-71.75811],[18.21412,-71.75807],[18.21425,-71.75782],[18.21411,-71.75675],[18.21435,-71.75604],[18.21482,-71.75611],[18.2154,-71.7565],[18.21668,-71.7566],[18.21662,-71.75591],[18.21716,-71.75545],[18.21735,-71.7548],[18.21764,-71.75463],[18.2185,-71.75483],[18.21933,-71.75587],[18.22059,-71.75641],[18.22092,-71.75692],[18.22116,-71.75693],[18.22252,-71.756],[18.22329,-71.75495],[18.22386,-71.7536],[18.22519,-71.75272],[18.22529,-71.75247],[18.22491,-71.75156],[18.22498,-71.75132],[18.22616,-71.75074],[18.2268,-71.75015],[18.22874,-71.74973],[18.23025,-71.75003],[18.23039,-71.75037],[18.23021,-71.7511],[18.23025,-71.7519],[18.2319,-71.75345],[18.23253,-71.75483],[18.23262,-71.75558],[18.23312,-71.7555],[18.23397,-71.75481],[18.23477,-71.75468],[18.23596,-71.75307],[18.23633,-71.75199],[18.23656,-71.7521],[18.23696,-71.75319],[18.23801,-71.75317]],"straight":24.2},{"id":"R-03","name":"Puerto Escondido \u2192 Los Arroyos","km":45.6,"color":"#6c5ce7","pts":[[18.32305,-71.57239],[18.32455,-71.57389],[18.32482,-71.57518],[18.32597,-71.57729],[18.3259,-71.5788],[18.32625,-71.57964],[18.32658,-71.58125],[18.32721,-71.5826],[18.32763,-71.583],[18.32944,-71.58374],[18.34061,-71.5841],[18.34126,-71.58441],[18.34181,-71.58504],[18.343,-71.58568],[18.34507,-71.58741],[18.34544,-71.58807],[18.34569,-71.58923],[18.34528,-71.59079],[18.34596,-71.59437],[18.34747,-71.59689],[18.34831,-71.5992],[18.34824,-71.60187],[18.34918,-71.60551],[18.34934,-71.60742],[18.34973,-71.60918],[18.35009,-71.60974],[18.35289,-71.61214],[18.35387,-71.61634],[18.35279,-71.62589],[18.35167,-71.62789],[18.35137,-71.63],[18.35157,-71.63397],[18.35337,-71.63667],[18.35377,-71.63792],[18.35382,-71.64238],[18.35482,-71.64612],[18.35187,-71.6497],[18.34861,-71.65218],[18.34719,-71.65303],[18.34591,-71.65431],[18.34286,-71.65618],[18.34229,-71.65635],[18.3404,-71.65605],[18.34,-71.65571],[18.33869,-71.65513],[18.33773,-71.65511],[18.33647,-71.65575],[18.33513,-71.65683],[18.33348,-71.66096],[18.33284,-71.66309],[18.33286,-71.66363],[18.3335,-71.66474],[18.33368,-71.66571],[18.33339,-71.66656],[18.33268,-71.66773],[18.33221,-71.66918],[18.33236,-71.67001],[18.33352,-71.67078],[18.33401,-71.67141],[18.33406,-71.67334],[18.33202,-71.67517],[18.33144,-71.67672],[18.33083,-71.67707],[18.33025,-71.67717],[18.3284,-71.67645],[18.32748,-71.67577],[18.32714,-71.67472],[18.32653,-71.67417],[18.32576,-71.67391],[18.32525,-71.67403],[18.32481,-71.67449],[18.3234,-71.67533],[18.32255,-71.67608],[18.32222,-71.67662],[18.32242,-71.67865],[18.3231,-71.67737],[18.32368,-71.6773],[18.32448,-71.67755],[18.3247,-71.67886],[18.3254,-71.67897],[18.32653,-71.6802],[18.32663,-71.68145],[18.32759,-71.68176],[18.32764,-71.68194],[18.32732,-71.68235],[18.32814,-71.68299],[18.32806,-71.68429],[18.32816,-71.68533],[18.32838,-71.68558],[18.32829,-71.6859],[18.32701,-71.68749],[18.32595,-71.688],[18.32517,-71.68807],[18.32502,-71.6883],[18.32563,-71.68865],[18.3259,-71.68911],[18.32538,-71.69012],[18.32546,-71.69089],[18.32697,-71.69309],[18.32757,-71.69511],[18.32862,-71.69683],[18.329,-71.69718],[18.33005,-71.70016],[18.32981,-71.70033],[18.3295,-71.70018],[18.32826,-71.69853],[18.32744,-71.69838],[18.32786,-71.69755],[18.32709,-71.69627],[18.32681,-71.69622],[18.32586,-71.69671],[18.32545,-71.69667],[18.32556,-71.69538],[18.32453,-71.69375],[18.32405,-71.69331],[18.32393,-71.69469],[18.32361,-71.69505],[18.32349,-71.69615],[18.32224,-71.69663],[18.32216,-71.69747],[18.32172,-71.69784],[18.32165,-71.69841],[18.3211,-71.69863],[18.32034,-71.69955],[18.32003,-71.7012],[18.31785,-71.70558],[18.31718,-71.70827],[18.31684,-71.70809],[18.31599,-71.70869],[18.31565,-71.70927],[18.31559,-71.70976],[18.3152,-71.70928],[18.31509,-71.70899],[18.31529,-71.70771],[18.31539,-71.70387],[18.31457,-71.70342],[18.3144,-71.7036],[18.31474,-71.7045],[18.31358,-71.70431],[18.31237,-71.70555],[18.31231,-71.70746],[18.31253,-71.70811],[18.31194,-71.7087],[18.312,-71.7094],[18.31153,-71.7094],[18.3108,-71.7097],[18.31025,-71.70885],[18.30965,-71.70874],[18.30909,-71.70903],[18.30888,-71.7089],[18.30886,-71.70757],[18.30843,-71.70547],[18.30821,-71.70448],[18.30773,-71.70372],[18.30768,-71.70318],[18.30826,-71.69996],[18.30812,-71.69806],[18.3078,-71.69753],[18.30683,-71.69717],[18.30544,-71.69611],[18.30506,-71.69515],[18.30474,-71.69343],[18.30316,-71.69264],[18.30074,-71.69037],[18.30015,-71.68935],[18.29934,-71.68886],[18.30054,-71.69171],[18.30092,-71.69186],[18.30202,-71.69335],[18.30243,-71.69474],[18.30258,-71.6964],[18.30248,-71.69727],[18.30204,-71.69846],[18.30174,-71.69857],[18.30119,-71.69835],[18.30017,-71.69908],[18.30005,-71.69977],[18.29936,-71.70095],[18.29851,-71.70101],[18.29744,-71.69997],[18.29605,-71.70118],[18.29564,-71.70126],[18.29335,-71.69944],[18.29212,-71.69802],[18.29195,-71.69813],[18.29171,-71.69938],[18.29096,-71.70147],[18.29104,-71.7025],[18.29178,-71.70405],[18.29161,-71.70809],[18.29178,-71.71197],[18.29259,-71.71403],[18.29437,-71.71719],[18.29329,-71.71897],[18.29092,-71.71875],[18.28775,-71.71698],[18.28706,-71.71612],[18.2876,-71.71268],[18.2869,-71.71231],[18.28699,-71.71202],[18.28673,-71.71176],[18.28646,-71.71204],[18.28625,-71.712],[18.28446,-71.71074],[18.28403,-71.71076],[18.28324,-71.71184],[18.28271,-71.7139],[18.28259,-71.71393],[18.28198,-71.71312],[18.28145,-71.71319],[18.28062,-71.71412],[18.28046,-71.71652],[18.27932,-71.71772],[18.27883,-71.71969],[18.2785,-71.72244],[18.27801,-71.72347],[18.27883,-71.72665],[18.27946,-71.72776],[18.27943,-71.72803],[18.27875,-71.72853],[18.27769,-71.72742],[18.2766,-71.72574],[18.27312,-71.7251],[18.27182,-71.7251],[18.27035,-71.72536],[18.26954,-71.72596],[18.2688,-71.72708],[18.26848,-71.72811],[18.26742,-71.72879],[18.2675,-71.72956],[18.26832,-71.73051],[18.26783,-71.73142],[18.26771,-71.73228],[18.26774,-71.73269],[18.2682,-71.73326],[18.26731,-71.73449],[18.26743,-71.73563],[18.26727,-71.73576],[18.26696,-71.73561],[18.26631,-71.73485],[18.26588,-71.73512],[18.26491,-71.73533],[18.26245,-71.73534],[18.26137,-71.73501],[18.26055,-71.73533],[18.2607,-71.73666],[18.26029,-71.73793],[18.26009,-71.74041],[18.25903,-71.74152],[18.25953,-71.74213],[18.25987,-71.74215],[18.26001,-71.7425],[18.25984,-71.74275],[18.2587,-71.74325],[18.25792,-71.74455],[18.25643,-71.74455],[18.25554,-71.74429],[18.25573,-71.74507],[18.25549,-71.74583],[18.25502,-71.74636],[18.25465,-71.74568],[18.25416,-71.74529],[18.25305,-71.74522],[18.25281,-71.74543],[18.25246,-71.74692],[18.25149,-71.74776],[18.25104,-71.74709],[18.25021,-71.74694],[18.2492,-71.74648],[18.2495,-71.74872],[18.2499,-71.74989],[18.24942,-71.74977],[18.24867,-71.74916],[18.24791,-71.74932],[18.24763,-71.75027],[18.24764,-71.75182],[18.24705,-71.75153],[18.246,-71.75049],[18.24565,-71.75045],[18.24495,-71.75079],[18.24414,-71.7507],[18.24394,-71.74972],[18.24373,-71.74952],[18.24272,-71.75085],[18.24147,-71.75137],[18.24148,-71.75171],[18.24189,-71.752],[18.24183,-71.75221],[18.24071,-71.75242],[18.24002,-71.7522],[18.23887,-71.75293],[18.23801,-71.75317]],"straight":21.3}];
+    function buildRoutes(group, withLabels){
+      ROUTES_KMZ.forEach(function(rt){
+        const line = L.polyline(rt.pts, { color: rt.color, weight: 4, opacity: 0.85 }).addTo(group);
+        const ratio = (rt.km / rt.straight).toFixed(1);
+        line.bindPopup('<strong>' + rt.name + '</strong><br>Longitud del trazo: ' + rt.km.toFixed(1) + ' km<br>' +
+          'Línea recta entre extremos: ' + rt.straight.toFixed(1) + ' km<br>Sinuosidad (trazo / recta): ' + ratio + '×<br>' +
+          '<em style="font-size:11px;color:#5b6b7c">Trazo suministrado (KMZ), simplificado ±12 m. No verificado como vía existente ni como Carretera Internacional / PPD.</em>');
+        line.bindTooltip(rt.id + ' · ' + rt.km.toFixed(1) + ' km', { sticky: true });
+        if (withLabels) {
+          const m = rt.pts[Math.floor(rt.pts.length / 2)];
+          L.marker(m, { icon: L.divIcon({ className: '', iconSize: [0, 0],
+            html: '<div style="transform:translate(-50%,-50%);white-space:nowrap;background:#fff;border:2px solid ' + rt.color +
+                  ';color:#1b2430;font-size:11px;font-weight:700;padding:1px 6px;border-radius:10px">' + rt.id + ' · ' + rt.km.toFixed(1) + ' km</div>' }) }).addTo(group);
+        }
+      });
+    }
+    const routesLayer1 = L.layerGroup().addTo(map);
+    buildRoutes(routesLayer1, true);
     L.control.layers(bases1, {
+      'Trazos de rutas (KMZ, km)': routesLayer1,
       'Sitios de muestreo (elevación)': sampleLayer,
       'Muestras individuales (Tabla 1)': tabla1SamplesLayer,
       'Zonas de interés (buffer 500 m, esquemático)': bufferLayer,
@@ -1502,9 +1576,12 @@
 
     const ringsLayer = L.layerGroup().addTo(map2);
     const linkLayer = L.layerGroup().addTo(map2);
+    const routesLayer2 = L.layerGroup().addTo(map2);
+    buildRoutes(routesLayer2, true);
     const nodesLayer = L.layerGroup().addTo(map2);
 
     L.control.layers(bases2, {
+      'Trazos de rutas (KMZ, km)': routesLayer2,
       'Nodos de referencia y sitios': nodesLayer,
       'Líneas de distancia (rectas)': linkLayer,
       'Anillos 10/20/30 km desde Pedernales': ringsLayer
