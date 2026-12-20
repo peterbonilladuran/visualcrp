@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tierras raras en la Sierra de Bahoruco · Hipótesis del corredor logístico minero</title>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<style>
+  :root{
+    --bg:#f4f6f9;
+    --card:#ffffff;
+    --ink:#1b2430;
+    --muted:#5b6b7c;
+    --line:#dfe6ee;
+    --primary:#0f4c81;
+    --primary-2:#1f6fb2;
+    --green:#1f8a70;
+    --amber:#e0a100;
+    --red:#c0392b;
+    --violet:#6c5ce7;
+    --shadow:0 6px 22px rgba(15,76,129,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    font-size:15.5px;
+  }
+  .wrap{max-width:1140px;margin:0 auto;padding:0 20px 60px}
+
+  .hero{
+    background:linear-gradient(135deg,#0b3557 0%,#0f4c81 55%,#1f6fb2 100%);
+    color:#fff;padding:34px 20px 28px;margin-bottom:18px;
+    border-bottom:4px solid #e0a100;
+  }
+  .hero-inner{max-width:1140px;margin:0 auto}
+  .hero h1{font-size:1.65rem;margin:0 0 8px;line-height:1.25;letter-spacing:-.2px}
+  .hero .sub{opacity:.92;font-size:.95rem;max-width:820px}
+  .hero .meta{font-size:.8rem;opacity:.8;margin-top:12px;line-height:1.5}
+  .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+  .pill{font-size:.75rem;padding:4px 10px;border-radius:999px;background:#eef3f9;color:#33506b;border:1px solid #d8e3ee}
+
+  .tabs{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,246,249,.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+    display:flex;gap:6px;overflow-x:auto;padding:10px 4px;margin-bottom:22px;
+    scrollbar-width:thin;
+  }
+  .tab{
+    border:1px solid var(--line);background:#fff;color:var(--muted);
+    padding:8px 14px;border-radius:999px;cursor:pointer;font-size:.84rem;font-weight:600;
+    white-space:nowrap;transition:.18s;
+  }
+  .tab:hover{border-color:var(--primary-2);color:var(--primary)}
+  .tab.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 4px 12px rgba(15,76,129,.25)}
+
+  .panel{display:none;animation:fade .25s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:20px 22px;margin-bottom:18px;box-shadow:var(--shadow);
+  }
+  .card h2{font-size:1.12rem;margin:0 0 12px;color:var(--primary);letter-spacing:-.2px}
+  .card h3{font-size:.98rem;margin:18px 0 8px;color:#0b3557}
+  .card p{margin:0 0 10px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:820px){.grid-2{grid-template-columns:1fr}}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:6px 0 4px}
+  .kpi{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .kpi .v{font-size:1.3rem;font-weight:800;color:var(--primary);line-height:1.1}
+  .kpi .l{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-top:4px}
+
+  .badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.2px}
+  .b-green{background:#e6f6f1;color:#126b55;border:1px solid #b9e4d7}
+  .b-amber{background:#fdf3d8;color:#8a6300;border:1px solid #f0d88a}
+  .b-red{background:#fde8e6;color:#92261b;border:1px solid #f2b8b1}
+  .b-blue{background:#e8f1fa;color:#0f4c81;border:1px solid #b9d3ea}
+  .b-gray{background:#eef1f5;color:#4b5b6c;border:1px solid #d5dde6}
+  .b-violet{background:#efedfb;color:#4b3fb5;border:1px solid #cfc9f2}
+
+  table{width:100%;border-collapse:collapse;font-size:.87rem;margin:8px 0 4px}
+  th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#f3f7fb;color:#0b3557;font-size:.78rem;text-transform:uppercase;letter-spacing:.4px}
+  tr:hover td{background:#fafcff}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  caption{caption-side:bottom;font-size:.76rem;color:var(--muted);padding-top:8px;text-align:left}
+
+  .chart-box{position:relative;height:320px;margin:6px 0 4px}
+  .chart-box.sm{height:270px}
+  .chart-note{font-size:.76rem;color:var(--muted);margin-top:2px}
+
+  .callout{
+    border-left:4px solid var(--primary);background:#f2f8ff;
+    padding:14px 16px;border-radius:0 10px 10px 0;margin:12px 0;
+  }
+  .callout.warn{border-left-color:var(--amber);background:#fffaf0}
+  .callout.danger{border-left-color:var(--red);background:#fff5f4}
+  .callout.ok{border-left-color:var(--green);background:#f2fbf8}
+  .callout strong{color:#0b3557}
+
+  ul.clean{margin:6px 0 10px;padding-left:20px}
+  ul.clean li{margin-bottom:5px}
+
+  .scenario{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fbfdff}
+  .scenario h4{margin:0 0 8px;color:var(--primary);font-size:.95rem}
+  .scenario .tag{float:right}
+
+  /* MAP */
+  #map{
+    height:580px;width:100%;border-radius:12px;overflow:hidden;
+    border:1px solid var(--line);background:#e8eef5;
+  }
+  .leaflet-popup-content{font-size:13px;line-height:1.5}
+  .leaflet-popup-content strong{color:#0b3557}
+  .map-legend{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:12px;
+  }
+  .legend-item{
+    display:flex;align-items:center;gap:10px;font-size:.82rem;
+    background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;
+  }
+  .legend-dot{width:16px;height:16px;border-radius:50%;flex:0 0 auto;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+  .legend-line{width:22px;height:0;border-top:2px dashed #7a8fa6;flex:0 0 auto}
+
+  footer{border-top:1px solid var(--line);padding:18px 20px;color:var(--muted);font-size:.78rem;text-align:center;background:#fff}
+
+  @media print{
+    .tabs{display:none}
+    .panel{display:block !important;page-break-inside:avoid}
+    body{background:#fff;font-size:11px}
+    .hero{background:#0f4c81 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card{box-shadow:none;break-inside:avoid}
+    #map{height:400px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="pill-row" style="margin-bottom:8px">
+      <span class="pill" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.25)">19-DIC-2026</span>
+      <span class="pill" style="background:rgba(224,161,0,.25);color:#ffe9ad;border-color:rgba(224,161,0,.5)">Análisis preliminar</span>
+    </div>
+    <h1>Potencial de tierras raras en la Sierra de Bahoruco y análisis de la hipótesis de la Carretera Internacional como corredor logístico minero</h1>
+    <div class="sub">Pedernales · Sierra de Bahoruco · Los Arroyos · Aceitillar · Las Mercedes · Puerto Escondido · frontera dominico-haitiana</div>
+    <div class="meta">
+      Infraestructura relacionada: Carretera Internacional y carretera Pedernales–Puerto Escondido (PPD).<br>
+      Fuente primaria: Chappell et al. (2025), <em>PLOS ONE</em> 20(1): e0315147, 10 de enero de 2025.<br>
+      Naturaleza: análisis técnico y estratégico preliminar. No constituye estudio de factibilidad minera, evaluación de reservas, diseño de infraestructura ni confirmación de un corredor minero oficialmente establecido.
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="tabs" role="tablist" aria-label="Secciones del informe">
+    <button class="tab active" data-tab="resumen" role="tab">Resumen ejecutivo</button>
+    <button class="tab" data-tab="geologia" role="tab">Contexto geológico</button>
+    <button class="tab" data-tab="evidencia" role="tab">Evidencia REE</button>
+    <button class="tab" data-tab="mapa" role="tab">Mapa UTM 19N</button>
+    <button class="tab" data-tab="fuente" role="tab">Fuente Chappell 2025</button>
+    <button class="tab" data-tab="institucional" role="tab">Participación institucional</button>
+    <button class="tab" data-tab="hipotesis" role="tab">Hipótesis logística</button>
+    <button class="tab" data-tab="escenarios" role="tab">Escenarios</button>
+    <button class="tab" data-tab="recomendaciones" role="tab">Recomendaciones</button>
+    <button class="tab" data-tab="referencias" role="tab">Referencias</button>
+  </nav>
+
+  <!-- ================= RESUMEN ================= -->
+  <section class="panel active" id="resumen">
+    <div class="card">
+      <h2>Objetivo y dictamen</h2>
+      <p>El informe analiza la relación potencial entre tres elementos: la existencia de mineralizaciones de elementos de tierras raras (REE) documentadas científicamente en las bauxitas kársticas de la Sierra de Bahoruco; la ubicación de algunos sectores mineralizados en zonas elevadas y próximas al entorno fronterizo; y la posibilidad de que la Carretera Internacional y la carretera Pedernales–Puerto Escondido (PPD) formen parte de una red logística para eventuales actividades de exploración, explotación y transporte de minerales estratégicos.</p>
+      <div class="callout ok">
+        <strong>Dictamen.</strong> La hipótesis de la Carretera Internacional como corredor logístico minero tiene fundamento geográfico y estratégico suficiente para justificar un estudio técnico específico. Su confirmación dependerá de la evolución de la exploración minera, la delimitación de recursos, la viabilidad económica y la validación de la conectividad vial.
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="v">Documentada</div><div class="l">Mineralización REE</div></div>
+        <div class="kpi"><div class="v">No demostrada</div><div class="l">Reserva comercial</div></div>
+        <div class="kpi"><div class="v">Hipótesis razonable</div><div class="l">Corredor logístico</div></div>
+        <div class="kpi"><div class="v">No acreditada</div><div class="l">Designación oficial</div></div>
+      </div>
+      <h3>Qué afirma el informe</h3>
+      <ul class="clean">
+        <li>La presencia de REE en las bauxitas kársticas de la Sierra de Bahoruco está respaldada por investigaciones científicas publicadas.</li>
+        <li>Las investigaciones de 2017, 2023 y 2025 demuestran concentraciones de interés en diferentes sectores, incluyendo Aceitillar, Las Mercedes y Los Arroyos.</li>
+        <li>Los resultados geoquímicos justifican investigaciones adicionales, pero no permiten afirmar que existan reservas comerciales certificadas.</li>
+        <li>La participación de ERDC y USACE demuestra cooperación científica e interés institucional; no demuestra una decisión del Pentágono de explotar los depósitos.</li>
+        <li>La ubicación de sectores mineralizados en zonas montañosas próximas al entorno fronterizo hace razonable estudiar la conectividad con la Carretera Internacional.</li>
+        <li>La PPD podría desempeñar una función complementaria dentro de una red de conectividad regional, con un eventual valor de opción estratégica.</li>
+        <li>La integración de información geológica, topográfica, ambiental y vial mediante SIG es el siguiente paso técnico más útil.</li>
+      </ul>
+      <h3>Qué no afirma —y no debe interpretarse que afirme</h3>
+      <div class="pill-row">
+        <span class="pill">Reservas certificadas</span>
+        <span class="pill">Producción anual</span>
+        <span class="pill">Vida útil de mina</span>
+        <span class="pill">Rentabilidad</span>
+        <span class="pill">Corredor minero oficial</span>
+        <span class="pill">Planta en Haití</span>
+        <span class="pill">Decisión del Pentágono</span>
+        <span class="pill">PPD diseñada para minería</span>
+      </div>
+      <div class="callout warn">
+        <strong>Alcance.</strong> La existencia de mineralización científicamente documentada no demuestra que exista un proyecto minero comercial aprobado, ni que la Carretera Internacional haya sido designada oficialmente como corredor minero.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tres niveles de interpretación que el informe separa</h2>
+      <table>
+        <thead><tr><th>Nivel</th><th>Contenido</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Científico</strong></td><td>Colaboración institucional para investigar características geoquímicas de los depósitos</td><td><span class="badge b-green">Documentado</span></td></tr>
+          <tr><td><strong>Estratégico</strong></td><td>El conocimiento de recursos puede ser relevante para evaluar fuentes alternativas de minerales críticos</td><td><span class="badge b-blue">Interés razonable</span></td></tr>
+          <tr><td><strong>Comercial / operativo</strong></td><td>Explotación requiere proyectos, permisos, inversión, metalurgia, infraestructura y decisiones empresariales y gubernamentales</td><td><span class="badge b-red">No demostrado</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= GEOLOGÍA ================= -->
+  <section class="panel" id="geologia">
+    <div class="card">
+      <h2>Contexto geológico de la Sierra de Bahoruco</h2>
+      <p>La Sierra de Bahoruco presenta formaciones asociadas con meteorización tropical intensa y desarrollo de depósitos de bauxita sobre terrenos carbonatados. Estos depósitos se conocen como <strong>bauxitas kársticas</strong>. Su formación está relacionada con la alteración prolongada de materiales geológicos bajo condiciones climáticas tropicales, con procesos de lixiviación, concentración residual y redistribución de elementos químicos.</p>
+      <div class="grid-2">
+        <div>
+          <h3>Marco geológico</h3>
+          <ul class="clean">
+            <li><strong>Formación Dumisseau</strong> (Campaniano–Eoceno inferior): basaltos, flujos piroclásticos y sedimentos; espesor total ≈ 1.5 km; basamento cristalino.</li>
+            <li><strong>Carbonatos eocenos a cuaternarios</strong> suprayacentes: formaciones Aceitillar, Neiba, Pedernales y Aguas Negras.</li>
+            <li><strong>Uplift</strong> de la Sierra de Bahoruco desde el Mioceno Medio, continuo hasta hoy.</li>
+            <li>Origen de las bauxitas: cenizas volcánicas miocenas de Centroamérica o levantamiento post-Plioceno del bloque de Bahoruco; material derivado de fuentes ígneas máficas.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Clima</h3>
+          <ul class="clean">
+            <li>Costa de Pedernales: 35–40 cm de lluvia anual, estepa árida (Köppen BShw).</li>
+            <li>Tierras altas de la Sierra de Bahoruco (≈ 1,220 m): transición a selva tropical (Köppen Af).</li>
+            <li>El patrón climático parece haber persistido milenios; gran parte de la humedad anual proviene de huracanes.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout">
+        <strong>Consecuencia.</strong> La alteración tropical intensa sobre carbonatos concentra aluminio y elementos recalcitrantes, incluidos REE. Las bauxitas kársticas del mundo suelen contener concentraciones de REE mayores que las bauxitas lateríticas convencionales.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Elementos de tierras raras: definición y aplicaciones</h2>
+      <p>Los REE incluyen los 15 lantánidos (números atómicos 57–71) y escandio (Sc), itrio (Y) y lantano (La). En las bauxitas de la Sierra de Bahoruco se reportan cerio (Ce), lantano (La), neodimio (Nd), praseodimio (Pr), samario (Sm), europio (Eu), gadolinio (Gd), disprosio (Dy), terbio (Tb), itrio (Y) y escandio (Sc).</p>
+      <div class="chart-box sm"><canvas id="chartElementos"></canvas></div>
+      <div class="chart-note">Criticidad cualitativa para aplicaciones tecnológicas y de defensa; no es una estimación económica.</div>
+    </div>
+  </section>
+
+  <!-- ================= EVIDENCIA ================= -->
+  <section class="panel" id="evidencia">
+    <div class="card">
+      <h2>Antecedentes científicos</h2>
+      <table>
+        <thead><tr><th>Estudio</th><th>Foco</th><th>Relevancia</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Goldich (1947)</strong></td><td>Suelos lateríticos aluminosos de la Sierra de Bahoruco</td><td>Conocimiento de procesos de alteración y concentración residual</td></tr>
+          <tr><td><strong>Torró et al. (2017)</strong></td><td>Depósito de bauxita de Las Mercedes; mineralogía y procesos de formación</td><td>Minerales portadores de REE; publicado en <em>Ore Geology Reviews</em></td></tr>
+          <tr><td><strong>Villanova-de-Benavent et al. (2023)</strong></td><td>Bauxitas kársticas ultra-enriquecidas en REE en la península de Pedernales</td><td>Mineralogía de fosfatos y carbonatos portadores de REE; <em>Ore Geology Reviews</em></td></tr>
+          <tr><td><strong>Chappell et al. (2025)</strong></td><td>Exploración geoquímica de REE en bauxitas kársticas de tierras altas de la Sierra de Bahoruco</td><td>Amplía la evaluación a diferentes sectores; <em>PLOS ONE</em>, 10-ENE-2025</td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>Lectura.</strong> La presencia de REE en las bauxitas de Pedernales no es un descubrimiento reciente. Lo que aporta Chappell et al. (2025) es una evaluación geoquímica distribuida en varios sectores y una validación de sensores portátiles para exploración remota.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Concentraciones reportadas y sus límites</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Medianas superficiales (Chappell et al. 2025)</h3>
+          <div class="chart-box"><canvas id="chartREE"></canvas></div>
+          <div class="chart-note">Valores en mg/kg. Equivalencias: Aceitillar ≈ 0.2258 %; Los Arroyos ≈ 0.1325 %; Las Mercedes ≈ 0.0630 %. Una muestra individual en Aceitillar reporta ≈ 1.3 % de REE total; no representa la ley del depósito.</div>
+        </div>
+        <div>
+          <h3>Comparación con Villanova-de-Benavent et al. (2023)</h3>
+          <div class="chart-box"><canvas id="chartRangos"></canvas></div>
+          <div class="chart-note">Rangos reportados para lantánidos: Aceitillar 0.07–0.16 %; El Turco 0.28–1.40 %. Los porcentajes de distintos estudios no deben compararse directamente sin verificar definiciones de REE, elementos incluidos y criterios analíticos equivalentes.</div>
+        </div>
+      </div>
+      <h3>Por qué una concentración no es una reserva</h3>
+      <ul class="clean">
+        <li>Una concentración elevada en una muestra individual no representa la ley promedio de un depósito.</li>
+        <li>Para establecer una ley representativa se necesita conocer distribución espacial, continuidad lateral y vertical, espesor mineralizado, geometría del cuerpo, variabilidad geoquímica, densidad del material, mineralogía portadora, recuperación metalúrgica y cantidad de material disponible.</li>
+        <li>La evaluación económica no puede limitarse a medir la concentración química total: debe conocerse qué minerales contienen los elementos, cómo están distribuidos y qué tan fácil resulta separarlos y recuperarlos.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Diferencia fundamental.</strong> Mineralización ≠ recurso mineral ≠ reserva mineral. Las investigaciones citadas documentan mineralización y concentraciones geoquímicas de interés; no permiten afirmar reservas certificadas, producción anual, vida útil de mina ni rentabilidad comercial.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MAPA ================= -->
+  <section class="panel" id="mapa">
+    <div class="card">
+      <h2>Mapa interactivo · Sitios de muestreo y hallazgos · WGS84 / UTM 19N</h2>
+      <p>Representación geográfica de los sectores muestreados por Chappell et al. (2025), con coordenadas WGS84 (EPSG:4326) para visualización y UTM Zona 19N (EPSG:32619) en los popups. Las capas son activables desde el control superior derecho del mapa. La capa base por defecto es <strong>Relieve (OpenTopoMap)</strong>.</p>
+      <div id="map"></div>
+      <div class="chart-note">Mapa base por defecto: OpenTopoMap (relieve). Capas base alternativas: OpenStreetMap y Satélite (Esri World Imagery). Cuadrícula UTM 19N a 5 km. Las coordenadas corresponden a puntos de muestreo, no a límites de depósito. Aceitillar: UTM 19N E 229,740.51 / N 2,006,401.75; elev. SR 1,339.36 m.</div>
+
+      <div class="map-legend">
+        <div class="legend-item"><span class="legend-dot" style="background:#1f8a70"></span> Elevación &lt; 500 m</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#7cb342"></span> Elevación 500–800 m</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#e0a100"></span> Elevación 800–1,100 m</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#c0392b"></span> Elevación &gt; 1,100 m</div>
+        <div class="legend-item"><span class="legend-dot" style="background:#6c5ce7"></span> Disturbio minero previo</div>
+        <div class="legend-item"><span class="legend-line"></span> Cuadrícula UTM 19N (5 km)</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Capas del mapa</h2>
+      <table>
+        <thead><tr><th>Capa</th><th>Contenido</th><th>Activación</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Relieve (OpenTopoMap)</strong></td><td>Capa base por defecto</td><td>Activa al abrir</td></tr>
+          <tr><td><strong>OpenStreetMap</strong></td><td>Capa base alternativa</td><td>Desactivada</td></tr>
+          <tr><td><strong>Satélite (Esri)</strong></td><td>Capa base alternativa</td><td>Desactivada</td></tr>
+          <tr><td><strong>Sitios de muestreo (elevación)</strong></td><td>11 sectores coloreados por rango altitudinal</td><td>Activa por defecto</td></tr>
+          <tr><td><strong>Concentración REE</strong></td><td>Círculos proporcionales a √(mg/kg) para Aceitillar, Los Arroyos y Las Mercedes</td><td>Activa por defecto</td></tr>
+          <tr><td><strong>Etiquetas de sector</strong></td><td>Nombres permanentes sobre el mapa</td><td>Activa por defecto</td></tr>
+          <tr><td><strong>Cuadrícula UTM 19N</strong></td><td>Líneas cada 5 km en E y N, con tooltip de coordenada</td><td>Activa por defecto</td></tr>
+          <tr><td><strong>Disturbio minero previo</strong></td><td>Las Mercedes y Aceitillar resaltados</td><td>Desactivada</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Coordenadas UTM 19N de los sectores</h2>
+      <table id="utmTable">
+        <thead><tr><th>Sector</th><th class="num">Lat (°N)</th><th class="num">Lon (°O)</th><th class="num">E (m)</th><th class="num">N (m)</th><th class="num">Elev. (m)</th><th class="num">REE (mg/kg)</th></tr></thead>
+        <tbody></tbody>
+        <caption>Conversión WGS84 ↔ UTM 19N (EPSG:32619) calculada en el navegador. Elevación y concentración según Chappell et al. (2025), Tabla 1. Aceitillar: UTM 19N E 229,740.51 / N 2,006,401.75; elev. SR 1,339.36 m.</caption>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= FUENTE ================= -->
+  <section class="panel" id="fuente">
+    <div class="card">
+      <h2>Ficha de la fuente primaria</h2>
+      <table>
+        <tbody>
+          <tr><th>Título</th><td>Geochemical exploration of rare earth element resources in highland karstic bauxite deposits in the Sierra de Bahoruco, Pedernales Province, Southwestern Dominican Republic</td></tr>
+          <tr><th>Autores</th><td>Chappell M., Rojas H., Andros C., Acree A., Masue-Slowey Y., Young C., Fowler P., Lotufo E., Rowland W., Wynter M., Salles M., Gonzalez L.</td></tr>
+          <tr><th>Afiliaciones</th><td>1. Environmental Laboratory, U.S. Army Engineer Research &amp; Development Center (ERDC), Vicksburg, MS, USA; 2. Dirección General de Minería, República Dominicana; 3. Jacksonville District, U.S. Army Corps of Engineers (USACE), Jacksonville, FL, USA</td></tr>
+          <tr><th>Revista</th><td><em>PLOS ONE</em> 20(1): e0315147 · Publicado: 10 de enero de 2025</td></tr>
+          <tr><th>DOI</th><td>10.1371/journal.pone.0315147</td></tr>
+          <tr><th>Licencia</th><td>CC0 (dominio público)</td></tr>
+          <tr><th>Financiamiento</th><td>«The author(s) received no specific funding for this work»</td></tr>
+          <tr><th>Datos y código</th><td>github.com/candros/DR_REE_pXRF_Modeling</td></tr>
+          <tr><th>Extracto recibido</th><td>Páginas 1–9 de 24 (resumen, introducción, métodos, Tabla 1, Tabla 2, Fig. 1 y Fig. 2)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Objetivos y métodos de la investigación</h2>
+      <p>El artículo declara dos objetivos: (i) caracterizar las concentraciones de REE en los depósitos de bauxita del área; (ii) explorar la viabilidad de dos sensores portátiles (pXRF y NixPro2) para facilitar la exploración geoquímica en zonas remotas.</p>
+      <div class="chart-box sm"><canvas id="chartMetodos"></canvas></div>
+      <div class="chart-note">Técnicas analíticas y de procesamiento documentadas en el extracto (pp. 6–9).</div>
+      <h3>Métodos verificados</h3>
+      <ul class="clean">
+        <li><strong>ICP-OES</strong> (Agilent 5110) para composición total, con digestión ácida asistida por microondas (EPA 3051), en triplicado.</li>
+        <li><strong>pXRF</strong> (Thermo Niton5 XL Plus), molienda a 0.425 mm, 10 réplicas por muestra, calibración diaria con estándares USZ 42 y NIST2709a.</li>
+        <li><strong>NixPro2</strong> para color, tres escaneos por muestra.</li>
+        <li><strong>CoDA</strong> (análisis de datos composicionales): transformación clr para bulk y alr normalizada a Si para pXRF.</li>
+        <li><strong>UMAP</strong> para agrupamiento supervisado.</li>
+        <li><strong>Modelos de machine learning</strong>: SVM, Extra Trees, Random Forest, XGBoost, KNN; selección con GridSearchCV y validación cruzada; Extra Trees elegido para desarrollo.</li>
+        <li><strong>Espectroscopía vis-NIR</strong> preliminar (ASD FieldSpec 4).</li>
+        <li><strong>pH, CE, Eh</strong> con equipo Hach.</li>
+        <li><strong>Muestreo</strong>: superficie y subsuperficie hasta 30 cm, compuesto de cuatro hoyos por depósito.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Hallazgos cualitativos del resumen</h2>
+      <ul class="clean">
+        <li>Las concentraciones de REE <strong>aumentan con la profundidad y con la elevación</strong>.</li>
+        <li>Predominan las <strong>tierras raras ligeras (LREE)</strong>.</li>
+        <li>Correlación entre concentraciones de REE y desarrollo morfológico del suelo; las zonas de mayor altitud están enriquecidas por meteorización progresiva.</li>
+        <li>Relación fuerte con latitud y elevación.</li>
+        <li>pXRF dio estimaciones fiables de REE total; <strong>el sensor de color NixPro2 resultó igualmente preciso</strong>, lo cual sorprendió a los autores.</li>
+        <li>La utilidad práctica exige <strong>calibración robusta y específica del sitio</strong>.</li>
+        <li>Se recomienda investigación futura sobre especiación, extractabilidad ambientalmente sostenible y viabilidad económica potencial.</li>
+      </ul>
+      <div class="callout">
+        <strong>Contexto logístico.</strong> El artículo describe la zona como remota, en el suroeste fronterizo con Haití, con viaje de al menos seis horas por carreteras montañosas parcialmente desarrolladas hasta Santo Domingo. Por eso se optó por sensores portátiles para seleccionar sitios prometedores antes de perforaciones y trincheras.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Qué verifica el extracto y qué no</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Verificado en pp. 1–9</h3>
+          <ul class="clean">
+            <li>Participación de ERDC, USACE y Dirección General de Minería.</li>
+            <li>Objetivo: caracterizar REE y evaluar sensores portátiles para exploración remota.</li>
+            <li>Métodos analíticos y de machine learning.</li>
+            <li>Tendencia: REE aumentan con profundidad y elevación; predominio de LREE.</li>
+            <li>Zona remota con acceso difícil.</li>
+            <li>Recomendación de perforaciones y trincheras para seleccionar sitios.</li>
+            <li>Coordenadas y elevaciones de los sectores de la Tabla 1.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>No verificable en el extracto</h3>
+          <ul class="clean">
+            <li>Medianas de 2,258; 1,325 y 630 mg/kg.</li>
+            <li>Muestra individual de ≈ 1.3 % en Aceitillar.</li>
+            <li>Tablas de resultados, discusión y conclusiones (pp. 10–24).</li>
+            <li>Valores de Villanova-de-Benavent et al. (2023), que son de otra publicación.</li>
+          </ul>
+          <div class="callout danger">
+            <strong>Acción documental.</strong> Solicitar el PDF completo para confirmar las cifras citadas. Mientras tanto, el informe debe leerse como síntesis cualitativa bien calibrada, con cifras pendientes de verificación.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INSTITUCIONAL ================= -->
+  <section class="panel" id="institucional">
+    <div class="card">
+      <h2>Participación institucional estadounidense y dominicana</h2>
+      <p>Uno de los elementos más relevantes del estudio de 2025 es la participación de investigadores vinculados al U.S. Army Engineer Research and Development Center (ERDC), al U.S. Army Corps of Engineers (USACE) y a la Dirección General de Minería de la República Dominicana. El artículo también documenta el contexto de cooperación científica entre instituciones dominicanas y estadounidenses.</p>
+      <div class="callout">
+        <strong>Por qué importa.</strong> Los elementos de tierras raras tienen importancia estratégica para economías industrializadas y para sistemas de defensa. Estados Unidos mantiene interés en diversificar sus fuentes de suministro de minerales críticos y reducir vulnerabilidades asociadas con la concentración geográfica de determinadas cadenas de producción.
+      </div>
+      <h3>Lo que la participación institucional sí demuestra</h3>
+      <ul class="clean">
+        <li>Existe colaboración institucional para investigar las características geoquímicas de los depósitos.</li>
+        <li>El conocimiento de los recursos puede ser relevante para evaluar posibles fuentes alternativas de minerales críticos.</li>
+        <li>La investigación científica amplía el interés estratégico del estudio.</li>
+      </ul>
+      <h3>Lo que la participación institucional no demuestra</h3>
+      <ul class="clean">
+        <li>Que el Pentágono haya aprobado la explotación de las tierras raras dominicanas.</li>
+        <li>Que exista una decisión de construir una planta de procesamiento.</li>
+        <li>Que se haya establecido una ruta de exportación.</li>
+        <li>Que la Carretera Internacional haya sido designada oficialmente como corredor minero.</li>
+        <li>Que la investigación científica represente una posición oficial del Departamento del Ejército de Estados Unidos.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Cautela.</strong> La participación institucional aumenta el interés del estudio, pero no debe interpretarse como una decisión de explotación. Deben diferenciarse tres niveles: científico, estratégico y comercial/operativo.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HIPÓTESIS ================= -->
+  <section class="panel" id="hipotesis">
+    <div class="card">
+      <h2>Planteamiento de la hipótesis logística</h2>
+      <p>La hipótesis consiste en que la actual Carretera Internacional podría adquirir importancia como infraestructura de acceso y transporte para eventuales proyectos de exploración y explotación de minerales estratégicos en la Sierra de Bahoruco. Se fundamenta en tres elementos: la existencia de mineralización documentada en diferentes sectores de la Sierra; la ubicación de algunos sectores de interés en zonas próximas al entorno fronterizo; y la presencia de una infraestructura vial que podría facilitar la conexión entre determinados sectores de la zona montañosa y los centros de comunicación regional.</p>
+      <p>La hipótesis no supone que la carretera haya sido construida originalmente con fines mineros. Tampoco implica que exista actualmente un proyecto aprobado para transportar minerales por esa vía. Se plantea que la infraestructura existente podría adquirir una función logística adicional si los recursos llegan a desarrollarse comercialmente.</p>
+      <div class="grid-2">
+        <div>
+          <h3>Matriz de evidencia</h3>
+          <table>
+            <thead><tr><th>Componente</th><th>Evaluación</th></tr></thead>
+            <tbody>
+              <tr><td>Existencia de mineralización REE</td><td><span class="badge b-green">Documentada</span></td></tr>
+              <tr><td>Distribución territorial de sectores</td><td><span class="badge b-green">Documentada</span></td></tr>
+              <tr><td>Proximidad a la frontera</td><td><span class="badge b-amber">Requiere análisis geoespacial detallado</span></td></tr>
+              <tr><td>Utilidad potencial de la Carretera Internacional</td><td><span class="badge b-blue">Hipótesis razonable</span></td></tr>
+              <tr><td>Designación oficial como corredor minero</td><td><span class="badge b-red">No demostrada</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Estado de la evidencia</h3>
+          <div class="chart-box sm"><canvas id="chartEvid"></canvas></div>
+          <div class="chart-note">Conteo de componentes de la matriz. No es una probabilidad.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Relación geográfica con los sectores mineralizados</h2>
+      <p>Los sectores de interés se distribuyen en diferentes áreas de la Sierra de Bahoruco: Los Arroyos, Aceitillar, Las Mercedes, Ávila, Aguas Negras, entre otros. La proximidad relativa de determinados sectores a la frontera dominico-haitiana hace necesario estudiar su conectividad terrestre. En particular, Los Arroyos presenta interés por su localización en las tierras altas de la Sierra.</p>
+      <div class="callout">
+        <strong>Precisión.</strong> Para demostrar la funcionalidad logística deben verificarse las distancias reales entre depósitos y carretera, las diferencias de elevación, las pendientes longitudinales, las condiciones del terreno, las restricciones ambientales, la capacidad estructural de los caminos y la posibilidad de construir o mejorar accesos secundarios. No es suficiente observar proximidad en un mapa general.
+      </div>
+      <h3>Posible función logística por fase</h3>
+      <table>
+        <thead><tr><th>Fase</th><th>Funciones potenciales</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Exploración</strong></td><td>Transporte de personal técnico; movilización de equipos de perforación; transporte de muestras; acceso a estaciones de monitoreo; abastecimiento de combustible y materiales.</td></tr>
+          <tr><td><strong>Construcción</strong></td><td>Transporte de maquinaria; materiales de construcción; equipos industriales; construcción de accesos secundarios; instalación de infraestructura de apoyo.</td></tr>
+          <tr><td><strong>Operación</strong></td><td>Transporte de mineral; materiales procesados; abastecimiento de insumos; transporte de personal; conexión con instalaciones de almacenamiento y procesamiento.</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn">
+        <strong>No suponer.</strong> No debe suponerse que la explotación necesariamente requerirá transporte de grandes volúmenes por la Carretera Internacional. Una operación minera podría utilizar otras rutas o instalar infraestructura propia.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Relación entre la Carretera Internacional y la PPD</h2>
+      <p>La carretera Pedernales–Puerto Escondido puede examinarse como una posible conexión complementaria dentro de una red vial regional. No debe confundirse esta posibilidad con una designación oficial como corredor minero.</p>
+      <h3>Posible articulación regional</h3>
+      <p>La PPD podría contribuir a conectar Pedernales, Puerto Escondido, sectores interiores de la provincia, conexiones viales existentes y eventuales rutas de acceso hacia zonas de interés geológico. Su función dependería de la configuración definitiva de la red vial y de las conexiones efectivas con la Carretera Internacional.</p>
+      <h3>Valor de opción estratégica</h3>
+      <p>La PPD puede tener un valor de opción estratégica: una infraestructura construida para resolver necesidades actuales de conectividad podría adquirir funciones adicionales en el futuro, como acceso a zonas de exploración minera, transporte de materiales, conexión entre centros productivos, acceso a instalaciones logísticas e integración con rutas regionales.</p>
+      <div class="callout">
+        <strong>Distinción.</strong> Este valor de opción no demuestra que el proyecto haya sido concebido o contratado con fines mineros. La finalidad contractual de la carretera debe distinguirse de sus posibles usos futuros.
+      </div>
+      <h3>Implicaciones para el proyecto PPD</h3>
+      <p>El proyecto debe evaluarse conforme a su alcance técnico, contractual y ambiental aprobado. La hipótesis minera no justifica por sí sola modificar el diseño geométrico, la estructura del pavimento, las secciones transversales, los espesores estructurales, las obras de drenaje, las estructuras de puentes, los taludes, los movimientos de tierra ni el derecho de vía. Cualquier modificación debe estar respaldada por estudios de tránsito, cargas por eje, vehículos de diseño, condiciones geotécnicas y requisitos contractuales.</p>
+    </div>
+  </section>
+
+  <!-- ================= ESCENARIOS ================= -->
+  <section class="panel" id="escenarios">
+    <div class="card">
+      <h2>Tres escenarios estratégicos</h2>
+      <div class="grid-2">
+        <div class="scenario">
+          <span class="tag badge b-green">Posible</span>
+          <h4>Escenario 1 · Mineralización sin explotación comercial</h4>
+          <p>Las investigaciones científicas continúan, pero los depósitos no alcanzan condiciones económicas, metalúrgicas o ambientales que permitan desarrollar una explotación comercial. La Carretera Internacional y la PPD mantienen sus funciones de conectividad territorial. La información geológica adquirida conserva valor científico y estratégico.</p>
+        </div>
+        <div class="scenario">
+          <span class="tag badge b-amber">Condicionado</span>
+          <h4>Escenario 2 · Explotación con procesamiento en República Dominicana</h4>
+          <p>Las investigaciones avanzan hasta demostrar recursos económicamente explotables y se desarrolla una operación minera con instalaciones de procesamiento dentro del país. La red vial podría adquirir una función logística adicional. La viabilidad dependería de costos de extracción, recuperación metalúrgica, inversión industrial, infraestructura y permisos ambientales.</p>
+        </div>
+        <div class="scenario">
+          <span class="tag badge b-red">Hipotético</span>
+          <h4>Escenario 3 · Cadena logística internacional con procesamiento externo</h4>
+          <p>La extracción se realiza en República Dominicana y parte del procesamiento industrial se desarrolla fuera del país. La infraestructura vial tendría importancia para transportar mineral o concentrados hacia los puntos de transferencia y exportación. La localización de las instalaciones externas dependería de condiciones industriales, energéticas, portuarias, ambientales y comerciales.</p>
+        </div>
+        <div class="scenario">
+          <h4>Madurez relativa de los escenarios</h4>
+          <div class="chart-box sm"><canvas id="chartEsc"></canvas></div>
+          <div class="chart-note">Valores ilustrativos de madurez de evidencia, no probabilidades.</div>
+        </div>
+      </div>
+      <div class="callout danger">
+        <strong>No afirmar.</strong> La posibilidad de una instalación de procesamiento en Haití no está demostrada y no debe presentarse como una decisión adoptada. Tampoco existe evidencia de un plan de disposición de residuos en Haití.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Gestión de residuos y elementos radiactivos asociados</h2>
+      <p>Algunos minerales portadores de tierras raras pueden contener torio y uranio. Por esa razón, los estudios metalúrgicos y ambientales deben evaluar la presencia de estos elementos y su comportamiento durante los procesos de concentración y separación. La gestión de residuos podría convertirse en un factor importante para determinar la ubicación y viabilidad de una planta.</p>
+    </div>
+  </section>
+
+  <!-- ================= RECOMENDACIONES ================= -->
+  <section class="panel" id="recomendaciones">
+    <div class="card">
+      <h2>Recomendaciones técnicas</h2>
+      <table>
+        <thead><tr><th>Acción</th><th>Contenido</th><th>Prioridad</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Modelo geoespacial integrado (SIG)</strong></td><td>Integrar puntos de muestreo, polígonos de mineralización confirmada, áreas de exploración, concesiones y derechos mineros, Reserva Fiscal Minera Ávila (verificar delimitación oficial), Carretera Internacional, PPD, red vial secundaria, Puerto Escondido, centros poblados, puertos, áreas protegidas, MDT, hidrografía, pendientes y restricciones topográficas.</td><td><span class="badge b-red">Alta</span></td></tr>
+          <tr><td><strong>Análisis de accesibilidad</strong></td><td>Determinar distancias, pendientes, tiempos de recorrido, condiciones de acceso, restricciones geométricas, necesidad de caminos secundarios y puntos críticos. Estudiar rutas alternativas para comparar costos y condiciones operacionales.</td><td><span class="badge b-red">Alta</span></td></tr>
+          <tr><td><strong>Evaluación de capacidad vial</strong></td><td>Evaluar Carretera Internacional y PPD como componentes de una posible red de transporte industrial. Identificar tramos que podrían requerir rehabilitación, reforzamiento, mejoramiento geométrico, ampliación, obras de drenaje, rehabilitación de puentes y medidas de seguridad.</td><td><span class="badge b-red">Alta</span></td></tr>
+          <tr><td><strong>Seguimiento de investigación minera</strong></td><td>Nuevas campañas de muestreo, resultados de perforaciones, publicación de estimaciones de recursos, identificación de operadores, solicitudes de concesión, estudios metalúrgicos, evaluaciones ambientales y proyectos de inversión.</td><td><span class="badge b-amber">Media</span></td></tr>
+          <tr><td><strong>Seguimiento institucional</strong></td><td>Verificar anuncios oficiales sobre cooperación minera RD–EE.UU., participación de organismos estadounidenses, nuevos programas de exploración, inversiones industriales, plantas de procesamiento, infraestructura logística y proyectos de exportación.</td><td><span class="badge b-amber">Media</span></td></tr>
+        </tbody>
+      </table>
+      <div class="callout">
+        <strong>Regla de oro.</strong> No deben dibujarse polígonos de mineralización sin información geológica que respalde su extensión. Los puntos de muestreo no son límites de depósito.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Implicaciones para la infraestructura vial</h2>
+      <p>Si la hipótesis de un corredor logístico minero adquiere fundamento mediante proyectos concretos, la red vial tendría que evaluarse desde una perspectiva diferente a la de una carretera convencional.</p>
+      <div class="grid-2">
+        <div>
+          <h3>Capacidad estructural del pavimento</h3>
+          <ul class="clean">
+            <li>Tránsito promedio diario, porcentaje de vehículos pesados, cargas por eje, configuración de ejes, repeticiones de carga.</li>
+            <li>Factores de equivalencia, vida útil de diseño, condiciones de drenaje, capacidad de soporte de la subrasante.</li>
+            <li>No suponer que la estructura actual puede soportar automáticamente un incremento importante de tránsito pesado.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Geometría vial</h3>
+          <ul class="clean">
+            <li>Radios de curvas horizontales, pendientes longitudinales, distancias de visibilidad.</li>
+            <li>Anchos de carril, bermas, sobreanchos, peraltes, zonas de adelantamiento.</li>
+            <li>Áreas de estacionamiento y espera.</li>
+            <li>En zona montañosa, pendientes y curvas pueden convertirse en restricciones operacionales importantes.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Obras de drenaje</h3>
+          <ul class="clean">
+            <li>Alcantarillas, cunetas, badenes, drenajes transversales, obras de protección.</li>
+            <li>Estabilidad de taludes, erosión, socavación.</li>
+            <li>Comprobar capacidad hidráulica conforme a condiciones de diseño y caudales de proyecto.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Puentes y estructuras</h3>
+          <ul class="clean">
+            <li>Capacidad de carga, estado estructural, restricciones de peso.</li>
+            <li>Geometría de acceso, ancho útil, condiciones de apoyo, fatiga y deterioro.</li>
+            <li>Posibilidad de rehabilitación o refuerzo.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Seguridad vial</h3>
+          <ul class="clean">
+            <li>Control de velocidades, señalización, barreras de protección.</li>
+            <li>Zonas de escape, áreas de descanso, gestión de intersecciones.</li>
+            <li>Control de polvo, planes de emergencia.</li>
+            <li>Interacción entre transporte industrial y comunidades locales.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Evaluación de capacidad y costos</h3>
+          <ul class="clean">
+            <li>Comparar rutas alternativas, distancias, pendientes, tiempos de recorrido.</li>
+            <li>Restricciones geométricas, costos de operación vehicular, costos de mantenimiento.</li>
+            <li>Inversiones de adecuación y riesgos operacionales.</li>
+            <li>Solo con esa información podría determinarse si la red existente representa una ventaja económica real.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Condicionantes ambientales y territoriales</h2>
+      <p>La Sierra de Bahoruco posee una importancia ambiental que debe incorporarse desde las primeras etapas de cualquier planificación minera. La presencia de ecosistemas sensibles y áreas protegidas puede limitar o condicionar las actividades de exploración, explotación y construcción de infraestructura.</p>
+      <ul class="clean">
+        <li>Áreas protegidas, cobertura boscosa, biodiversidad.</li>
+        <li>Recursos hídricos, zonas de recarga.</li>
+        <li>Erosión, estabilidad de laderas, alteración del paisaje.</li>
+        <li>Generación de residuos e impactos acumulativos.</li>
+        <li>Implicaciones sociales y territoriales de una eventual actividad minera.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Disponibilidad legal.</strong> El acceso a zonas de interés geológico no implica que todas sean legal o ambientalmente disponibles para explotación. La delimitación de concesiones, permisos y restricciones ambientales debe verificarse con las autoridades competentes.
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REFERENCIAS ================= -->
+  <section class="panel" id="referencias">
+    <div class="card">
+      <h2>Referencias bibliográficas y documentales</h2>
+      <ol class="clean">
+        <li>Chappell M., Rojas H., Andros C., Acree A., Masue-Slowey Y., Young C., Fowler P., Lotufo E., Rowland W., Wynter M., Salles M., Gonzalez L. (2025). Geochemical exploration of rare earth element resources in highland karstic bauxite deposits in the Sierra de Bahoruco, Pedernales Province, Southwestern Dominican Republic. <em>PLOS ONE</em> 20(1): e0315147. doi:10.1371/journal.pone.0315147</li>
+        <li>Villanova-de-Benavent et al. (2023). REE ultra-rich karst bauxite deposits in the Pedernales Peninsula, Dominican Republic: Mineralogy of REE phosphates and carbonates. <em>Ore Geology Reviews</em> 157: 105422. doi:10.1016/j.oregeorev.2023.105422</li>
+        <li>Torró et al. (2017). Investigación geológica y mineralógica del depósito de bauxita de Las Mercedes, República Dominicana. <em>Ore Geology Reviews</em> 89: 114–131.</li>
+        <li>Goldich (1947). Investigación sobre suelos lateríticos aluminosos de la Sierra de Bahoruco.</li>
+        <li>Grant et al. (2005). Estudio comparativo de depósitos de bauxita de República Dominicana, Jamaica y Surinam.</li>
+        <li>Diario Libre (17-DIC-2026). Artículo sobre la propuesta de que el Pentágono lidere la explotación de tierras raras.</li>
+      </ol>
+      <div class="callout warn">
+        <strong>Nota de alcance.</strong> Este documento reconstruye y desarrolla el informe técnico-estratégico a partir del contenido disponible. No debe confundirse con una transcripción literal del documento previo ni con un estudio de factibilidad minera o vial.
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  Informe técnico-estratégico · 19-DIC-2026 · Documento preliminar, no vinculante
+</footer>
+
+<script>
+(function(){
+  /* ============================================================
+     CONVERSIÓN WGS84 ↔ UTM 19N (EPSG:32619)
+     ============================================================ */
+  const A_WGS = 6378137.0;
+  const F_WGS = 1 / 298.257223563;
+  const E2 = 2*F_WGS - F_WGS*F_WGS;
+  const E2P = E2 / (1 - E2);
+  const K0 = 0.9996;
+
+  function latLonToUTM(lat, lon, zone){
+    const latR = lat * Math.PI/180;
+    const lonR = lon * Math.PI/180;
+    const lon0 = ((zone - 1)*6 - 180 + 3) * Math.PI/180;
+    const N = A_WGS / Math.sqrt(1 - E2*Math.pow(Math.sin(latR),2));
+    const T = Math.pow(Math.tan(latR),2);
+    const C = E2P * Math.pow(Math.cos(latR),2);
+    const A = Math.cos(latR) * (lonR - lon0);
+    const M = A_WGS * (
+      (1 - E2/4 - 3*E2*E2/64 - 5*Math.pow(E2,3)/256) * latR
+      - (3*E2/8 + 3*E2*E2/32 + 45*Math.pow(E2,3)/1024) * Math.sin(2*latR)
+      + (15*E2*E2/256 + 45*Math.pow(E2,3)/1024) * Math.sin(4*latR)
+      - (35*Math.pow(E2,3)/3072) * Math.sin(6*latR)
+    );
+    const easting = K0 * N * (
+      A + (1 - T + C) * Math.pow(A,3)/6
+      + (5 - 18*T + T*T + 72*C - 58*E2P) * Math.pow(A,5)/120
+    ) + 500000;
+    const northing = K0 * (
+      M + N * Math.tan(latR) * (
+        A*A/2
+        + (5 - T + 9*C + 4*C*C) * Math.pow(A,4)/24
+        + (61 - 58*T + T*T + 600*C - 330*E2P) * Math.pow(A,6)/720
+      )
+    );
+    return { easting, northing, zone };
+  }
+
+  function utmToLatLon(easting, northing, zone){
+    const x = easting - 500000;
+    const y = northing;
+    const M = y / K0;
+    const mu = M / (A_WGS * (1 - E2/4 - 3*E2*E2/64 - 5*Math.pow(E2,3)/256));
+    const e1 = (1 - Math.sqrt(1 - E2)) / (1 + Math.sqrt(1 - E2));
+    const phi1 = mu
+      + (3*e1/2 - 27*Math.pow(e1,3)/32) * Math.sin(2*mu)
+      + (21*e1*e1/16 - 55*Math.pow(e1,4)/32) * Math.sin(4*mu)
+      + (151*Math.pow(e1,3)/96) * Math.sin(6*mu);
+    const C1 = E2P * Math.pow(Math.cos(phi1),2);
+    const T1 = Math.pow(Math.tan(phi1),2);
+    const N1 = A_WGS / Math.sqrt(1 - E2*Math.pow(Math.sin(phi1),2));
+    const R1 = A_WGS * (1 - E2) / Math.pow(1 - E2*Math.pow(Math.sin(phi1),2), 1.5);
+    const D = x / (N1 * K0);
+    const lat = phi1 - (N1 * Math.tan(phi1) / R1) * (
+      D*D/2
+      - (5 + 3*T1 + 10*C1 - 4*C1*C1 - 9*E2P) * Math.pow(D,4)/24
+      + (61 + 90*T1 + 298*C1 + 45*T1*T1 - 252*E2P - 3*C1*C1) * Math.pow(D,6)/720
+    );
+    const lon0 = ((zone - 1)*6 - 180 + 3) * Math.PI/180;
+    const lon = lon0 + (
+      D
+      - (1 + 2*T1 + C1) * Math.pow(D,3)/6
+      + (5 - 2*C1 + 28*T1 - 3*C1*C1 + 8*E2P + 24*T1*T1) * Math.pow(D,5)/120
+    ) / Math.cos(phi1);
+    return { lat: lat*180/Math.PI, lon: lon*180/Math.PI };
+  }
+
+  /* ============================================================
+     SITIOS DE MUESTREO — Chappell et al. (2025), Tabla 1
+     Aceitillar: UTM 19N E 229,740.51 / N 2,006,401.75 (elev. SR 1,339.36 m)
+     ============================================================ */
+  const sites = [
+    { name:'Los Arroyos',    lat:18.2377, lon:-71.7522, elev:1257,    ree:1325, note:'Tierras altas; interés logístico' },
+    { name:'La Altagracia',  lat:18.1214, lon:-71.5990, elev:1108,    ree:null, note:'Alta elevación' },
+    { name:'Aguas Negras',   lat:18.1805, lon:-71.6880, elev:1013,    ree:null, note:'Zona alta' },
+    { name:'Altagracia',     lat:18.1920, lon:-71.6990, elev:995,     ree:null, note:'Zona alta' },
+    { name:'Guerrero',       lat:18.1260, lon:-71.6441, elev:727,     ree:null, note:'Elevación intermedia' },
+    { name:'Ávila',          lat:18.1360, lon:-71.6900, elev:605,     ree:null, note:'Elevación intermedia' },
+    { name:'Sitio Quemado',  lat:18.1337, lon:-71.6881, elev:570,     ree:null, note:'Elevación intermedia' },
+    { name:'Yagrumo',        lat:18.1032, lon:-71.6761, elev:467,     ree:null, note:'Baja elevación' },
+    { name:'Las Mercedes',   lat:18.0838, lon:-71.6522, elev:424,     ree:630,  note:'Minería previa; hasta 18.3 m extraídos' },
+    { name:'Mango',          lat:18.1040, lon:-71.7202, elev:248,     ree:null, note:'Baja elevación' },
+    { name:'Aceitillar',     utm:{easting:229740.51, northing:2006401.75}, elev:1339.36, ree:2258, note:'Elev. SR 1,339.36 m; UTM 19N E 229,740.51 / N 2,006,401.75' }
+  ];
+
+  sites.forEach(s => {
+    if(s.utm && typeof s.utm.easting === 'number'){
+      const ll = utmToLatLon(s.utm.easting, s.utm.northing, 19);
+      s.lat = ll.lat;
+      s.lon = ll.lon;
+      s.utm = { easting: s.utm.easting, northing: s.utm.northing, zone: 19 };
+    } else {
+      s.utm = latLonToUTM(s.lat, s.lon, 19);
+    }
+    s.approx = false;
+  });
+
+  const fmtUTM = v => v.toLocaleString('es-ES', {minimumFractionDigits:2, maximumFractionDigits:2});
+  const fmtElev = v => v === null ? '—' : v.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2}) + ' m';
+
+  function elevColor(elev){
+    if(elev === null) return '#9aa5b1';
+    if(elev < 500)  return '#1f8a70';
+    if(elev < 800)  return '#7cb342';
+    if(elev < 1100) return '#e0a100';
+    return '#c0392b';
+  }
+
+  function popupHTML(s){
+    const u = s.utm;
+    let h = `<strong>${s.name}</strong><br>`;
+    h += `<span style="color:#5b6b7c">WGS84: ${s.lat.toFixed(4)}°N, ${Math.abs(s.lon).toFixed(4)}°O</span><br>`;
+    h += `<span style="color:#5b6b7c">UTM 19N: E ${fmtUTM(u.easting)} m · N ${fmtUTM(u.northing)} m</span><br>`;
+    h += `Elevación: ${fmtElev(s.elev)}<br>`;
+    if(s.ree) h += `REE total (mediana): <strong>${s.ree.toLocaleString('es-ES')} mg/kg</strong><br>`;
+    if(s.note) h += `<em style="font-size:.85rem">${s.note}</em>`;
+    return h;
+  }
+
+  /* ============================================================
+     INICIALIZACIÓN DEL MAPA (lazy)
+     ============================================================ */
+  let map = null;
+  let mapReady = false;
+
+  function initMap(){
+    if(mapReady) return;
+    mapReady = true;
+
+    map = L.map('map', {
+      center: [18.14, -71.67],
+      zoom: 11,
+      zoomControl: true,
+      attributionControl: true
+    });
+
+    /* --- Capas base --- */
+    const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© OpenStreetMap contributors'
+    });
+
+    const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Esri World Imagery'
+    });
+
+    const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: 'OpenTopoMap'
+    });
+
+    /* --- CAPA BASE POR DEFECTO: Relieve (OpenTopoMap) --- */
+    topo.addTo(map);
+
+    /* --- Overlay: sitios por elevación --- */
+    const sitesLayer = L.layerGroup();
+    sites.forEach(s => {
+      const m = L.circleMarker([s.lat, s.lon], {
+        radius: 9,
+        fillColor: elevColor(s.elev),
+        color: '#ffffff',
+        weight: 2,
+        opacity: 1,
+        fillOpacity: 0.92
+      }).bindPopup(popupHTML(s));
+      m.addTo(sitesLayer);
+    });
+
+    /* --- Overlay: concentración REE --- */
+    const reeLayer = L.layerGroup();
+    sites.filter(s => s.ree).forEach(s => {
+      const r = 1800 * Math.sqrt(s.ree / 2258);
+      const c = L.circle([s.lat, s.lon], {
+        radius: r,
+        color: '#6c5ce7',
+        weight: 1.5,
+        opacity: 0.7,
+        fillColor: '#6c5ce7',
+        fillOpacity: 0.18
+      }).bindPopup(popupHTML(s));
+      c.addTo(reeLayer);
+    });
+
+    /* --- Overlay: etiquetas --- */
+    const labelsLayer = L.layerGroup();
+    sites.forEach(s => {
+      const mk = L.marker([s.lat, s.lon], {
+        icon: L.divIcon({
+          className: 'site-label',
+          html: `<div style="background:rgba(255,255,255,.92);border:1px solid #cbd5e1;border-radius:6px;padding:2px 6px;font-size:11px;font-weight:600;color:#0b3557;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.12)">${s.name}</div>`,
+          iconSize: [0, 0],
+          iconAnchor: [0, 18]
+        }),
+        interactive: false
+      });
+      mk.addTo(labelsLayer);
+    });
+
+    /* --- Overlay: disturbio minero previo --- */
+    const disturbedLayer = L.layerGroup();
+    sites.filter(s => s.name === 'Las Mercedes' || s.name === 'Aceitillar').forEach(s => {
+      const m = L.circleMarker([s.lat, s.lon], {
+        radius: 15,
+        fillColor: 'transparent',
+        color: '#c0392b',
+        weight: 2.5,
+        dashArray: '4 3',
+        fillOpacity: 0
+      }).bindPopup(`<strong>${s.name}</strong><br><em>Disturbio por minería previa de bauxita</em><br><span style="color:#5b6b7c">${s.note}</span>`);
+      m.addTo(disturbedLayer);
+    });
+
+    /* --- Overlay: cuadrícula UTM 19N (5 km) --- */
+    const gridLayer = L.layerGroup();
+    const gridStyle = { color:'#7a8fa6', weight:1, opacity:0.55, dashArray:'4 4' };
+
+    const eLines = [210000, 215000, 220000, 225000, 230000, 235000, 240000];
+    eLines.forEach(E => {
+      const p1 = utmToLatLon(E, 1990000, 19);
+      const p2 = utmToLatLon(E, 2020000, 19);
+      L.polyline([[p1.lat, p1.lon], [p2.lat, p2.lon]], gridStyle)
+        .bindTooltip(`E ${E.toLocaleString('es-ES')} m · UTM 19N`, { sticky:true })
+        .addTo(gridLayer);
+    });
+
+    const nLines = [1995000, 2000000, 2005000, 2010000, 2015000];
+    nLines.forEach(N => {
+      const p1 = utmToLatLon(205000, N, 19);
+      const p2 = utmToLatLon(245000, N, 19);
+      L.polyline([[p1.lat, p1.lon], [p2.lat, p2.lon]], gridStyle)
+        .bindTooltip(`N ${N.toLocaleString('es-ES')} m · UTM 19N`, { sticky:true })
+        .addTo(gridLayer);
+    });
+
+    /* --- Añadir overlays por defecto --- */
+    sitesLayer.addTo(map);
+    reeLayer.addTo(map);
+    labelsLayer.addTo(map);
+    gridLayer.addTo(map);
+
+    /* --- Control de capas --- */
+    L.control.layers(
+      {
+        'Relieve (OpenTopoMap)': topo,
+        'OpenStreetMap': osm,
+        'Satélite (Esri)': sat
+      },
+      {
+        'Sitios de muestreo (elevación)': sitesLayer,
+        'Concentración REE': reeLayer,
+        'Etiquetas de sector': labelsLayer,
+        'Cuadrícula UTM 19N': gridLayer,
+        'Disturbio minero previo': disturbedLayer
+      },
+      { collapsed: false, position: 'topright' }
+    ).addTo(map);
+
+    /* --- Escala --- */
+    L.control.scale({ imperial: false, position: 'bottomleft' }).addTo(map);
+
+    /* --- Ajustar a los sitios --- */
+    const bounds = L.latLngBounds(sites.map(s => [s.lat, s.lon]));
+    map.fitBounds(bounds, { padding: [40, 40] });
+  }
+
+  /* ============================================================
+     TABLA UTM
+     ============================================================ */
+  function fillUTMTable(){
+    const tbody = document.querySelector('#utmTable tbody');
+    if(!tbody) return;
+    tbody.innerHTML = '';
+    sites.forEach(s => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td>${s.name}${s.approx ? ' <span class="badge b-gray">aprox.</span>' : ''}</td>
+        <td class="num">${s.lat.toFixed(4)}</td>
+        <td class="num">${Math.abs(s.lon).toFixed(4)}</td>
+        <td class="num">${fmtUTM(s.utm.easting)}</td>
+        <td class="num">${fmtUTM(s.utm.northing)}</td>
+        <td class="num">${s.elev !== null ? s.elev.toLocaleString('es-ES', {minimumFractionDigits:0, maximumFractionDigits:2}) : '—'}</td>
+        <td class="num">${s.ree !== null ? s.ree.toLocaleString('es-ES') : '—'}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  /* ============================================================
+     GRÁFICOS CHART.JS
+     ============================================================ */
+  const charts = [];
+  function make(id, cfg){
+    const el = document.getElementById(id);
+    if(!el) return;
+    charts.push(new Chart(el, cfg));
+  }
+
+  const palette = {
+    blue:'#0f4c81', blue2:'#1f6fb2', green:'#1f8a70',
+    amber:'#e0a100', red:'#c0392b', violet:'#6c5ce7', gray:'#7f8c8d'
+  };
+
+  Chart.defaults.font.family = '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif';
+  Chart.defaults.font.size = 12;
+  Chart.defaults.color = '#42536a';
+
+  make('chartElementos', {
+    type:'bar',
+    data:{
+      labels:['Nd','Pr','Dy','Tb','Y','Sc','Ce','La'],
+      datasets:[{
+        label:'Criticidad cualitativa (índice)',
+        data:[95,90,100,100,90,75,55,50],
+        backgroundColor:[
+          palette.red, palette.red, '#92261b', '#92261b',
+          palette.red, palette.amber, palette.amber, palette.amber
+        ],
+        borderRadius:6,
+        maxBarThickness:34
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        y:{beginAtZero:true, max:100, title:{display:true,text:'índice ilustrativo'}, grid:{color:'#e8eef5'}},
+        x:{grid:{display:false}}
+      }
+    }
+  });
+
+  make('chartREE', {
+    type:'bar',
+    data:{
+      labels:['Aceitillar','Los Arroyos','Las Mercedes'],
+      datasets:[{
+        label:'REE total (mg/kg)',
+        data:[2258,1325,630],
+        backgroundColor:[palette.blue, palette.blue2, palette.green],
+        borderRadius:6,
+        maxBarThickness:64
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{
+        legend:{display:false},
+        tooltip:{callbacks:{label:c=>' '+c.parsed.y.toLocaleString('es-ES')+' mg/kg'}}
+      },
+      scales:{
+        y:{beginAtZero:true, title:{display:true,text:'mg/kg'}, grid:{color:'#e8eef5'}},
+        x:{grid:{display:false}}
+      }
+    }
+  });
+
+  make('chartRangos', {
+    type:'bar',
+    data:{
+      labels:['Aceitillar','El Turco'],
+      datasets:[
+        {label:'Mínimo (%)', data:[0.07,0.28], backgroundColor:'#9bc4e8', borderRadius:4, stack:'s'},
+        {label:'Máximo (%)', data:[0.16,1.40], backgroundColor:'#1f6fb2', borderRadius:4, stack:'s'}
+      ]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom', labels:{boxWidth:12}}},
+      scales:{
+        y:{beginAtZero:true, title:{display:true,text:'% de lantánidos'}, grid:{color:'#e8eef5'}},
+        x:{grid:{display:false}}
+      }
+    }
+  });
+
+  make('chartMetodos', {
+    type:'bar',
+    data:{
+      labels:['ICP-OES','pXRF','NixPro2','CoDA','UMAP','ML (SVM/ET/RF/XGB/KNN)','vis-NIR','pH/CE/Eh'],
+      datasets:[{
+        label:'Uso documentado en el artículo',
+        data:[1,1,1,1,1,1,1,1],
+        backgroundColor:[palette.blue, palette.blue2, palette.green, palette.violet, palette.violet, palette.amber, palette.amber, palette.gray],
+        borderRadius:5,
+        maxBarThickness:24
+      }]
+    },
+    options:{
+      indexAxis:'y',
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        x:{beginAtZero:true, max:1, ticks:{stepSize:1, callback:v=>v===1?'Sí':'No'}, grid:{display:false}},
+        y:{grid:{display:false}}
+      }
+    }
+  });
+
+  make('chartEvid', {
+    type:'doughnut',
+    data:{
+      labels:['Documentada','Requiere análisis','Hipótesis razonable','No demostrada'],
+      datasets:[{
+        data:[2,1,1,1],
+        backgroundColor:[palette.green, palette.amber, palette.blue2, palette.red],
+        borderWidth:2, borderColor:'#fff'
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      cutout:'58%',
+      plugins:{
+        legend:{position:'bottom', labels:{boxWidth:12, padding:12}},
+        tooltip:{callbacks:{label:c=>' '+c.label+': '+c.parsed}}
+      }
+    }
+  });
+
+  make('chartEsc', {
+    type:'bar',
+    data:{
+      labels:['E1 · Sin explotación','E2 · Procesamiento RD','E3 · Cadena internacional'],
+      datasets:[{
+        label:'Madurez ilustrativa',
+        data:[60,30,12],
+        backgroundColor:[palette.green, palette.amber, palette.red],
+        borderRadius:6,
+        maxBarThickness:48
+      }]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{
+        y:{beginAtZero:true, max:100, title:{display:true,text:'índice ilustrativo'}, grid:{color:'#e8eef5'}},
+        x:{grid:{display:false}}
+      }
+    }
+  });
+
+  /* ============================================================
+     TABS + LAZY MAP
+     ============================================================ */
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+
+  tabs.forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      tabs.forEach(b=>b.classList.remove('active'));
+      panels.forEach(p=>p.classList.remove('active'));
+      btn.classList.add('active');
+      const p = document.getElementById(btn.dataset.tab);
+      if(p) p.classList.add('active');
+
+      if(btn.dataset.tab === 'mapa'){
+        initMap();
+        setTimeout(()=>{ if(map) map.invalidateSize(); }, 180);
+      }
+
+      requestAnimationFrame(()=>{
+        charts.forEach(c=>{ try{ c.resize(); }catch(e){} });
+      });
+    });
+  });
+
+  window.addEventListener('resize', ()=>{
+    charts.forEach(c=>{ try{ c.resize(); }catch(e){} });
+    if(map) map.invalidateSize();
+  });
+
+  /* ============================================================
+     INICIALIZACIÓN
+     ============================================================ */
+  fillUTMTable();
+
+  if(location.hash === '#mapa'){
+    const btn = document.querySelector('.tab[data-tab="mapa"]');
+    if(btn) btn.click();
+  }
+})();
+</script>
+</body>
+</html>
