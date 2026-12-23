@@ -512,7 +512,7 @@ td.n{text-align:right}
 <header class="masthead">
 <div class="wrap mast-inner">
 <div>
-<div class="eyebrow">Consorcio Avance del Sur · Gerencia de Ingeniería · Pavimento <span style="text-transform:none">v1.5</span></div>
+<div class="eyebrow">Consorcio Avance del Sur · Gerencia de Ingeniería · Pavimento <span style="text-transform:none">v1.6</span></div>
 <h1>Carretera Pedernales – Puerto Escondido<br>Tránsito de diseño especificado: 150,000 ESAL</h1>
 <div class="meta"><span><b class="mono">W18 = 150,000</b> · carril de diseño · 20 años</span><span>AASHTO 93 · análisis inverso del tránsito y verificación de la estructura especificada</span><span class="by">Ing. Piter Bonilla · Gerente de Ingeniería</span></div>
 </div>
@@ -535,14 +535,14 @@ td.n{text-align:right}
 <div class="hl"><span>TDMA equivalente</span><b id="k-tdma">≈ 78</b><span>vehículos/día, ambos sentidos, con la composición del corredor</span></div>
 <div><span>Pesados equivalentes</span><b id="k-pes">≈ 16</b><span>autobuses y camiones por día (año 1)</span></div>
 <div><span>SN total de la estructura</span><b>2.12</b><span>a₁ 0.42 · a₂ 0.13 · m₂ 1.0 (2.50 con m₂ 1.30 de la plantilla)</span></div>
-<div class="hl"><span>CBR mínimo de subrasante</span><b>≈ 14 %</b><span>para cumplir el SN total con m₂ 1.0 (≈ 7 % con m₂ 1.30)</span></div>
+<div class="hl"><span>CBR de equilibrio de subrasante</span><b>14.3 %</b><span>umbral del modelo para el SN total con m₂ 1.0 (7.3 % con m₂ 1.30); no es un requisito geotécnico</span></div>
 <div style="border-top:3px solid var(--bad)"><span>Verificación por capas</span><b>No cumple</b><span>carpeta: SN₁ 0.84 frente a 1.58 requerido (≈ 3.8")</span></div>
 <div><span>Espesores mínimos SIECA / AASHTO</span><b>5 cm / 10 cm</b><span>carpeta / base para 50,001–150,000 ESAL: la especificación los cumple</span></div>
 </div>
 <div class="card"><h3>Mensajes clave</h3><ol class="keyl">
 <li><b>El W18 especificado equivale a un tránsito bajo:</b> unos 78 vehículos/día con la composición supuesta del corredor (≈ 16 autobuses y camiones), o 162/día con la composición de la plantilla, que tiene más livianos y carga liviana.</li>
 <li><b>La estructura cumple los espesores mínimos, pero no la verificación por capas.</b> Los 2" de carpeta coinciden con el mínimo de la tabla 7-2 del SIECA (igual a la de AASHTO 93) para 50,001–150,000 ESAL. Esa tabla es un mínimo constructivo, no una demostración estructural: sobre la base, la carpeta debería aportar SN₁ = 1.58 (≈ 3.8") y aporta 0.84. Es una deficiencia de la verificación estructural por capas; por sí sola no permite predecir la aparición ni el momento de una falla.</li>
-<li><b>El SN total se cumple con subrasante de CBR ≥ 14 % (m₂ = 1.0) o ≥ 7 % (m₂ = 1.30).</b> Ninguno de los dos coeficientes de drenaje es definitivo: dependen del drenaje que se proyecte (cunetas, alcantarillas, descargas, control de infiltración). Se muestran los dos como sensibilidad. Por debajo de esos CBR hace falta subbase o mejoramiento.</li>
+<li><b>El SN total se cumple con subrasante de CBR ≥ 14.3 % (m₂ = 1.0) o ≥ 7.3 % (m₂ = 1.30).</b> Son umbrales matemáticos de equilibrio, condicionados por los parámetros del modelo, no requisitos geotécnicos definitivos. Ninguno de los dos coeficientes de drenaje es definitivo: dependen del drenaje que se proyecte (cunetas, alcantarillas, descargas, control de infiltración). Se muestran los dos como sensibilidad. Por debajo de esos CBR hace falta subbase o mejoramiento.</li>
 <li><b>El CBR de la subrasante es el dato que falta.</b> La especificación no lo declara. El CBR mínimo es una condición que se verifica por tramos homogéneos con el programa geotécnico, no un criterio general para los 43.3 km.</li>
 <li><b>El W18 proviene del diseño MOPC de 2024, pero sin estudio de tránsito.</b> El informe de la DCMG (PPD-IT1MD-GE76-001-0) lo declara como «Estudio de tráfico: eje equivalente 150,000» sin aforo, composición ni proyección anexos. La propia hoja de cálculo del MOPC marca «FALSO» la verificación de la carpeta por capas (SN₁ 0.82 frente a 1.43).</li>
 <li><b>Un tránsito mayor cambia la estructura:</b> con 0.84 M ESAL la carpeta mínima pasa a 3" y la base mínima a 6"; con CBR 8 % el SN requerido sube de 2.45 a 3.26.</li>
@@ -635,6 +635,7 @@ td.n{text-align:right}
 <div class="seg" id="mixseg" role="group"><button type="button" data-m="B" aria-pressed="true">Composición del corredor</button><button type="button" data-m="A" aria-pressed="false">Composición de la plantilla</button></div>
 <div class="tbl-wrap"><table id="t-tdma"></table></div>
 <p class="note" id="n-tdma"></p>
+<div class="card"><h3>Sensibilidad de los factores al SN de referencia</h3><p class="note" style="margin:4px 0 10px">Los factores de la plantilla corresponden a SN 3.0 y p<sub>t</sub> 2.5; la estructura especificada tiene SN 2.12 a 2.50. Cada vehículo se ajusta con la razón entre los factores de la ecuación AASHTO para el SN indicado y para SN 3.0, eje por eje.</p><div class="tbl-wrap"><table id="t-snref"></table></div></div>
 <div class="grid2">
 <div class="card"><h3>Aporte de cada tipo de vehículo al W18</h3><div id="c-aporte"></div></div>
 <div class="card"><h3>TDMA equivalente por tipo (año 1)</h3><div id="c-tdma"></div></div>
@@ -657,7 +658,7 @@ td.n{text-align:right}
 </div>
 <div class="tbl-wrap"><table><thead><tr><th>Capa</th><th>Material</th><th>E / CBR</th><th>a</th><th>m</th><th>Espesor</th><th>SN aportado</th><th>SN requerido encima</th><th>Verificación</th></tr></thead><tbody>
 <tr><td>1</td><td>Carpeta asfáltica en caliente</td><td class="n">400,000 psi</td><td class="n">0.42</td><td class="n">—</td><td class="n">2.00" (0.05 m)</td><td class="n">0.84</td><td class="n">1.58 sobre la base</td><td><span class="pill" style="background:color-mix(in srgb,var(--bad) 20%,transparent)">✗ Capas · ✓ Mínimo SIECA</span></td></tr>
-<tr><td>2</td><td>Base granular triturada</td><td class="n">CBR 80 % (supuesto) · 29,066 psi</td><td class="n">0.13</td><td class="n">1.00</td><td class="n">9.84" (0.25 m)</td><td class="n">1.28</td><td class="n">según CBR</td><td>ver tabla siguiente</td></tr>
+<tr><td>2</td><td>Base granular triturada</td><td class="n">CBR 80 % (supuesto) · 29,066 psi (plantilla)</td><td class="n">0.13</td><td class="n">1.00</td><td class="n">9.84" (0.25 m)</td><td class="n">1.28</td><td class="n">según CBR</td><td>ver tabla siguiente</td></tr>
 <tr><td>3</td><td>Subbase</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">0.00</td><td class="n">0.00</td><td class="n">—</td><td>no incluida</td></tr>
 <tr><td>—</td><td><b>Total provisto</b></td><td></td><td></td><td></td><td class="n">0.30 m</td><td class="n"><b>2.12</b></td><td class="n">2.50 con m₂ = 1.30</td><td></td></tr>
 </tbody></table></div>
@@ -708,7 +709,7 @@ td.n{text-align:right}
 <div class="card"><h3>Conclusiones</h3><ol class="keyl">
 <li><b>El W18 especificado corresponde a un tránsito bajo.</b> Con los factores de la plantilla, 20 años, DD 0.50 y DL 1.00, los 150,000 ESAL equivalen a ≈ 78 vehículos/día con la composición supuesta del corredor (≈ 16 autobuses y camiones) o ≈ 162/día con la composición de la plantilla. Es un tránsito equivalente: no es un aforo ni la capacidad de tránsito de la carretera.</li>
 <li><b>El TDMA equivalente depende de la composición y de los factores, no solo del W18.</b> Los pesados aportan prácticamente todo el W18; un cambio en su proporción o en su carga por eje cambia el resultado más que cualquier otro parámetro.</li>
-<li><b>La estructura especificada cumple el SN total solo con condición de subrasante.</b> Aporta SN 2.12 (m₂ 1.0) o 2.50 (m₂ 1.30); cumple con CBR ≥ 14 % o ≥ 7 %, respectivamente. Es una condición a verificar por tramos homogéneos, no un criterio general para los 43.3 km.</li>
+<li><b>La estructura especificada cumple el SN total solo con condición de subrasante.</b> Aporta SN 2.12 (m₂ 1.0) o 2.50 (m₂ 1.30); cumple con CBR ≥ 14.3 % o ≥ 7.3 %, respectivamente (umbrales de equilibrio del modelo). Es una condición a verificar por tramos homogéneos, no un criterio general para los 43.3 km.</li>
 <li><b>La carpeta de 2" coincide con los espesores mínimos constructivos</b> (SIECA 2002 tabla 7-2: 5 cm / 10 cm; AASHTO 93: 2.0" / 4", para 50,001–150,000 ESAL). La base de 25 cm los supera. Esa coincidencia no es una verificación estructural.</li>
 <li><b>La carpeta de 2" no satisface la verificación por capas</b> con 95 % de confiabilidad: aporta SN₁ 0.84 frente a 1.58 requerido sobre la base. Es una deficiencia de la verificación estructural; por sí sola no predice la aparición ni el momento de una falla específica.</li>
 <li><b>Los escenarios del estudio externo (0.42–1.63 M ESAL) son hipótesis de sensibilidad,</b> no tránsito medido. Su escenario base baja de 0.84 M a 0.48–0.55 M con los factores de la plantilla: la diferencia viene sobre todo de los factores de equivalencia tomados de la Circunvalación de Baní.</li>
@@ -721,7 +722,7 @@ td.n{text-align:right}
 <div class="card"><h3>Lo que se puede afirmar</h3><ul class="keyl" style="list-style:none;padding-left:0">
 <li>✓ 150,000 ESAL ≈ 78 veh/día con los supuestos declarados</li>
 <li>✓ SN de la estructura: 2.12 (m₂ 1.0) a 2.50 (m₂ 1.30)</li>
-<li>✓ CBR mínimo de subrasante para el SN total: 14 % / 7 %</li>
+<li>✓ CBR de equilibrio para el SN total: 14.3 % / 7.3 % (umbral del modelo)</li>
 <li>✓ La carpeta coincide con los mínimos constructivos</li>
 <li>✓ La carpeta no satisface la verificación por capas al 95 %</li>
 <li>✓ Discrepancia de volumen de base entre pliego y Anexo 2</li>
@@ -729,7 +730,7 @@ td.n{text-align:right}
 <div class="card"><h3>Lo que no se puede afirmar</h3><ul class="keyl" style="list-style:none;padding-left:0">
 <li>✗ Que la carretera soporte solo 78 veh/día</li>
 <li>✗ Que el pavimento vaya a fallar por fatiga</li>
-<li>✗ Que el CBR del corredor sea ≥ 7 % o ≥ 14 %</li>
+<li>✗ Que el CBR del corredor sea ≥ 7.3 % o ≥ 14.3 %</li>
 <li>✗ Que el tránsito real sea 0.42–1.63 M ESAL</li>
 <li>✗ Que exista un error de presupuesto en la base</li>
 <li>✗ El tránsito que respalda los 150,000 ESAL (el diseño MOPC no lo anexa)</li></ul></div>
@@ -751,21 +752,30 @@ td.n{text-align:right}
 <div class="phead"><div class="chap">Capítulo 10</div><h2>Supuestos y fuentes</h2></div>
 <div class="tbl-wrap"><table><thead><tr><th>Supuesto</th><th>Valor</th><th>Origen</th></tr></thead><tbody>
 <tr><td>Período de diseño</td><td class="n">20 años</td><td>Plantilla AASHTO 93 de la Gerencia; igual al diseño MOPC de 2024</td></tr>
-<tr><td>Factores de equivalencia por eje</td><td class="n">SN 3.0 · pt 2.5</td><td>Plantilla (1 t 0.0002 · 4 t 0.051 · 8 t 1.00 · 10 t 2.17 · tándem 18 t 2.06 · tándem 16 t 1.11)</td></tr>
+<tr><td>Factores de equivalencia por eje</td><td class="n">SN 3.0 · pt 2.5</td><td>Plantilla. Ejes sencillos: 1 t 0.0002 · 2 t 0.004 · 4 t 0.051 · 5 t 0.118 · 6 t 0.229 · 8 t 1.00 · 10 t 2.17. Tándem: 16 t 1.11 · 18 t 2.06. Por vehículo: livianos 0.0004 · carga liviana 0.055 · autobús 1.051 · C-2 2.221 · C-3 2.289 · T3-S2 2.338 (5 + 2 × 1.11). Sensibilidad con la ecuación AASHTO para SN 2.5 y 2.12 en el capítulo 05</td></tr>
 <tr><td>Configuración de ejes</td><td class="n">C-2: 4 + 10 t · C-3: 6 + T18 t · T3-S2: 5 + T16 + T16 t</td><td>Plantilla (la plantilla rotula el T3-S2 como 21 t; sus ejes suman 37 t)</td></tr>
 <tr><td>Crecimiento</td><td class="n">Livianos 5 % · pesados 3 %</td><td>Plantilla</td></tr>
 <tr><td>Composición del corredor</td><td class="n">Motos 15 · livianos 65 · buses 5 · C-2 8 · C-3 4 · articulados 3 %</td><td>Hipótesis del estudio externo de tránsito; sin aforo clasificado</td></tr>
 <tr><td>Confiabilidad y error</td><td class="n">R 95 % · S<sub>o</sub> 0.45 · ΔPSI 1.7</td><td>Plantilla (hojas PB-16 a PB-18)</td></tr>
 <tr><td>Coeficientes de capa</td><td class="n">a₁ 0.42 · a₂ 0.13 · m₂ 1.0 y 1.30</td><td>a₁ y a₂ de la plantilla. El CBR 80 % de la base es supuesto, no ensayo, y a₂ depende de la calidad real del material. m₂ depende del drenaje que se proyecte y del tiempo de exposición a saturación: 1.0 y 1.30 son sensibilidades, ninguno es definitivo</td></tr>
 <tr><td>Espesores mínimos constructivos</td><td class="n">SIECA 2002 tabla 7-2 · AASHTO 93</td><td>Manual Centroamericano para Diseño de Pavimentos (citado en la plantilla): 5 cm / 10 cm; AASHTO 93, espesores mínimos prácticos: 2.0" / 4"; rango 50,001–150,000 ESAL</td></tr>
-<tr><td>Verificación por capas</td><td class="n">M<sub>R</sub> base 29,066 psi</td><td>Plantilla (base granular CBR 80 %)</td></tr>
+<tr><td>Módulo de la base</td><td class="n">29,066 psi (Gerencia) · 25,697 psi (MOPC)</td><td>29,066 psi: valor de la plantilla para base granular de CBR 80 %; se usa en todas las verificaciones de la Gerencia. 25,697 psi: correlación de la hoja MOPC, M<sub>R</sub> = 321.05·CBR + 13.327 (CBR en %, resultado en psi; 321.05 × 80 + 13.327 = 25,697); se usa solo para reproducir el diseño MOPC. Diferencia: 13.1 % sobre el valor MOPC. No se mezclan en una misma comprobación</td></tr>
 <tr><td>Módulo de subrasante</td><td class="n">M<sub>R</sub> = 2555·CBR<sup>0.64</sup></td><td>Correlación usual; reproduce la plantilla en ±2 %</td></tr>
 </tbody></table></div>
+<div class="card"><h3>Registro de versiones</h3><div class="tbl-wrap"><table><thead><tr><th>Versión</th><th>Fecha</th><th>Cambios</th></tr></thead><tbody>
+<tr><td class="n">v1.0</td><td class="n">23-dic-2026</td><td>Análisis inverso W18 → TDMA, dimensionamiento AASHTO 93, sensibilidad y calculadora</td></tr>
+<tr><td class="n">v1.1</td><td class="n">23-dic-2026</td><td>Terminología profesional («especificación recibida», «análisis inverso»); escenarios predefinidos editables en la calculadora</td></tr>
+<tr><td class="n">v1.2</td><td class="n">23-dic-2026</td><td>Verificación por capas (la carpeta no cumple); m₂ 1.0 y 1.30 como sensibilidades; mínimos SIECA/AASHTO declarados; tránsito de obra e inducido; conciliación de cantidades; factor ESAL por vehículo</td></tr>
+<tr><td class="n">v1.3</td><td class="n">23-dic-2026</td><td>Capítulo de conclusiones y pendientes</td></tr>
+<tr><td class="n">v1.4</td><td class="n">23-dic-2026</td><td>Origen del W18 (PPD-IT1MD-GE76-001-0 y PPD-MT1MD-GE76-001-0); capítulo «Diseño MOPC»; escenario MOPC en la calculadora</td></tr>
+<tr><td class="n">v1.5</td><td class="n">23-dic-2026</td><td>Capítulo «Valores recibidos»: variables, hoja de cálculo, calicatas, ensayos, recomendaciones y especificaciones</td></tr>
+<tr><td class="n">v1.6</td><td class="n">23-dic-2026</td><td>CBR de equilibrio exacto (7.3 % / 14.3 %); factores por eje completos; sensibilidad de los factores al SN de referencia (capítulo 05 y calculadora); módulos de base diferenciados; exportación e importación del escenario en CSV; prueba de regresión de la calculadora</td></tr>
+</tbody></table></div></div>
 <div class="callout">Ningún valor de este estudio sustituye el aforo clasificado, el pesaje por eje ni el CBR por tramos homogéneos. Es un análisis interno de la Gerencia para interpretar la especificación recibida; no es un diseño de pavimento.</div>
 <p class="note">Fuentes: PPD-IT1MD-GE76-001-0, evaluación geotécnica y diseño de pavimento flexible (DCMG-MOPC, oficio 035-2024 del 18-jun-2024 y DCMG 271-24 del 21-jun-2024) · PPD-MT1MD-GE76-001-0, hoja de cálculo del diseño · Pliego de condiciones MOPC-CCC-LPN-2026-0012 · Anexo 2, secciones transversales del proyecto conceptual del MOPC · Plantilla AASHTO 93 de la Gerencia (2014) · Manual Centroamericano para Diseño de Pavimentos (SIECA, 2002), tabla 7-2 · Estudio preliminar externo de tránsito (escenarios TDA 150 / 250 / 400).</p>
 </section>
 </main>
-<footer><div class="wrap">Consorcio Avance del Sur · Gerencia de Ingeniería · Pavimento: tránsito de diseño especificado de 150,000 ESAL · v1.5 · 23/12/2026 · Ing. Piter Bonilla</div></footer>
+<footer><div class="wrap">Consorcio Avance del Sur · Gerencia de Ingeniería · Pavimento: tránsito de diseño especificado de 150,000 ESAL · v1.6 · 23/12/2026 · Ing. Piter Bonilla</div></footer>
 
 <script>(()=>{
 const F={'1s':0.0002,'2s':0.004,'4s':0.051,'8s':1.0,'10s':2.17,'6s':0.229,'18t':2.06,'5s':0.118,'16t':1.11};
@@ -790,6 +800,10 @@ function mixTDMA(m){ // returns per-vehicle TDMA giving W0
 // AASHTO
 const logW=(SN,MR,ZR=-1.645,So=.45,dP=1.7)=>ZR*So+9.36*Math.log10(SN+1)-0.2+Math.log10(dP/2.7)/(0.4+1094/Math.pow(SN+1,5.19))+2.32*Math.log10(MR)-8.07;
 function SNreq(W,MR,ZR,So,dP){let lo=.01,hi=15;for(let i=0;i<80;i++){const m=(lo+hi)/2;(logW(m,MR,ZR,So,dP)<Math.log10(W))?lo=m:hi=m;}return (lo+hi)/2;}
+const lefE=(t,L2,SN,pt=2.5)=>{const Lx=t*2.20462,Gt=Math.log10((4.2-pt)/2.7),bx=0.4+0.081*Math.pow(Lx+L2,3.23)/(Math.pow(SN+1,5.19)*Math.pow(L2,3.23)),b18=0.4+0.081*Math.pow(19,3.23)/Math.pow(SN+1,5.19);return 1/Math.pow(10,4.79*Math.log10(19)-4.79*Math.log10(Lx+L2)+4.33*Math.log10(L2)+Gt/bx-Gt/b18);};
+const AXK={mo:[],li:[[1,1],[1,1]],bu:[[4,1],[8,1]],c2:[[4,1],[10,1]],c3:[[6,1],[18,2]],t3:[[5,1],[16,2],[16,2]]};
+const RAT=(k,SN)=>{const a=AXK[k];if(!a.length||SN===3)return 1;const s=x=>a.reduce((t,[w,l])=>t+lefE(w,l,x),0);return s(SN)/s(3.0);};
+const VK={'Motocicletas':'mo','Vehículos livianos':'li','Carga liviana':null,'Autobuses':'bu','Camiones C-2':'c2','Camiones C-3':'c3','Articulados T3-S2':'t3'};
 const MRm=c=>c<7.2?1500*c:(c<=20?3000*Math.pow(c,0.65):4326*Math.log(c)+241);
 const MRs=c=>2555*Math.pow(c,0.64);
 const SNP=(m2=1.3,d2=25,d1=2)=>0.42*d1+0.13*m2*d2/2.54;
@@ -842,6 +856,8 @@ function renderTDMA(){
   document.getElementById('n-tdma').textContent=MIX==='B'
    ?`Composición del corredor (hipótesis del estudio externo, sin aforo): ${fmt(totT,1)} vehículos/día en ambos sentidos, de los cuales ${fmt(pes,1)} son autobuses y camiones. Los pesados aportan ${(100*aport.filter(a=>/Auto|C-|T3/.test(a.l)).reduce((s,a)=>s+a.v,0)/tot).toFixed(1)} % del W18.`
    :`Composición de la plantilla 2014 (TDMA 5,407 → 5,000,000 ESAL) escalada por ${(W0/5e6).toFixed(3)}: ${fmt(totT,1)} vehículos/día, con ${fmt(pes,1)} autobuses y camiones. Tiene más livianos y carga liviana que el corredor, por eso el TDMA total es mayor.`;
+  { const rows=[3.0,2.5,2.12].map(sn=>{let w=0,wh=0,wh0=0;VEH.forEach((v,i)=>{const k=VK[v.n];const r=k?RAT(k,sn):1;const u=unit(v,t[i])*r;w+=u;if(/Auto|C-|T3/.test(v.n)){wh+=u;wh0+=unit(v,t[i]);}});return {sn,var:100*(wh/wh0-1),tdma:totT*W0/w};});
+    document.getElementById('t-snref').innerHTML=`<thead><tr><th>SN de referencia de los factores</th><th>Variación del W18 de pesados</th><th>TDMA equivalente</th></tr></thead><tbody>`+rows.map(r=>`<tr><td class="n">${r.sn.toFixed(2)}${r.sn===3?' (plantilla)':r.sn===2.12?' (estructura, m₂ 1.0)':' '}</td><td class="n">${r.sn===3?'referencia':(r.var>=0?'+':'')+r.var.toFixed(1)+' %'}</td><td class="n">${fmt(r.tdma,1)}</td></tr>`).join('')+`</tbody>`; }
   hbar('c-aporte',aport.map(a=>({l:a.l,v:a.v,c:a.c})),'ESAL');
   hbar('c-tdma',aport.map(a=>({l:a.l,v:a.t,c:a.c})),'veh/día',1);
   if(MIX==='B'){document.getElementById('k-tdma').textContent='≈ '+fmt(totT);document.getElementById('k-pes').textContent='≈ '+fmt(pes);}
@@ -890,19 +906,19 @@ const PRE=[
  {id:'cbr4',l:'Subrasante débil (CBR 4 %)',d:'Tránsito especificado sobre una subrasante de CBR 4 %.',T:78,n:20,C:4,m:1.0,R:95,d1:2,d2:25,f:FP,g:G(0,5,3,3,3,3),p:PCT},
  {id:'m13',l:'Drenaje de la plantilla (m₂ 1.30)',d:'Tránsito especificado con el coeficiente de drenaje de la plantilla m₂ = 1.30 y CBR 8 %.',T:78,n:20,C:8,m:1.3,R:95,d1:2,d2:25,f:FP,g:G(0,5,3,3,3,3),p:PCT},
  {id:'r80',l:'Confiabilidad 80 %',d:'Tránsito especificado con R = 80 %, usual en vías de bajo volumen; m₂ 1.0 y CBR 15 %.',T:78,n:20,C:15,m:1.0,R:80,d1:2,d2:25,f:FP,g:G(0,5,3,3,3,3),p:PCT}];
-PRE.forEach(p=>{p.dp=p.dp??1.7;p.mrf=p.mrf??'G';p.mb=p.mb??29066;p.a1=p.a1??0.42;});
-PRE.splice(1,0,{id:'mopc',l:'Diseño MOPC (DCMG 2024)',d:'Parámetros de la hoja de cálculo del MOPC (PPD-MT1MD-GE76-001-0): R 80 %, ΔPSI 2.2, CBR 13.06 % con la correlación del MOPC, a₁ 0.41, base 25,697 psi, m₂ 1.0. El tránsito se toma como el W18 especificado.',T:78,n:20,C:13.06,m:1.0,R:80,d1:2,d2:25,f:FP,g:G(0,5,3,3,3,3),p:PCT,dp:2.2,mrf:'M',mb:25697,a1:0.41});
+PRE.forEach(p=>{p.snr=p.snr??3;p.dp=p.dp??1.7;p.mrf=p.mrf??'G';p.mb=p.mb??29066;p.a1=p.a1??0.42;});
+PRE.splice(1,0,{id:'mopc',l:'Diseño MOPC (DCMG 2024)',d:'Parámetros de la hoja de cálculo del MOPC (PPD-MT1MD-GE76-001-0): R 80 %, ΔPSI 2.2, CBR 13.06 % con la correlación del MOPC, a₁ 0.41, base 25,697 psi, m₂ 1.0. El tránsito se toma como el W18 especificado.',T:78,n:20,C:13.06,m:1.0,R:80,d1:2,d2:25,f:FP,g:G(0,5,3,3,3,3),p:PCT,dp:2.2,mrf:'M',mb:25697,a1:0.41,snr:3});
 let S=null;
 function renderCalc(){
   const pre=document.getElementById('calc-pre');
   pre.innerHTML=PRE.map(p=>`<button type="button" class="btn" data-p="${p.id}">${p.l}</button>`).join('')+`<button type="button" class="btn" data-p="cus" hidden>Personalizado</button>`;
   const num=(id,l,min,max,st,u)=>`<label style="display:grid;gap:4px;margin-bottom:12px"><span style="font-size:13px;color:var(--muted)">${l}</span><span style="display:flex;gap:10px;align-items:center"><input type="range" id="${id}" min="${min}" max="${max}" step="${st}" style="flex:1;accent-color:var(--accent)"><input type="number" id="${id}-n" min="${min}" max="${max}" step="${st}" style="width:84px;font:500 13px var(--f-mono);padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);text-align:right"><span class="note" style="min-width:38px">${u}</span></span></label>`;
   document.getElementById('calc-in').innerHTML='<h3 style="margin-bottom:12px">Parámetros</h3>'+num('i-T','TDMA año 1 (ambos sentidos)',10,800,1,'veh/d')+num('i-n','Período de diseño',5,30,1,'años')+num('i-C','CBR de la subrasante',2,30,0.5,'%')+num('i-d1','Carpeta asfáltica (a₁ 0.42)',1,6,0.5,'pulg')+num('i-d2','Base granular (a₂ 0.13)',10,50,1,'cm')+
-   `<div style="display:flex;gap:18px;flex-wrap:wrap;font-size:13px"><label>Drenaje m₂ <select id="i-m"><option value="1.3">1.30</option><option value="1.15">1.15</option><option value="1">1.00</option><option value="0.8">0.80</option></select></label><label>Confiabilidad <select id="i-R"><option value="95">95 %</option><option value="90">90 %</option><option value="85">85 %</option><option value="80">80 %</option><option value="75">75 %</option></select></label><label>ΔPSI <select id="i-dp"><option value="1.7">1.7 (4.2→2.5)</option><option value="2">2.0 (4.2→2.2)</option><option value="2.2">2.2 (4.2→2.0)</option></select></label><label>M<sub>R</sub> subrasante <select id="i-mrf"><option value="G">2555·CBR<sup>0.64</sup> (Gerencia)</option><option value="M">Correlación MOPC por tramos</option></select></label><label>a₁ <select id="i-a1"><option value="0.42">0.42</option><option value="0.41">0.41</option><option value="0.44">0.44</option></select></label><label>M<sub>R</sub> base <select id="i-mb"><option value="29066">29,066 psi</option><option value="25697">25,697 psi</option><option value="30045">30,045 psi</option></select></label><span class="note">DD 0.50 · DL 1.00 · S<sub>o</sub> 0.45</span></div>`;
+   `<div style="display:flex;gap:18px;flex-wrap:wrap;font-size:13px"><label>Drenaje m₂ <select id="i-m"><option value="1.3">1.30</option><option value="1.15">1.15</option><option value="1">1.00</option><option value="0.8">0.80</option></select></label><label>Confiabilidad <select id="i-R"><option value="95">95 %</option><option value="90">90 %</option><option value="85">85 %</option><option value="80">80 %</option><option value="75">75 %</option></select></label><label>ΔPSI <select id="i-dp"><option value="1.7">1.7 (4.2→2.5)</option><option value="2">2.0 (4.2→2.2)</option><option value="2.2">2.2 (4.2→2.0)</option></select></label><label>M<sub>R</sub> subrasante <select id="i-mrf"><option value="G">2555·CBR<sup>0.64</sup> (Gerencia)</option><option value="M">Correlación MOPC por tramos</option></select></label><label>a₁ <select id="i-a1"><option value="0.42">0.42</option><option value="0.41">0.41</option><option value="0.44">0.44</option></select></label><label>SN ref. de factores <select id="i-snr"><option value="3">3.0 (plantilla)</option><option value="2.5">2.5</option><option value="2.12">2.12</option></select></label><label>M<sub>R</sub> base <select id="i-mb"><option value="29066">29,066 psi</option><option value="25697">25,697 psi</option><option value="30045">30,045 psi</option></select></label><span class="note">DD 0.50 · DL 1.00 · S<sub>o</sub> 0.45</span></div>`;
   const ZR={95:-1.645,90:-1.282,85:-1.037,80:-0.841,75:-0.674};
   const load=id=>{const p=PRE.find(x=>x.id===id);S=JSON.parse(JSON.stringify({...p,f:{...p.f},g:{...p.g},p:{...p.p}}));S.id=id;fill();go();};
   const fill=()=>{[['i-T','T'],['i-n','n'],['i-C','C'],['i-d1','d1'],['i-d2','d2']].forEach(([id,k])=>{document.getElementById(id).value=S[k];document.getElementById(id+'-n').value=S[k];});
-    document.getElementById('i-m').value=String(S.m);document.getElementById('i-R').value=String(S.R);document.getElementById('i-dp').value=String(S.dp);document.getElementById('i-mrf').value=S.mrf;document.getElementById('i-a1').value=String(S.a1);document.getElementById('i-mb').value=String(S.mb);
+    document.getElementById('i-m').value=String(S.m);document.getElementById('i-R').value=String(S.R);document.getElementById('i-dp').value=String(S.dp);document.getElementById('i-mrf').value=S.mrf;document.getElementById('i-a1').value=String(S.a1);document.getElementById('i-mb').value=String(S.mb);document.getElementById('i-snr').value=String(S.snr);
     document.getElementById('calc-veh').innerHTML=`<thead><tr><th>Tipo</th><th>% del TDMA</th><th>TDMA año 1</th><th>Factor ESAL / veh</th><th>Crecimiento %/año</th><th>W18 acumulado</th><th>Aporte</th></tr></thead><tbody>`+CV.map(v=>`<tr><td>${v.n}</td>${['p','x','f','g'].map(c=>c==='x'?`<td class="n" id="v-t-${v.k}"></td>`:`<td><input type="number" data-c="${c}" data-k="${v.k}" step="${c==='f'?0.001:0.5}" min="0" value="${S[c][v.k]}" style="width:90px;font:500 13px var(--f-mono);padding:3px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink);text-align:right"></td>`).join('')}<td class="n" id="v-w-${v.k}"></td><td class="n" id="v-a-${v.k}"></td></tr>`).join('')+`<tr><td><b>Total</b></td><td class="n" id="v-ps"></td><td class="n" id="v-ts"></td><td></td><td></td><td class="n" id="v-ws"></td><td class="n">100 %</td></tr></tbody>`;
     document.querySelectorAll('#calc-veh input').forEach(i=>i.addEventListener('input',()=>{S[i.dataset.c][i.dataset.k]=+i.value||0;custom();go();}));
     pre.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===S.id));
@@ -913,10 +929,10 @@ function renderCalc(){
     r.addEventListener('input',()=>{S[k]=+r.value;nb.value=r.value;custom();go();});nb.addEventListener('input',()=>{S[k]=+nb.value||0;r.value=nb.value;custom();go();});});
   document.getElementById('i-m').addEventListener('change',e=>{S.m=+e.target.value;custom();go();});
   document.getElementById('i-R').addEventListener('change',e=>{S.R=+e.target.value;custom();go();});
-  [['i-dp','dp',1],['i-mrf','mrf',0],['i-a1','a1',1],['i-mb','mb',1]].forEach(([id,k,num])=>document.getElementById(id).addEventListener('change',e=>{S[k]=num?+e.target.value:e.target.value;custom();go();}));
+  [['i-dp','dp',1],['i-mrf','mrf',0],['i-a1','a1',1],['i-mb','mb',1],['i-snr','snr',1]].forEach(([id,k,num])=>document.getElementById(id).addEventListener('change',e=>{S[k]=num?+e.target.value:e.target.value;custom();go();}));
   pre.querySelectorAll('button[data-p]').forEach(b=>{if(b.dataset.p!=='cus')b.onclick=()=>load(b.dataset.p);});
   const go=()=>{let w=0,ps=0;const wv={};
-    CV.forEach(v=>{const t=S.T*S.p[v.k]/100;ps+=S.p[v.k];wv[v.k]=t*365*gf(S.g[v.k]/100,S.n)*S.f[v.k]*DD*DL;w+=wv[v.k];document.getElementById('v-t-'+v.k).textContent=fmt(t,1);});
+    CV.forEach(v=>{const t=S.T*S.p[v.k]/100;ps+=S.p[v.k];wv[v.k]=t*365*gf(S.g[v.k]/100,S.n)*S.f[v.k]*RAT(v.k,S.snr)*DD*DL;w+=wv[v.k];document.getElementById('v-t-'+v.k).textContent=fmt(t,1);});
     CV.forEach(v=>{document.getElementById('v-w-'+v.k).textContent=fmt(wv[v.k]);document.getElementById('v-a-'+v.k).textContent=(w?100*wv[v.k]/w:0).toFixed(1)+' %';});
     document.getElementById('v-ps').innerHTML=`<span style="color:${Math.abs(ps-100)>0.01?'var(--bad)':'inherit'}">${fmt(ps,1)} %</span>`;document.getElementById('v-ts').textContent=fmt(S.T*ps/100,1);document.getElementById('v-ws').textContent=fmt(w);
     const z=ZR[S.R],MRf=S.mrf==='M'?MRm:MRs,mrS=MRf(S.C),s=SNreq(Math.max(w,1),mrS,z,0.45,S.dp),p=S.a1*S.d1+0.13*S.m*S.d2/2.54,ok=s<=p,cap=Math.pow(10,logW(p,mrS,z,0.45,S.dp));
@@ -932,7 +948,21 @@ function renderCalc(){
     <div><span>Mínimos SIECA / AASHTO</span><b>${mn}</b><span>carpeta / base para ese W18</span></div>
     <div style="border-top:3px solid ${ok1?'var(--good)':'var(--bad)'}"><span>Capas: SN₁ requerido sobre la base</span><b>${s1.toFixed(2)}</b><span>carpeta necesaria ${(s1/S.a1).toFixed(1)}" · M<sub>R</sub> base ${fmt(S.mb)} psi</span></div>
     <div style="border-top:3px solid ${ok1?'var(--good)':'var(--bad)'}"><span>Capas: SN₁ de la carpeta</span><b>${p1.toFixed(2)}</b><span>${S.d1}" × ${S.a1} · protege ≈ ${fmt(cap1)} ESAL · ${ok1?'cumple':'no cumple'}</span></div></div>
-    <div class="callout" style="margin-top:14px;border-left-color:${ok&&ok1?'var(--good)':'var(--bad)'}"><b>SN total: ${ok?'cumple':'no cumple'}</b> con CBR ${S.C} %: admite ≈ ${fmt(cap)} ESAL frente a ${fmt(w)} acumulados.${ok?'':' Hace falta más base, una subbase o mejorar la subrasante.'}<br><b>Por capas: ${ok1?'cumple':'no cumple'}</b>: la carpeta aporta SN₁ ${p1.toFixed(2)} frente a ${s1.toFixed(2)} requerido sobre la base (M<sub>R</sub> ${fmt(S.mb)} psi).${ok1?'':' Es una deficiencia de la verificación por capas; por sí sola no predice una falla específica.'}${Math.abs(ps-100)>0.01?' <b>La composición no suma 100 %.</b>':''}</div>`;};
+    <div class="callout" style="margin-top:14px;border-left-color:${ok&&ok1?'var(--good)':'var(--bad)'}"><b>SN total: ${ok?'cumple':'no cumple'}</b> con CBR ${S.C} %: admite ≈ ${fmt(cap)} ESAL frente a ${fmt(w)} acumulados.${ok?'':' Hace falta más base, una subbase o mejorar la subrasante.'}<br><b>Por capas: ${ok1?'cumple':'no cumple'}</b>: la carpeta aporta SN₁ ${p1.toFixed(2)} frente a ${s1.toFixed(2)} requerido sobre la base (M<sub>R</sub> ${fmt(S.mb)} psi).${ok1?'':' Es una deficiencia de la verificación por capas; por sí sola no predice una falla específica.'}${Math.abs(ps-100)>0.01?' <b>La composición no suma 100 %.</b>':''}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="btn" id="csv-out">Exportar escenario (CSV)</button><label class="btn" style="cursor:pointer">Cargar escenario (CSV)<input type="file" id="csv-in" accept=".csv,text/csv" hidden></label></div>`;
+    LAST={w,ps,wv,s,p,ok,cap,s1,p1,ok1,cap1,d2n,mn,mrS,hv};
+    document.getElementById('csv-out').onclick=exportCSV;document.getElementById('csv-in').onchange=importCSV;};
+  let LAST=null;
+  const KEYS=['T','n','C','d1','d2','m','R','dp','mrf','a1','mb','snr'];
+  const LBL={T:'TDMA año 1 (veh/día)',n:'Período (años)',C:'CBR subrasante (%)',d1:'Carpeta (pulg)',d2:'Base (cm)',m:'m2',R:'Confiabilidad (%)',dp:'Delta PSI',mrf:'Correlación MR (G=2555·CBR^0.64; M=MOPC)',a1:'a1',mb:'MR base (psi)',snr:'SN de referencia de los factores'};
+  function exportCSV(){const L=LAST,r=[];const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const add=(s,k,v,u='')=>r.push([s,k,v,u].map(q).join(';'));
+    add('meta','documento','PPD · Pavimento · W18 especificado 150,000 ESAL','');add('meta','version','v1.6','');add('meta','fecha_calculo',new Date().toISOString(),'');add('meta','escenario',S.id,'');add('meta','W18_especificado',150000,'ESAL');add('meta','DD',DD,'');add('meta','DL',DL,'');add('meta','So',0.45,'');
+    KEYS.forEach(k=>add('entrada',k,S[k],LBL[k]));
+    CV.forEach(v=>{add('vehiculo',v.k+'.pct',S.p[v.k],v.n+' % del TDMA');add('vehiculo',v.k+'.fe',S.f[v.k],'factor ESAL por vehículo (SN 3.0)');add('vehiculo',v.k+'.g',S.g[v.k],'crecimiento %/año');add('resultado',v.k+'.ratio_SN',RAT(v.k,S.snr).toFixed(4),'ajuste por SN de referencia');add('resultado',v.k+'.W18',Math.round(L.wv[v.k]),'ESAL');});
+    add('resultado','W18_total',Math.round(L.w),'ESAL');add('resultado','MR_subrasante',Math.round(L.mrS),'psi');add('resultado','SN_requerido',L.s.toFixed(3),'');add('resultado','SN_estructura',L.p.toFixed(3),'');add('resultado','SN_total',L.ok?'cumple':'no cumple','');add('resultado','ESAL_admisibles',Math.round(L.cap),'');add('resultado','SN1_requerido_sobre_base',L.s1.toFixed(3),'');add('resultado','SN1_carpeta',L.p1.toFixed(3),'');add('resultado','por_capas',L.ok1?'cumple':'no cumple','');add('resultado','ESAL_que_protege_la_carpeta',Math.round(L.cap1),'');add('resultado','base_necesaria',L.d2n.toFixed(1),'cm');add('resultado','minimos_SIECA_AASHTO',L.mn,'carpeta / base');add('resultado','pesados_año_1',L.hv.toFixed(1),'veh/día');
+    add('advertencia','tránsito','TDMA equivalente: no es un aforo','');add('advertencia','CBR','El CBR de equilibrio es un umbral del modelo, no un requisito geotécnico','');if(Math.abs(L.ps-100)>0.01)add('advertencia','composición','La composición no suma 100 %','');
+    const blob=new Blob(['\ufeff'+['seccion;clave;valor;unidad o descripcion'].concat(r).join('\r\n')],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`Pavimento v1.6 - escenario ${S.id} - ${new Date().toISOString().slice(0,10)}.csv`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
+  function importCSV(e){const f=e.target.files[0];if(!f)return;f.text().then(tx=>{const un=s=>s.replace(/^"|"$/g,'').replace(/""/g,'"');tx.replace(/^\ufeff/,'').split(/\r?\n/).slice(1).forEach(l=>{const c=l.split(';').map(un);if(c.length<3)return;const [sec,k,v]=c;if(sec==='entrada'&&KEYS.includes(k))S[k]=k==='mrf'?v:+v;if(sec==='vehiculo'){const [vk,fld]=k.split('.');const m={pct:'p',fe:'f',g:'g'}[fld];if(m&&S[m]&&vk in S[m])S[m][vk]=+v;}});S.id='cus';fill();go();e.target.value='';});}
   load('esp');
 }
 // ---------- tabs + theme
