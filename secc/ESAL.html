@@ -508,6 +508,12 @@ td.n{text-align:right}
 #calc-pre .btn{opacity:1!important}
 #calc-pre .btn.primary{background:var(--accent)!important;color:var(--accent-ink)!important;border-color:var(--accent)!important;opacity:1!important}
 #calc-in select{font:500 13px var(--f-body);padding:3px 6px;border:1px solid var(--line);border-radius:4px;background:var(--surface);color:var(--ink)}
+
+/* v2.0: alineación de tablas */
+th,td{vertical-align:middle}
+thead th,th.n{text-align:center}
+td.n,.rc-brk td.n{text-align:center}
+td:has(> .pill:only-child){text-align:center}
 </style></head><body>
 <header class="masthead">
 <div class="wrap mast-inner">
